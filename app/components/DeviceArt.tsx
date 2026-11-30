@@ -274,53 +274,108 @@ function SmartPos({ id, x = 108, y = 50, scale = 1 }: { id: Ids; x?: number; y?:
   )
 }
 
-function Countertop({ id, x = 96, y = 30, scale = 1 }: { id: Ids; x?: number; y?: number; scale?: number }) {
+function Countertop({ id, x = 94, y = 20, scale = 1 }: { id: Ids; x?: number; y?: number; scale?: number }) {
+  // One-piece countertop terminal: printer on top, framed screen, 4-column keypad, card slot at the front.
+  const W = 132
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#']
+  const fn = [
+    { color: C.red, label: '✕' },
+    { color: C.amber, label: '‹' },
+    { color: C.green, label: '✓' },
+  ]
+  const kw = 21
+  const kh = 14
+  const gx = 5
+  const gy = 4
+  const kx0 = (W - (4 * kw + 3 * gx)) / 2
+  const ky0 = 104
+  const body = `M24 16 H${W - 24} Q${W - 10} 16 ${W - 9} 30 L${W} 178 Q${W + 1} 192 ${W - 14} 192 H14 Q-1 192 0 178 L9 30 Q10 16 24 16 Z`
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      {/* base */}
-      <path d="M8 178 L28 92 H100 L120 178 Q120 186 112 186 H16 Q8 186 8 178 Z" fill={`url(#${id.body})`} />
-      <path d="M8 178 L28 92 H100 L120 178 Q120 186 112 186 H16 Q8 186 8 178 Z" fill={`url(#${id.bodyHi})`} />
-      {/* card slot */}
-      <rect x={34} y={180} width={60} height={2.5} rx={1.2} fill="#050c16" />
-      {/* keypad */}
+      {/* receipt + printer */}
+      <Receipt id={id} x={34} y={-16} w={64} h={26} />
+      <rect x={18} y={0} width={W - 36} height={28} rx={12} fill={`url(#${id.body})`} />
+      <rect x={18} y={0} width={W - 36} height={28} rx={12} fill={`url(#${id.bodyHi})`} />
+      <rect x={30} y={7} width={W - 60} height={3} rx={1.5} fill="#050c16" />
+
+      {/* body */}
+      <path d={body} fill={`url(#${id.body})`} />
+      <path d={body} fill={`url(#${id.bodyHi})`} />
+      <path d={`M24 17 H${W - 24}`} stroke="#ffffff" strokeOpacity={0.18} strokeWidth={1} />
+
+      {/* screen */}
+      <rect x={18} y={25} width={W - 36} height={70} rx={10} fill={`url(#${id.glass})`} />
+      <rect x={22} y={29} width={W - 44} height={62} rx={7} fill={`url(#${id.screen})`} />
+      <rect x={28} y={33} width={16} height={2} rx={1} fill={C.muted} opacity={0.5} />
+      <rect x={W - 44} y={33} width={16} height={2} rx={1} fill={C.muted} opacity={0.5} />
+      <text x={W / 2} y={45} textAnchor="middle" fontFamily={FONT} fontSize={6.5} fill={C.muted} fontWeight={600}>
+        Total to pay
+      </text>
+      <text x={W / 2} y={61} textAnchor="middle" fontFamily={FONT} fontSize={15} fill={C.navy} fontWeight={800}>
+        £12.80
+      </text>
+      <circle cx={W / 2} cy={72} r={6.5} fill={C.sky} opacity={0.15} />
+      <Contactless x={W / 2 - 4} y={72} s={0.55} color={C.blue} />
+      <text x={W / 2} y={86} textAnchor="middle" fontFamily={FONT} fontSize={5.2} fill={C.ink} fontWeight={600}>
+        Tap, insert or swipe
+      </text>
+      <Sheen id={id} x={22} y={29} w={W - 44} h={62} r={7} />
+
+      {/* speaker grille */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle key={i} cx={W / 2 - 8 + i * 4} cy={98.5} r={0.9} fill="#3a5576" />
+      ))}
+
+      {/* keypad: 3 numeric columns + function column */}
       {keys.map((k, i) => {
         const r = Math.floor(i / 3)
         const c = i % 3
-        const kx = 30 + c * 19 + r * -1.6
-        const ky = 104 + r * 17
+        const kx = kx0 + c * (kw + gx)
+        const ky = ky0 + r * (kh + gy)
         return (
           <g key={k}>
-            <rect x={kx} y={ky} width={16} height={12} rx={3} fill={`url(#${id.key})`} stroke="#41597a" strokeWidth={0.6} />
-            <text x={kx + 8} y={ky + 9} textAnchor="middle" fontFamily={FONT} fontSize={7} fill="#e6edf5" fontWeight={700}>
+            <rect x={kx} y={ky + 1.2} width={kw} height={kh} rx={3.5} fill="#050c16" opacity={0.6} />
+            <rect x={kx} y={ky} width={kw} height={kh} rx={3.5} fill={`url(#${id.key})`} />
+            <rect x={kx + 2} y={ky + 1} width={kw - 4} height={1} rx={0.5} fill="#ffffff" opacity={0.18} />
+            <text x={kx + kw / 2} y={ky + 10} textAnchor="middle" fontFamily={FONT} fontSize={7.5} fill="#eef3f8" fontWeight={700}>
               {k}
             </text>
           </g>
         )
       })}
-      {/* function keys */}
-      {[C.red, C.amber, C.green].map((col, i) => (
-        <rect key={col} x={88 + i * 0.8} y={104 + i * 23} width={18} height={18} rx={4} fill={col} opacity={0.92} />
-      ))}
-      {/* screen head */}
-      <rect x={14} y={0} width={100} height={96} rx={14} fill={`url(#${id.body})`} />
-      <rect x={14} y={0} width={100} height={96} rx={14} fill={`url(#${id.bodyHi})`} />
-      <rect x={20} y={6} width={88} height={78} rx={8} fill={`url(#${id.glass})`} />
-      <g>
-        <rect x={23} y={9} width={82} height={72} rx={6} fill={`url(#${id.screen})`} />
-        <text x={64} y={26} textAnchor="middle" fontFamily={FONT} fontSize={7} fill={C.muted} fontWeight={600}>
-          Total to pay
-        </text>
-        <text x={64} y={44} textAnchor="middle" fontFamily={FONT} fontSize={15} fill={C.navy} fontWeight={800}>
-          £12.80
-        </text>
-        <Contactless x={58} y={60} s={0.8} color={C.blue} />
-        <text x={64} y={76} textAnchor="middle" fontFamily={FONT} fontSize={5.5} fill={C.ink} fontWeight={600}>
-          Present card
-        </text>
-        <Sheen id={id} x={23} y={9} w={82} h={72} r={6} />
-      </g>
-      <Contactless x={58} y={-6} s={0.7} />
+      {fn.map((f, r) => {
+        const kx = kx0 + 3 * (kw + gx)
+        const ky = ky0 + r * (kh + gy)
+        return (
+          <g key={f.label}>
+            <rect x={kx} y={ky + 1.2} width={kw} height={kh} rx={3.5} fill="#050c16" opacity={0.6} />
+            <rect x={kx} y={ky} width={kw} height={kh} rx={3.5} fill={f.color} />
+            <rect x={kx + 2} y={ky + 1} width={kw - 4} height={1} rx={0.5} fill="#ffffff" opacity={0.35} />
+            <text x={kx + kw / 2} y={ky + 10.2} textAnchor="middle" fontFamily={FONT} fontSize={8} fill="#ffffff" fontWeight={800}>
+              {f.label}
+            </text>
+          </g>
+        )
+      })}
+      {/* menu key */}
+      {(() => {
+        const kx = kx0 + 3 * (kw + gx)
+        const ky = ky0 + 3 * (kh + gy)
+        return (
+          <g>
+            <rect x={kx} y={ky + 1.2} width={kw} height={kh} rx={3.5} fill="#050c16" opacity={0.6} />
+            <rect x={kx} y={ky} width={kw} height={kh} rx={3.5} fill={`url(#${id.key})`} />
+            {[0, 1, 2].map((l) => (
+              <rect key={l} x={kx + 7} y={ky + 4.5 + l * 2.5} width={7} height={1} rx={0.5} fill="#eef3f8" />
+            ))}
+          </g>
+        )
+      })()}
+
+      {/* front lip with chip card slot */}
+      <rect x={4} y={182} width={W - 8} height={12} rx={6} fill="#071222" />
+      <rect x={34} y={186.5} width={W - 68} height={3} rx={1.5} fill="#000000" />
+      <rect x={34} y={190} width={W - 68} height={0.8} rx={0.4} fill="#ffffff" opacity={0.15} />
     </g>
   )
 }
