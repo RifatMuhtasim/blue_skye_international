@@ -1,0 +1,73 @@
+# Build the site and deploy it to Cloudflare Workers & Pages on every push to main.
+#
+# Required repository secrets (GitHub → Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_ACCOUNT_ID  – Cloudflare dashboard → Workers & Pages → Account ID
+#   CLOUDFLARE_API_TOKEN   – Cloudflare dashboard → My Profile → API Tokens → Create token
+#                            (template "Edit Cloudflare Workers")
+#
+# The deploy uses wrangler.jsonc (worker "blue-skye-international", static assets in build/client).
+
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allow a manual re-deploy from the Actions tab
+
+permissions:
+  contents: read
+
+# Never run two deploys at once; a newer push cancels an older, still-running one.
+concurrency:
+  group: cloudflare-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (prerender all pages, sitemap, 404)
+        run: npm run build
+
+      - name: SEO checks
+        run: npm run check:seo
+
+      - name: Check Cloudflare secrets are set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          [ -z "$CLOUDFLARE_API_TOKEN" ] && echo "::error::Repository secret CLOUDFLARE_API_TOKEN is not set" && missing=1
+          [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && echo "::error::Repository secret CLOUDFLARE_ACCOUNT_ID is not set" && missing=1
+          exit $missing
+
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # Uses the Wrangler version pinned in package-lock.json.
+        run: npx wrangler deploy --message "GitHub Actions deploy of ${{ github.sha }}"

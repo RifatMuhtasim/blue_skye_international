@@ -26,6 +26,19 @@ npm run check:seo    # after a build: one <h1>, title ≤60, description ≤155,
 
 ### Deploying to Cloudflare
 
+**Automatic (GitHub Actions).** Every push to `main` runs `.github/workflows/deploy.yml`: install → type check →
+lint → build → SEO checks → `wrangler deploy` to Cloudflare Workers & Pages. A failed check stops the deploy. You
+can also re-run it by hand from the repository's **Actions** tab ("Deploy to Cloudflare" → *Run workflow*).
+
+One-time setup: in GitHub go to **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Secret | Where to find it |
+| --- | --- |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → **Workers & Pages** → *Account ID* (right-hand sidebar) |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers** |
+
+**Manual (from your computer):**
+
 ```bash
 npx wrangler login
 npm run deploy       # builds, then `wrangler deploy`
