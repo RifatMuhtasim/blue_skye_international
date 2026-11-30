@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useMemo } from 'react'
 import { QuoteForm } from '../components/forms/QuoteForm'
 import { Icon } from '../components/Icon'
 import { CheckList, PageHero } from '../components/Sections'
@@ -7,6 +7,7 @@ import { getService } from '../content/services'
 import { site, whatsappUrl } from '../content/site'
 import { breadcrumbSchema } from '../lib/schema'
 import { buildMeta } from '../lib/seo'
+import { useClientValue } from '../lib/useClientValue'
 import type { Route } from './+types/quote'
 
 const crumbs = [
@@ -25,16 +26,16 @@ export const meta: Route.MetaFunction = () =>
   })
 
 export default function Quote() {
-  // Read ?service= after hydration so the prerendered HTML and first client render match.
-  const [prefill, setPrefill] = useState<{ service?: string; postcode?: string; plan?: string }>({})
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    setPrefill({
+  // Read ?service=, ?postcode= and ?plan= on the client only, so the prerendered HTML and first client render match.
+  const search = useClientValue(() => window.location.search, '')
+  const prefill = useMemo(() => {
+    const params = new URLSearchParams(search)
+    return {
       service: getService(params.get('service') ?? undefined)?.slug,
       postcode: params.get('postcode')?.slice(0, 10) || undefined,
       plan: planLabel(params.get('plan')),
-    })
-  }, [])
+    }
+  }, [search])
 
   return (
     <>

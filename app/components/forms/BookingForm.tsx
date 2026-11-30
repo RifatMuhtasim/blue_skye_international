@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
 import { services } from '../../content/services'
 import { ChoiceGroup, ConsentField, ErrorSummary, Honeypot, SelectField, SpamProtectionSlot, TextArea, TextField, type Errors } from './fields'
 import { PrivacyNote, SubmitError, SuccessMessage } from './FormShell'
 import { useFormHandler } from './useFormHandler'
 import * as v from './validation'
+import { useClientValue } from '../../lib/useClientValue'
 
 // 30-minute consultation slots, Mon–Fri 9:00am–6:00pm (last slot starts 5:30pm).
 const SLOTS = Array.from({ length: 18 }, (_, i) => {
@@ -47,8 +47,7 @@ function validate(fd: FormData): Errors {
 export function BookingForm() {
   const { errors, status, onSubmit, summaryRef, successRef } = useFormHandler('booking', validate)
   // Compute the minimum date on the client so the prerendered HTML never contains a stale date.
-  const [minDate, setMinDate] = useState<string>()
-  useEffect(() => setMinDate(toISO(nextWorkingDay())), [])
+  const minDate = useClientValue<string | undefined>(() => toISO(nextWorkingDay()), undefined)
 
   if (status === 'success') {
     return (

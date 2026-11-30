@@ -8,9 +8,12 @@
     "build": "react-router build && tsx scripts/postbuild.ts",
     "preview": "vite preview --outDir build/client",
     "typecheck": "react-router typegen && tsc",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "check:seo": "tsx scripts/check-seo.ts",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "test:smoke": "tsx scripts/smoke-test.ts",
+    "check": "npm run typecheck && npm run lint && npm run build && npm run check:seo && npm run test:smoke",
+    "test:lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@react-router/dev": "^8.5.3",
@@ -21,6 +24,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

@@ -19,27 +19,28 @@ const navItem = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
   const location = useLocation()
   const servicesRef = useRef<HTMLLIElement>(null)
-
-  // Close menus on navigation.
-  useEffect(() => {
-    setMenuOpen(false)
-    setServicesOpen(false)
-  }, [location.pathname])
+  // Each menu remembers the page it was opened on, so it closes automatically on navigation.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null)
+  const [servicesOpenOn, setServicesOpenOn] = useState<string | null>(null)
+  const menuOpen = menuOpenOn === location.pathname
+  const servicesOpen = servicesOpenOn === location.pathname
+  const setMenuOpen = (next: boolean | ((open: boolean) => boolean)) =>
+    setMenuOpenOn((on) => ((typeof next === 'function' ? next(on === location.pathname) : next) ? location.pathname : null))
+  const setServicesOpen = (next: boolean | ((open: boolean) => boolean)) =>
+    setServicesOpenOn((on) => ((typeof next === 'function' ? next(on === location.pathname) : next) ? location.pathname : null))
 
   // Escape closes menus; clicking outside closes the services panel.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setServicesOpen(false)
-        setMenuOpen(false)
+        setServicesOpenOn(null)
+        setMenuOpenOn(null)
       }
     }
     const onClick = (e: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) setServicesOpen(false)
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) setServicesOpenOn(null)
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('click', onClick)
