@@ -1,0 +1,35 @@
+{
+  "name": "blue_skye_international",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build && tsx scripts/postbuild.ts",
+    "preview": "vite preview --outDir build/client",
+    "typecheck": "react-router typegen && tsc",
+    "lint": "oxlint",
+    "check:seo": "tsx scripts/check-seo.ts",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@react-router/dev": "^8.5.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-imagetools": "^12.0.2",
+    "wrangler": "^4.169.1"
+  }
+}

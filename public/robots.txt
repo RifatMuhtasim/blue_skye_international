@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__spa-fallback.html
+
+Sitemap: https://www.blueskyeint.com/sitemap.xml

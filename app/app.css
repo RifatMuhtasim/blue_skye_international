@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+/*
+ * Typography: Instrument Serif for display headings, Plus Jakarta Sans for everything else.
+ * Both are placeholders until the client supplies its brand fonts (see README).
+ */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-adjusted fallbacks keep layout shift near zero while the web fonts load. */
+@font-face {
+  font-family: 'Jakarta Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Serif Fallback';
+  src: local('Times New Roman'), local('Georgia');
+  size-adjust: 96%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Jakarta Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Instrument Serif', 'Serif Fallback', ui-serif, Georgia, serif;
+
+  /*
+   * Palette: a deep midnight navy and warm ivory carry the layout; the logo blue is the
+   * action colour; the brand sky blue #00adf1 is reserved for fine accents.
+   */
+  --color-sky-brand: #00adf1; /* accents on dark backgrounds — not for small text on white */
+  --color-sky-50: #f0f9fe;
+  --color-sky-100: #ddf1fb;
+  --color-sky-200: #b6e2f7;
+  --color-blue-brand: #1f5ea8; /* links and actions (7:1 on white) */
+  --color-blue-700: #194f8f;
+  --color-blue-800: #133d70;
+  --color-navy: #0a1b30; /* headings, dark sections */
+  --color-navy-800: #0f2540;
+  --color-navy-900: #06111f;
+  --color-ink: #1f2933; /* body text */
+  --color-muted: #545f6b; /* secondary text (AA on white and ivory) */
+  --color-line: #e7e3db; /* warm hairlines */
+  --color-line-strong: #7a8592; /* form control borders (3:1+) */
+  --color-surface: #f7f5f0; /* warm ivory sections */
+  --color-surface-2: #efebe3;
+  --color-whatsapp: #128c4b;
+
+  --radius-card: 1.125rem;
+  --shadow-card: 0 1px 2px rgb(10 27 48 / 0.04), 0 12px 32px -16px rgb(10 27 48 / 0.12);
+  --shadow-lift: 0 1px 2px rgb(10 27 48 / 0.05), 0 28px 60px -24px rgb(10 27 48 / 0.3);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 7rem; /* keep anchor targets & focused fields clear of the sticky header */
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1,
+  h2 {
+    @apply font-display font-normal text-balance text-navy;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+  }
+  h3,
+  h4 {
+    @apply text-balance text-navy;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue-brand);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+  .bg-navy :focus-visible,
+  .bg-navy-900 :focus-visible {
+    outline-color: var(--color-sky-brand);
+  }
+  ::selection {
+    background: var(--color-sky-200);
+    color: var(--color-navy);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Hide the cookie banner once a choice is stored (set by consentBootScript / the banner). */
+html[data-consent] #cookie-banner {
+  display: none;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-10;
+}
+
+/* Buttons */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-7 py-3 text-[0.95rem] font-semibold tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-(--ease-out-soft);
+  & svg {
+    @apply transition-transform duration-300 ease-(--ease-out-soft);
+  }
+  &:hover svg[data-arrow] {
+    transform: translateX(3px);
+  }
+}
+@utility btn-primary {
+  @apply btn bg-navy text-white shadow-[0_1px_0_rgb(255_255_255/0.08)_inset,0_10px_24px_-12px_rgb(10_27_48/0.6)] hover:bg-blue-brand;
+}
+@utility btn-light {
+  @apply btn bg-white text-navy hover:bg-sky-50;
+}
+@utility btn-white {
+  @apply btn-light;
+}
+@utility btn-outline {
+  @apply btn border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-white;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/35 text-white hover:border-white hover:bg-white hover:text-navy;
+}
+
+/* Small uppercase label with a leading rule, used above section headings. */
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-blue-brand uppercase;
+  &::before {
+    content: '';
+    @apply h-px w-8 bg-current opacity-60;
+  }
+}
+@utility eyebrow-light {
+  @apply eyebrow text-sky-200;
+}
+
+@utility link {
+  @apply font-semibold text-blue-brand underline decoration-blue-brand/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-blue-brand;
+}
+@utility card {
+  @apply rounded-(--radius-card) bg-white ring-1 ring-line;
+}
+@utility display-xl {
+  @apply font-display text-[2.9rem] leading-[1] sm:text-[4.25rem] lg:text-[5.25rem];
+}
+@utility display-lg {
+  @apply font-display text-[2.6rem] leading-[1.02] sm:text-[3.5rem] lg:text-[4.25rem];
+}
+@utility display-md {
+  @apply font-display text-[2.25rem] leading-[1.05] sm:text-[2.9rem] lg:text-[3.4rem];
+}
+@utility prose-legal {
+  & h2 {
+    @apply mt-12 font-display text-3xl;
+  }
+  & h3 {
+    @apply mt-6 text-lg font-semibold;
+  }
+  & p,
+  & ul {
+    @apply mt-3 leading-relaxed text-muted;
+  }
+  & ul {
+    @apply list-disc pl-6;
+  }
+  & a {
+    @apply link;
+  }
+}
+
+/*
+ * Motion. Uses CSS scroll-driven animations (no JavaScript). Browsers without support,
+ * and visitors who prefer reduced motion, see everything immediately.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes header-elevate {
+  to {
+    box-shadow: 0 10px 30px -18px rgb(10 27 48 / 0.35);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .header-elevate {
+      animation: header-elevate linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+  }
+}

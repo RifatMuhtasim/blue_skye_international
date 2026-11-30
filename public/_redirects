@@ -1,0 +1,10 @@
+# Cloudflare redirects — https://developers.cloudflare.com/workers/static-assets/redirects/
+# Apex → www is best set as a Redirect Rule on the Cloudflare zone (see README).
+/home              /                              301
+/about-us          /about                         301
+/contact-us        /contact                       301
+/quote             /contact/request-a-quote       301
+/book              /contact/book-an-appointment   301
+/services/utilities  /services/business-utilities 301
+/services/broadband  /services/telephone-broadband 301
+/services/epos       /services/epos-systems       301
