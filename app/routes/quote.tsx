@@ -32,7 +32,7 @@ export default function Quote() {
     const params = new URLSearchParams(search)
     return {
       service: getService(params.get('service') ?? undefined)?.slug,
-      postcode: params.get('postcode')?.slice(0, 10) || undefined,
+      postcode: params.get('postcode')?.trim().toUpperCase().slice(0, 10) || undefined,
       plan: planLabel(params.get('plan')),
     }
   }, [search])

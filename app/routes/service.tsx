@@ -1,10 +1,10 @@
 import { data, Link } from 'react-router'
 import { Breadcrumbs } from '../components/Breadcrumbs'
-import { Icon, WhatsAppIcon } from '../components/Icon'
+import { Icon } from '../components/Icon'
 import { StockImage } from '../components/Images'
 import { DeviceShowcase, HeroStats, MachineChooser } from '../components/CatalogueExtras'
 import { ArtPanel, MachineCatalogue, type CatalogueTab } from '../components/MachineCatalogue'
-import { QuickQuote } from '../components/QuickQuote'
+import { QuoteSection } from '../components/QuickQuote'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { Arrow, CheckList, FaqAccordion, SectionHeading, ServiceCard } from '../components/Sections'
 import { getService, serviceNoun, services } from '../content/services'
@@ -420,31 +420,19 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         </div>
       </section>
 
-      {/* Inline quote */}
-      <section id="get-quote" aria-labelledby="get-quote-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 pb-24 sm:pb-28 ">
-        <div className="container-page">
-          <div className="grid gap-10 rounded-[1.5rem] bg-surface p-8 sm:p-12 lg:grid-cols-12 lg:items-center lg:p-16">
-            <div className="lg:col-span-5">
-              <p className="eyebrow">Free quote</p>
-              <h2 id="get-quote-heading" className="display-md mt-5">
-                Ready for your <em className="text-blue-brand">{name}</em> quote?
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted">Tell us about your business — we’ll email you a tailored quote.</p>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-navy">
-                <li className="flex items-center gap-2">
-                  <Icon name="clock" className="size-4 text-blue-brand" /> {site.hours.short}
-                </li>
-                <li className="flex items-center gap-2">
-                  <WhatsAppIcon className="size-4 text-whatsapp" /> WhatsApp {site.whatsapp.display}
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-(--radius-card) bg-white p-6 ring-1 ring-line sm:p-8 lg:col-span-7">
-              <QuickQuote service={service.slug} idPrefix={`sq-${service.slug}`} heading={`Start your ${name} quote`} />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Closing quote section */}
+      <QuoteSection
+        id="get-quote"
+        headingId="get-quote-heading"
+        title={
+          <>
+            Ready for your <em className="text-sky-brand">{name}</em> quote?
+          </>
+        }
+        intro="Tell us about your business and we’ll email you a clear, tailored quote — with every fee explained."
+        service={service.slug}
+        formTitle={`Your ${name} quote`}
+      />
 
       {/* Related */}
       <section aria-labelledby="related-heading" className="border-t border-line py-24 sm:py-28">

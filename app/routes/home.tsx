@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Icon, type IconKey } from '../components/Icon'
 import { StockImage } from '../components/Images'
 import { DeviceArt } from '../components/DeviceArt'
+import { ServiceSelect } from '../components/forms/ServiceSelect'
 import { Arrow, CheckList, CtaBand, FaqAccordion, HowItWorks, SectionHeading, Testimonials, WhoWeHelp, WhyChooseUs } from '../components/Sections'
 import { catalogueStats, formatGBP, terminals } from '../content/cardMachines'
 import { generalFaqs } from '../content/faqs'
@@ -86,21 +87,17 @@ export default function Home() {
                 Start your free quote
               </p>
               <p className="mt-2 text-sm text-white/70">Two quick details and we’ll take it from there.</p>
-              <label htmlFor="qq-service" className="mt-7 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
+              <span id="qq-service-label" className="mt-7 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
                 I’m interested in
-              </label>
-              <select
-                id="qq-service"
-                name="service"
-                className="mt-2 block min-h-12 w-full rounded-xl border-0 bg-white px-4 text-base text-navy ring-1 ring-white/20 focus:ring-2 focus:ring-sky-brand focus:outline-none"
-                defaultValue="business-utilities"
-              >
-                {services.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.shortName}
-                  </option>
-                ))}
-              </select>
+              </span>
+              <div className="relative mt-2 rounded-xl bg-white px-4 ring-1 ring-white/20 focus-within:ring-2 focus-within:ring-sky-brand">
+                <ServiceSelect
+                  id="qq-service"
+                  labelId="qq-service-label"
+                  defaultValue="business-utilities"
+                  className="block min-h-12 w-full bg-transparent text-base font-medium text-navy focus:outline-none"
+                />
+              </div>
               <label htmlFor="qq-postcode" className="mt-5 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
                 Business postcode
               </label>
