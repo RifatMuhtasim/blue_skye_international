@@ -13,7 +13,7 @@ export function Breadcrumbs({ crumbs, tone = 'light' }: { crumbs: Crumb[]; tone?
           return (
             <li key={c.path} className="flex items-center gap-2">
               {last ? (
-                <span aria-current="page" className={tone === 'dark' ? 'text-white' : 'text-navy'}>
+                <span aria-current="page" className={tone === 'dark' ? 'text-white' : 'text-heading'}>
                   {c.name}
                 </span>
               ) : (

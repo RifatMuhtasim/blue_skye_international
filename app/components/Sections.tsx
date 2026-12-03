@@ -123,7 +123,7 @@ export function ServiceCard({ service, index, headingLevel = 'h3' }: { service: 
           </Link>
         </H>
         <p className="mt-2.5 flex-1 leading-relaxed text-muted">{service.summary}</p>
-        <span className="mt-5 inline-flex items-center gap-2 border-t border-line pt-4 text-sm font-semibold text-navy transition-colors group-hover:text-blue-brand">
+        <span className="mt-5 inline-flex items-center gap-2 border-t border-line pt-4 text-sm font-semibold text-heading transition-colors group-hover:text-blue-brand">
           Explore {serviceNoun(service)} <Arrow />
         </span>
       </div>
@@ -148,7 +148,7 @@ const reasons: { title: string; text: string }[] = [
 
 export function WhyChooseUs() {
   return (
-    <section aria-labelledby="why-heading" className="bg-surface py-24 sm:py-32">
+    <section aria-labelledby="why-heading" className="bg-section py-24 sm:py-32">
       <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
         <div className="relative lg:col-span-5">
           <div className="overflow-hidden rounded-(--radius-card)">
@@ -274,7 +274,7 @@ export function HowItWorks({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3'
 
 export function Testimonials() {
   return (
-    <section aria-labelledby="testimonials-heading" className="bg-surface py-24 sm:py-32">
+    <section aria-labelledby="testimonials-heading" className="bg-section py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
           id="testimonials-heading"
@@ -294,11 +294,11 @@ export function Testimonials() {
                 </span>
                 {t.placeholder && <Placeholder>Sample</Placeholder>}
               </div>
-              <blockquote className="mt-6 flex-1 font-display text-2xl leading-snug text-navy">
+              <blockquote className="mt-6 flex-1 font-display text-2xl leading-snug text-heading">
                 <p>{t.quote}</p>
               </blockquote>
               <div className="mt-8 border-t border-line pt-5">
-                <p className="font-semibold text-navy">{t.name}</p>
+                <p className="font-semibold text-heading">{t.name}</p>
                 <p className="text-sm text-muted">{t.business}</p>
               </div>
             </li>
@@ -356,7 +356,7 @@ export function FaqAccordion({ faqs, headingLevel = 'h3' }: { faqs: Faq[]; headi
         <details key={f.question} className="group border-b border-line [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-6">
             <H className="text-lg font-semibold transition-colors group-hover:text-blue-brand">{f.question}</H>
-            <span className="relative grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-line transition-colors group-open:bg-navy group-open:ring-navy">
+            <span className="relative grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-line transition-colors group-open:bg-navy group-open:ring-heading">
               <span className="absolute h-px w-3.5 bg-navy group-open:bg-white" />
               <span className="absolute h-3.5 w-px bg-navy transition-transform duration-300 group-open:scale-y-0" />
             </span>
@@ -373,7 +373,7 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
     <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {team.map((m) => (
         <li key={m.name} className="reveal">
-          <div className="aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-gradient-to-b from-surface to-surface-2">
+          <div className="aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-gradient-to-b from-surface to-section">
             {m.photo ? (
               <LocalImage
                 picture={m.photo}
@@ -383,7 +383,7 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
               />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-5 p-6" data-placeholder="client-content">
-                <span aria-hidden="true" className="grid size-28 place-items-center rounded-full bg-white font-display text-5xl text-blue-brand ring-1 ring-line">
+                <span aria-hidden="true" className="grid size-28 place-items-center rounded-full bg-card font-display text-5xl text-blue-brand ring-1 ring-line">
                   {m.name.replace(/[^A-Z]/g, '').slice(0, 2)}
                 </span>
                 <Placeholder>Photo to be supplied</Placeholder>
@@ -420,7 +420,7 @@ export function IconBadge({ name, tone = 'light' }: { name: IconKey; tone?: 'lig
   return (
     <span
       className={`grid size-12 shrink-0 place-items-center rounded-full ring-1 ${
-        tone === 'dark' ? 'text-sky-brand ring-white/20' : 'bg-white text-blue-brand ring-line'
+        tone === 'dark' ? 'text-sky-brand ring-white/20' : 'bg-card text-blue-brand ring-line'
       }`}
     >
       <Icon name={name} className="size-5" />

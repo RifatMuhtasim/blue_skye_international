@@ -82,7 +82,7 @@ export const formatGBP = (n: number) =>
 
 // Fees shared by the Ingenico offers (rate card p.6).
 const ingenicoFees: Fee[] = [
-  { label: 'Debit card', value: pct(0.35) },
+  { label: 'Debit card', value: pct(0.40) },
   { label: 'Credit card', value: pct(0.77) },
   { label: 'Authorisation', value: '3p per transaction' },
   { label: 'PCI compliance', value: '£5 per month' },
@@ -239,7 +239,7 @@ const standardRates: Fee[] = [
 ]
 
 const smartPosFees: Fee[] = [
-  { label: 'Debit card', value: pct(0.35) },
+  { label: 'Debit card', value: pct(0.40) },
   { label: 'Credit card', value: pct(0.77) },
   { label: 'Authorisation', value: '2p per transaction' },
   { label: 'PCI compliance', value: '£5 per month' },
@@ -330,7 +330,7 @@ export const eposGroups: OfferGroup[] = [
             label: 'Lite £30',
             price: 30,
             fees: [
-              { label: 'Debit card', value: pct(0.35) },
+              { label: 'Debit card', value: pct(0.40) },
               { label: 'Credit card', value: pct(0.77) },
             ],
           },

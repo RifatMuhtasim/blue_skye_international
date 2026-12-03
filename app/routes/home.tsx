@@ -90,12 +90,12 @@ export default function Home() {
               <span id="qq-service-label" className="mt-7 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
                 I’m interested in
               </span>
-              <div className="relative mt-2 rounded-xl bg-white px-4 ring-1 ring-white/20 focus-within:ring-2 focus-within:ring-sky-brand">
+              <div className="relative mt-2 rounded-xl bg-card px-4 ring-1 ring-white/20 focus-within:ring-2 focus-within:ring-sky-brand">
                 <ServiceSelect
                   id="qq-service"
                   labelId="qq-service-label"
                   defaultValue="business-utilities"
-                  className="block min-h-12 w-full bg-transparent text-base font-medium text-navy focus:outline-none"
+                  className="block min-h-12 w-full bg-transparent text-base font-medium text-heading focus:outline-none"
                 />
               </div>
               <label htmlFor="qq-postcode" className="mt-5 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
@@ -106,9 +106,9 @@ export default function Home() {
                 name="postcode"
                 autoComplete="postal-code"
                 placeholder="e.g. E1 6AN"
-                className="mt-2 block min-h-12 w-full rounded-xl border-0 bg-white px-4 text-base text-navy ring-1 ring-white/20 placeholder:text-muted focus:ring-2 focus:ring-sky-brand focus:outline-none"
+                className="mt-2 block min-h-12 w-full rounded-xl border-0 bg-card px-4 text-base text-heading ring-1 ring-white/20 placeholder:text-muted focus:ring-2 focus:ring-sky-brand focus:outline-none"
               />
-              <button type="submit" className="btn-light mt-6 w-full bg-sky-brand text-navy-900 hover:bg-white">
+              <button type="submit" className="btn-primary mt-6 w-full">
                 Continue <Arrow />
               </button>
               <p className="mt-5 flex items-center justify-center gap-2 text-sm text-white/70">
@@ -123,15 +123,15 @@ export default function Home() {
       </section>
 
       {/* Assurance strip */}
-      <section aria-label="Why customers trust us" className="border-b border-line bg-white">
+      <section aria-label="Why customers trust us" className="border-b border-line bg-page">
         <ul className="container-page grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {assurances.map((a) => (
             <li key={a.title} className="flex items-center gap-4 py-6 sm:py-8 lg:px-8 lg:first:pl-0 lg:last:pr-0">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-blue-brand">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-card text-blue-brand ring-1 ring-line">
                 <Icon name={a.icon} className="size-5" />
               </span>
               <span>
-                <span className="block font-semibold text-navy">{a.title}</span>
+                <span className="block font-semibold text-heading">{a.title}</span>
                 <span className="block text-sm text-muted">{a.text}</span>
               </span>
             </li>
@@ -153,12 +153,12 @@ export default function Home() {
               <li key={q.to}>
                 <Link
                   to={q.to}
-                  className="group flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center ring-1 ring-line transition-colors hover:bg-navy hover:ring-navy"
+                  className="group flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center ring-1 ring-line transition-colors hover:bg-navy hover:ring-heading"
                 >
-                  <span className="grid size-11 place-items-center rounded-full bg-surface text-blue-brand transition-colors group-hover:bg-white/10 group-hover:text-sky-brand">
+                  <span className="grid size-11 place-items-center rounded-full bg-card text-blue-brand ring-1 ring-line transition-colors group-hover:bg-white/10 group-hover:text-sky-brand">
                     <Icon name={q.icon} className="size-5" />
                   </span>
-                  <span className="text-sm leading-snug font-semibold text-navy group-hover:text-white">{q.label}</span>
+                  <span className="text-sm leading-snug font-semibold text-heading group-hover:text-white">{q.label}</span>
                 </Link>
               </li>
             ))}
@@ -249,7 +249,7 @@ export default function Home() {
                     </Link>
                     {s.slug === 'card-machines' && (
                       <span className="text-sm text-muted">
-                        Plans from <strong className="font-semibold text-navy">{formatGBP(offerStats.fromRental)}/month</strong>
+                        Plans from <strong className="font-semibold text-heading">{formatGBP(offerStats.fromRental)}/month</strong>
                       </span>
                     )}
                   </div>
@@ -259,15 +259,15 @@ export default function Home() {
           </div>
 
           <div className="mt-24 grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:items-center">
-            <p className="font-display text-3xl text-navy lg:col-span-4">We can also help with</p>
+            <p className="font-display text-3xl text-heading lg:col-span-4">We can also help with</p>
             <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-8">
               {secondaryServices.map((s) => (
                 <li key={s.slug}>
                   <Link
                     to={servicePath(s.slug)}
-                    className="group flex min-h-16 items-center justify-between gap-3 rounded-xl px-5 py-4 ring-1 ring-line transition-colors hover:bg-navy hover:ring-navy"
+                    className="group flex min-h-16 items-center justify-between gap-3 rounded-xl px-5 py-4 ring-1 ring-line transition-colors hover:bg-navy hover:ring-heading"
                   >
-                    <span className="flex items-center gap-3 font-semibold text-navy group-hover:text-white">
+                    <span className="flex items-center gap-3 font-semibold text-heading group-hover:text-white">
                       <Icon name={s.icon} className="size-5 text-blue-brand group-hover:text-sky-brand" />
                       {s.shortName}
                     </span>

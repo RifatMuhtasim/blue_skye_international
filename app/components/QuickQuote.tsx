@@ -5,7 +5,7 @@ import { ServiceSelect } from './forms/ServiceSelect'
 import { Icon, WhatsAppIcon, type IconKey } from './Icon'
 
 const fieldBox =
-  'relative flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl bg-white px-4 py-2.5 ring-1 ring-line-strong/80 transition-shadow focus-within:ring-2 focus-within:ring-blue-brand hover:ring-navy/60'
+  'relative flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl bg-card px-4 py-2.5 ring-1 ring-line-strong/80 transition-shadow focus-within:ring-2 focus-within:ring-blue-brand hover:ring-heading/60'
 
 function FieldLabel({ id, icon, children }: { id?: string; icon: IconKey; children: ReactNode }) {
   return (
@@ -31,18 +31,18 @@ function Field({ htmlFor, label, icon, children }: { htmlFor: string; label: str
  * which pre-fills the chosen service and postcode. Works without JavaScript.
  */
 export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free quote' }: { service?: string; idPrefix?: string; title?: string }) {
-  const control = 'mt-0.5 block w-full bg-transparent text-base font-semibold text-navy placeholder:font-normal placeholder:text-muted/80 focus:outline-none'
+  const control = 'mt-0.5 block w-full bg-transparent text-base font-semibold text-heading placeholder:font-normal placeholder:text-muted/80 focus:outline-none'
   const titleId = `${idPrefix}-title`
   return (
     <form
       action="/contact/request-a-quote"
       method="get"
       aria-labelledby={titleId}
-      className="rounded-[1.5rem] bg-white p-5 text-ink shadow-[0_30px_70px_-30px_rgb(0_0_0/0.55)] sm:p-8"
+      className="rounded-[1.5rem] bg-card p-5 text-ink shadow-[0_30px_70px_-30px_rgb(0_0_0/0.55)] sm:p-8"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p id={titleId} className="font-display text-3xl leading-tight text-navy">
+          <p id={titleId} className="font-display text-3xl leading-tight text-heading">
             {title}
           </p>
           <p className="mt-1.5 text-sm text-muted">Two quick details — we’ll do the rest.</p>
@@ -86,7 +86,7 @@ export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free 
       </ul>
       <p className="mt-4 text-xs leading-relaxed text-muted">
         We only use your details to prepare your quote. See our{' '}
-        <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-navy">
+        <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-heading">
           Privacy Policy
         </Link>
         .
@@ -98,7 +98,7 @@ export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free 
 const nextSteps = ['Tell us two quick details', 'We compare trusted suppliers', 'Your tailored quote arrives by email']
 
 const pill =
-  'inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white hover:text-navy'
+  'inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white hover:text-navy-900'
 
 /**
  * Closing "get a quote" section shared by service pages and the Services page:

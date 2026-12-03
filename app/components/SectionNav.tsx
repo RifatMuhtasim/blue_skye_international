@@ -52,7 +52,7 @@ export function SectionNav({ links, cta }: { links: SectionLink[]; cta?: { href:
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-[4.5rem] z-30 border-b border-line bg-white/90 backdrop-blur-xl md:top-[6.75rem] lg:top-[7.5rem]"
+      className="sticky top-[4.5rem] z-30 border-b border-line bg-navy-900/75 backdrop-blur-xl md:top-[6.75rem] lg:top-[7.5rem]"
     >
       <div className="container-page flex items-center justify-between gap-6">
         <ul className="-mx-1 flex min-w-0 snap-x gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -65,7 +65,7 @@ export function SectionNav({ links, cta }: { links: SectionLink[]; cta?: { href:
                   onClick={(e) => jump(e, l.id)}
                   aria-current={isActive ? 'true' : undefined}
                   className={`relative block px-3 py-4 text-sm font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors ${
-                    isActive ? 'text-navy after:bg-blue-brand' : 'text-muted after:bg-transparent hover:text-navy'
+                    isActive ? 'text-heading after:bg-blue-brand' : 'text-muted after:bg-transparent hover:text-heading'
                   }`}
                 >
                   {l.label}

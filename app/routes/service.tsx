@@ -123,7 +123,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
           <aside aria-labelledby="who-for-heading" className="lg:col-span-5 lg:pl-6">
-            <div className="rounded-(--radius-card) bg-surface p-8 sm:p-10">
+            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card) sm:p-10">
               <h3 id="who-for-heading" className="font-display text-3xl font-normal">
                 Who it’s for
               </h3>
@@ -131,7 +131,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
               <h3 className="mt-10 text-xs font-semibold tracking-[0.2em] text-muted uppercase">What’s included</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {service.includes.map((i) => (
-                  <li key={i} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-navy ring-1 ring-line">
+                  <li key={i} className="rounded-full bg-card px-3.5 py-1.5 text-sm font-medium text-heading ring-1 ring-line">
                     {i}
                   </li>
                 ))}
@@ -160,12 +160,12 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {service.options.map((o) => (
               <li key={o.title} className="reveal group card flex flex-col p-8 transition-shadow duration-300 hover:shadow-(--shadow-lift)">
-                <span className="grid size-14 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line transition-colors duration-300 group-hover:bg-navy group-hover:text-white group-hover:ring-navy">
+                <span className="grid size-14 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line transition-colors duration-300 group-hover:bg-navy group-hover:text-white group-hover:ring-heading">
                   <Icon name={o.icon} className="size-6" />
                 </span>
                 <h3 className="mt-8 text-xl font-semibold">{o.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-muted">{o.text}</p>
-                <Link to={quoteUrl} className="mt-8 inline-flex items-center gap-2 border-t border-line pt-5 text-sm font-semibold text-navy hover:text-blue-brand">
+                <Link to={quoteUrl} className="mt-8 inline-flex items-center gap-2 border-t border-line pt-5 text-sm font-semibold text-heading hover:text-blue-brand">
                   Ask about this <Arrow />
                   <span className="sr-only">: {o.title}</span>
                 </Link>
@@ -183,7 +183,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         <section
           id="machines"
           aria-labelledby="machines-heading"
-          className={`scroll-mt-4 py-24 sm:py-28 md:scroll-mt-12 lg:scroll-mt-16 ${leadsWithProducts ? 'bg-surface' : 'border-t border-line bg-white'}`}
+          className={`scroll-mt-4 py-24 sm:py-28 md:scroll-mt-12 lg:scroll-mt-16 ${leadsWithProducts ? 'bg-section' : 'border-t border-line bg-page'}`}
         >
           <div className="container-page">
             <SectionHeading
@@ -269,7 +269,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
               <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} />
             </div>
-            <div className="absolute bottom-4 left-4 flex items-center gap-4 rounded-(--radius-card) bg-white p-5 pr-7 text-navy shadow-(--shadow-lift) sm:left-0 lg:-left-2">
+            <div className="absolute bottom-4 left-4 flex items-center gap-4 rounded-(--radius-card) bg-card p-5 pr-7 text-heading shadow-(--shadow-lift) sm:left-0 lg:-left-2">
               <span className="grid size-12 place-items-center rounded-full bg-surface text-blue-brand">
                 <Icon name="mail" className="size-5" />
               </span>
@@ -305,12 +305,12 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       )}
 
       {/* Benefits */}
-      <section id="benefits" aria-labelledby="benefits-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 bg-surface py-24 sm:py-28 ">
+      <section id="benefits" aria-labelledby="benefits-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 bg-section py-24 sm:py-28">
         <div className="container-page grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-(--radius-card)">
               {catalogue ? (
-                <ArtPanel variant={service.slug === 'card-machines' ? 'portable' : 'dual-screen'} className="aspect-[4/5] content-center bg-white" />
+                <ArtPanel variant={service.slug === 'card-machines' ? 'portable' : 'dual-screen'} className="aspect-[4/5] content-center bg-card" />
               ) : (
                 <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 30rem, 100vw" maxWidth={1080} />
               )}
@@ -375,12 +375,12 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
               Plain-English guidance on the things that matter most, so you can compare options with confidence.
             </p>
-            <div className="mt-10 flex items-center gap-4 rounded-(--radius-card) bg-surface p-6">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-blue-brand ring-1 ring-line">
+            <div className="mt-10 flex items-center gap-4 rounded-(--radius-card) bg-card p-6 ring-1 ring-line shadow-(--shadow-card)">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-card text-blue-brand ring-1 ring-line">
                 <Icon name="headset" className="size-5" />
               </span>
               <p className="text-sm leading-relaxed text-muted">
-                <span className="block font-semibold text-navy">Still not sure?</span>
+                <span className="block font-semibold text-heading">Still not sure?</span>
                 <Link to="/contact/book-an-appointment" className="link">
                   Book a free consultation
                 </Link>{' '}

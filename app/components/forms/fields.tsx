@@ -3,12 +3,12 @@ import type { InputHTMLAttributes, ReactNode, RefObject, SelectHTMLAttributes, T
 export type Errors = Record<string, string>
 
 const control =
-  'mt-2 block min-h-12 w-full rounded-lg border bg-white px-4 py-3 text-base text-ink transition-shadow placeholder:text-muted/80 focus:border-navy focus:shadow-[0_0_0_4px_rgb(31_94_168/0.15)] focus:outline-none'
+  'mt-2 block min-h-12 w-full rounded-lg border bg-field px-4 py-3 text-base text-ink transition-shadow placeholder:text-muted/80 focus:border-blue-brand focus:shadow-[0_0_0_4px_rgb(95_168_255/0.22)] focus:outline-none'
 const border = (error?: string) => (error ? 'border-red-700' : 'border-line-strong')
 
 function Label({ id, label, required }: { id: string; label: string; required?: boolean }) {
   return (
-    <label htmlFor={id} className="block text-[0.95rem] font-semibold text-navy">
+    <label htmlFor={id} className="block text-[0.95rem] font-semibold text-heading">
       {label}
       {required ? (
         <span className="ml-1 text-red-700" aria-hidden="true">
@@ -144,7 +144,7 @@ export function ChoiceGroup({
   const id = `f-${name}`
   return (
     <fieldset aria-describedby={describedBy(id, hint, error)} aria-invalid={error ? true : undefined} id={id} tabIndex={-1}>
-      <legend className="font-semibold text-navy">
+      <legend className="font-semibold text-heading">
         {legend}
         {required && (
           <span className="ml-1 text-red-700" aria-hidden="true">
@@ -157,14 +157,14 @@ export function ChoiceGroup({
         {options.map((o) => (
           <label
             key={o.value}
-            className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 transition-colors hover:bg-surface has-[:checked]:border-navy has-[:checked]:bg-surface ${border(error)}`}
+            className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 transition-colors hover:bg-surface has-[:checked]:border-heading has-[:checked]:bg-surface ${border(error)}`}
           >
             <input
               type={type}
               name={name}
               value={o.value}
               defaultChecked={defaultValues.includes(o.value)}
-              className="size-5 shrink-0 accent-navy"
+              className="size-5 shrink-0 accent-blue-brand"
             />
             <span>{o.label}</span>
           </label>
@@ -188,7 +188,7 @@ export function ConsentField({ error, children }: { error?: string; children: Re
           required
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-5 shrink-0 accent-navy"
+          className="mt-0.5 size-5 shrink-0 accent-blue-brand"
         />
         <span className="leading-relaxed">
           {children}

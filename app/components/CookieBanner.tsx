@@ -21,7 +21,7 @@ export function CookieBanner() {
     <section
       id="cookie-banner"
       aria-label="Cookie consent"
-      className="fixed inset-x-3 bottom-3 z-50 max-w-xl rounded-(--radius-card) bg-white p-6 shadow-(--shadow-lift) ring-1 ring-line sm:right-auto sm:bottom-6 sm:left-6 sm:p-7"
+      className="fixed inset-x-3 bottom-3 z-50 max-w-xl rounded-(--radius-card) bg-card p-6 shadow-(--shadow-lift) ring-1 ring-line sm:right-auto sm:bottom-6 sm:left-6 sm:p-7"
     >
       <h2 className="text-2xl">Cookies on our website</h2>
       <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">

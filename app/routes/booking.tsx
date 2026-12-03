@@ -37,7 +37,7 @@ export default function Booking() {
             <BookingForm />
           </div>
           <aside aria-labelledby="expect-heading" className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-(--radius-card) bg-surface p-8">
+            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card)">
               <h2 id="expect-heading" className="text-3xl">
                 What to expect
               </h2>
@@ -51,7 +51,7 @@ export default function Booking() {
                 ]}
               />
             </div>
-            <div className="rounded-(--radius-card) bg-surface p-8">
+            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card)">
               <h2 className="text-3xl">Have these to hand</h2>
               <CheckList className="mt-5" items={['A recent energy or broadband bill', 'Your contract end dates, if known', 'Any questions you’d like to ask']} />
             </div>
