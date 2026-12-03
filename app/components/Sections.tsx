@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import type { Faq, Service } from '../content/services'
 import { serviceNoun, servicePath } from '../content/services'
 import { site } from '../content/site'
-import { stock, type StockImage as StockImageData } from '../content/stockImages'
+import { stock, type SiteImage } from '../content/stockImages'
 import type { TeamMember } from '../content/team'
 import { testimonials } from '../content/testimonials'
 import type { Crumb } from '../lib/schema'
@@ -72,7 +72,7 @@ export function PageHero({
   title: ReactNode
   intro: ReactNode
   crumbs: Crumb[]
-  image?: StockImageData
+  image?: SiteImage
   children?: ReactNode
 }) {
   return (
@@ -313,12 +313,12 @@ export function CtaBand({
   title = 'Prefer to talk it through?',
   text = 'Book a free phone or video consultation with our team at a time that suits you — Monday to Friday, 9am to 6pm.',
   primary = { to: '/contact/book-an-appointment', label: 'Book a consultation' },
-  image = stock.about,
+  image = stock.call,
 }: {
   title?: string
   text?: string
   primary?: { to: string; label: string }
-  image?: StockImageData
+  image?: SiteImage
 }) {
   return (
     <section aria-label={title} className="py-20 sm:py-28">

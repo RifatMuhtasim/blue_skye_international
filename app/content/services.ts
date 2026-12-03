@@ -1,4 +1,4 @@
-import { stock, type StockImage } from './stockImages'
+import { stock, type SiteImage } from './stockImages'
 
 import type { IconKey } from '../components/Icon'
 
@@ -13,7 +13,7 @@ export type Service = {
   shortName: string
   primary: boolean
   icon: IconName
-  image: StockImage
+  image: SiteImage
   /** <title>, max 60 characters including the brand suffix. */
   seoTitle: string
   /** Meta description, max 155 characters. */

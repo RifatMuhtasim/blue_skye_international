@@ -8,7 +8,7 @@ import { catalogueStats, formatGBP, terminals } from '../content/cardMachines'
 import { generalFaqs } from '../content/faqs'
 import { primaryServices, secondaryServices, serviceNoun, servicePath, services } from '../content/services'
 import { site } from '../content/site'
-import { stock, stockUrl } from '../content/stockImages'
+import { stock } from '../content/stockImages'
 import { localBusinessSchema, organizationSchema, serviceListSchema } from '../lib/schema'
 import { buildMeta } from '../lib/seo'
 import type { Route } from './+types/home'
@@ -32,7 +32,7 @@ export const links: Route.LinksFunction = () => [
     rel: 'preload',
     as: 'image',
     type: 'image/avif',
-    imageSrcSet: [480, 768, 1080, 1440].map((w) => `${stockUrl(stock.hero.id, w, 'avif', HERO_ASPECT, HERO_QUALITY)} ${w}w`).join(', '),
+    imageSrcSet: stock.hero.picture.sources.avif,
     imageSizes: '100vw',
     fetchPriority: 'high',
   },
