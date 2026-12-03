@@ -156,7 +156,7 @@ export default function About() {
             <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
               <StockImage image={stock.about} aspect={HERO_ASPECT} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} />
             </div>
-            <div className="absolute bottom-4 left-4 max-w-[16rem] rounded-(--radius-card) bg-white p-5 text-navy shadow-(--shadow-lift) sm:-left-2 lg:-left-6">
+            <div className="absolute bottom-4 left-4 max-w-[16rem] rounded-(--radius-card) bg-card p-5 text-heading shadow-(--shadow-lift) sm:-left-2 lg:-left-6">
               <p className="font-display text-2xl leading-tight">“One team for everything your business runs on.”</p>
               <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Our promise</p>
             </div>
@@ -196,7 +196,7 @@ export default function About() {
       </section>
 
       {/* Story: before / after */}
-      <section aria-labelledby="story-heading" className="bg-surface py-24 sm:py-32">
+      <section aria-labelledby="story-heading" className="bg-section py-24 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <p className="eyebrow">Our story</p>
@@ -215,7 +215,7 @@ export default function About() {
             </div>
           </div>
           <div className="grid content-start gap-5 sm:grid-cols-2 lg:col-span-7 lg:pl-6">
-            <div className="reveal rounded-(--radius-card) bg-white p-8 ring-1 ring-line sm:p-10">
+            <div className="reveal rounded-(--radius-card) bg-card p-8 ring-1 ring-line sm:p-10">
               <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">Without Blue Skye</p>
               <h3 className="mt-3 font-display text-3xl font-normal">Too many suppliers</h3>
               <ul className="mt-6 space-y-4 text-[0.95rem]">
@@ -271,14 +271,14 @@ export default function About() {
           />
           <ul className="mt-14 grid gap-px overflow-hidden rounded-(--radius-card) bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
-              <li key={s.slug} className="bg-white">
+              <li key={s.slug} className="bg-card">
                 <Link to={servicePath(s.slug)} className="group flex h-full flex-col p-7 transition-colors hover:bg-surface">
-                  <span className="grid size-11 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:bg-navy group-hover:text-white group-hover:ring-navy">
+                  <span className="grid size-11 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:bg-navy group-hover:text-white group-hover:ring-heading">
                     <Icon name={s.icon} className="size-5" />
                   </span>
-                  <span className="mt-6 text-lg font-semibold text-navy">{s.shortName}</span>
+                  <span className="mt-6 text-lg font-semibold text-heading">{s.shortName}</span>
                   <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.summary}</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-blue-brand">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-heading group-hover:text-blue-brand">
                     Learn more <Icon name="arrow" className="size-4" />
                   </span>
                 </Link>
@@ -295,7 +295,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section aria-labelledby="values-heading" className="bg-surface py-24 sm:py-32">
+      <section aria-labelledby="values-heading" className="bg-section py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="values-heading"
@@ -309,7 +309,7 @@ export default function About() {
           />
           <ol className="mt-16 grid gap-5 md:grid-cols-3">
             {values.map((v, i) => (
-              <li key={v.title} className="reveal flex flex-col rounded-(--radius-card) bg-white p-8 ring-1 ring-line sm:p-10">
+              <li key={v.title} className="reveal flex flex-col rounded-(--radius-card) bg-card p-8 ring-1 ring-line sm:p-10">
                 <div className="flex items-center justify-between">
                   <span className="grid size-12 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
                     <Icon name={v.icon} className="size-5" />
@@ -384,7 +384,7 @@ export default function About() {
           <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m) => (
               <li key={m.name} className="reveal group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-gradient-to-b from-surface to-surface-2 ring-1 ring-line">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-gradient-to-b from-surface to-section ring-1 ring-line">
                   {m.photo ? (
                     <LocalImage
                       picture={m.photo}
@@ -394,7 +394,7 @@ export default function About() {
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-5 p-6" data-placeholder="client-content">
-                      <span aria-hidden="true" className="grid size-28 place-items-center rounded-full bg-white font-display text-5xl text-blue-brand ring-1 ring-line">
+                      <span aria-hidden="true" className="grid size-28 place-items-center rounded-full bg-card font-display text-5xl text-blue-brand ring-1 ring-line">
                         {m.name.replace(/[^A-Z]/g, '').slice(0, 2)}
                       </span>
                       <Placeholder>Photo to be supplied</Placeholder>
@@ -425,7 +425,7 @@ export default function About() {
             </p>
             <ul className="mt-10 flex flex-wrap gap-2.5">
               {sectors.map((s) => (
-                <li key={s} className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-navy ring-1 ring-line">
+                <li key={s} className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-heading ring-1 ring-line">
                   {s}
                 </li>
               ))}
@@ -449,12 +449,12 @@ export default function About() {
                 ).map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 py-3.5">
                     <dt className="text-muted">{label}</dt>
-                    <dd className="font-medium text-navy">{value ?? <Placeholder>To be supplied</Placeholder>}</dd>
+                    <dd className="font-medium text-heading">{value ?? <Placeholder>To be supplied</Placeholder>}</dd>
                   </div>
                 ))}
                 <div className="grid grid-cols-[9rem_1fr] gap-4 py-3.5">
                   <dt className="text-muted">Contact</dt>
-                  <dd className="space-y-1 font-medium text-navy">
+                  <dd className="space-y-1 font-medium text-heading">
                     <a href={`tel:${site.phone.tel}`} className="block hover:text-blue-brand">
                       {site.phone.display}
                     </a>

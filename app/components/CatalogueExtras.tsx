@@ -9,7 +9,7 @@ export function DeviceShowcase({ tabs }: { tabs: CatalogueTab[] }) {
   const stats = catalogueStats(tabs)
   const showTerminals = tabs.includes('terminals')
   return (
-    <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-white via-surface to-sky-100 p-6 sm:p-8">
+    <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-card via-surface to-sky-100 p-6 sm:p-8">
       <div aria-hidden="true" className="absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-sky-brand/25 blur-3xl" />
       {/* Overlapping device line-up: two supporting devices behind a larger hero device. */}
       <div className="relative mx-auto aspect-[4/3] w-full max-w-[34rem]" role="group" aria-label="Payment devices available">
@@ -29,7 +29,7 @@ export function DeviceShowcase({ tabs }: { tabs: CatalogueTab[] }) {
           Rentals from {formatGBP(stats.fromRental)}/month
         </span>
         {stats.fromDebit !== undefined && (
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy shadow-(--shadow-card) ring-1 ring-line">
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-semibold text-heading shadow-(--shadow-card) ring-1 ring-line">
             <Icon name="card" className="size-4 text-blue-brand" />
             Debit cards from {stats.fromDebit}%
           </span>
@@ -77,24 +77,24 @@ export function MachineChooser() {
                 e.preventDefault()
                 showInCatalogue(c.target)
               }}
-              className="group flex h-full flex-col rounded-[1.375rem] bg-white p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-(--shadow-lift) hover:ring-navy/20"
+              className="group flex h-full flex-col rounded-[1.375rem] bg-card p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-(--shadow-lift) hover:ring-heading/20"
             >
               <ArtPanel variant={c.art} size="sm" />
               <span className="flex flex-1 flex-col px-3 pt-5 pb-3">
                 <span className="text-xs font-semibold tracking-[0.16em] text-blue-brand uppercase">For {c.need.toLowerCase()}</span>
-                <span className="mt-2 block text-lg font-semibold text-navy">{c.recommendation}</span>
+                <span className="mt-2 block text-lg font-semibold text-heading">{c.recommendation}</span>
                 <span className="mt-2 block flex-1 text-sm leading-relaxed text-muted">{c.text}</span>
                 <span className="mt-5 flex items-center justify-between border-t border-line pt-4 text-sm">
                   <span className="text-muted">
                     {from === 0 ? (
-                      <strong className="font-semibold text-navy">No monthly fee option</strong>
+                      <strong className="font-semibold text-heading">No monthly fee option</strong>
                     ) : (
                       <>
-                        From <strong className="font-semibold text-navy">{formatGBP(from ?? 0)}/month</strong>
+                        From <strong className="font-semibold text-heading">{formatGBP(from ?? 0)}/month</strong>
                       </>
                     )}
                   </span>
-                  <span className="grid size-8 place-items-center rounded-full bg-surface text-navy transition-colors group-hover:bg-navy group-hover:text-white">
+                  <span className="grid size-8 place-items-center rounded-full bg-surface text-heading transition-colors group-hover:bg-navy group-hover:text-white">
                     <Icon name="arrow" className="size-4" />
                   </span>
                 </span>

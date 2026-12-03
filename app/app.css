@@ -55,53 +55,69 @@
   --font-display: 'Instrument Serif', 'Serif Fallback', ui-serif, Georgia, serif;
 
   /*
-   * Palette: a deep midnight navy and warm ivory carry the layout; the logo blue is the
-   * action colour; the brand sky blue #00adf1 is reserved for fine accents.
+   * Palette: "indigo night". A deep indigo canvas lit by blue → violet glows, frosted indigo glass
+   * cards with luminous hairline borders, and an azure → violet gradient for actions and accent
+   * words — the same family as the brand moodboard (Blue, Sapphire, Persian, Electric, Celeste).
    */
-  --color-sky-brand: #00adf1; /* accents on dark backgrounds — not for small text on white */
-  --color-sky-50: #f0f9fe;
-  --color-sky-100: #ddf1fb;
-  --color-sky-200: #b6e2f7;
-  --color-blue-brand: #1f5ea8; /* links and actions (7:1 on white) */
-  --color-blue-700: #194f8f;
-  --color-blue-800: #133d70;
-  --color-navy: #0a1b30; /* headings, dark sections */
-  --color-navy-800: #0f2540;
-  --color-navy-900: #06111f;
-  --color-ink: #1f2933; /* body text */
-  --color-muted: #545f6b; /* secondary text (AA on white and ivory) */
-  --color-line: #e7e3db; /* warm hairlines */
-  --color-line-strong: #7a8592; /* form control borders (3:1+) */
-  --color-surface: #f7f5f0; /* warm ivory sections */
-  --color-surface-2: #efebe3;
+  --color-sky-brand: #00adf1; /* logo sky blue — fine accents only */
+  --color-sky-50: rgb(130 140 255 / 0.12);
+  --color-sky-100: rgb(130 140 255 / 0.2);
+  --color-sky-200: #c3c8ff;
+  --color-azure: #4f7dff; /* primary action, gradient start */
+  --color-violet: #7c5cff; /* electric violet, gradient end */
+  --color-blue-brand: #8ea8ff; /* links, eyebrows, icons (≈ 8:1 on the canvas) */
+  --color-blue-700: #b0c0ff;
+  --color-blue-800: #d4dcff;
+  --color-navy: #0e1238; /* raised solid panels: feature bands, badges */
+  --color-navy-800: #151a4d;
+  --color-navy-900: #070922; /* deep indigo canvas, hero, header, footer */
+  --color-heading: #f5f6ff;
+  --color-ink: #cdd2ee; /* body text */
+  --color-muted: #9aa1c8; /* secondary text (≈ 7:1 on the canvas, ≥ 5.5:1 on cards) */
+  --color-line: rgb(140 150 255 / 0.16); /* indigo hairlines, card borders */
+  --color-line-strong: rgb(160 170 255 / 0.32); /* form control borders */
+  --color-page: rgb(7 9 34 / 0.5);
+  --color-section: rgb(28 26 92 / 0.22); /* alternating bands, with a violet glow at the foot */
+  --color-card: rgb(20 24 68 / 0.55); /* frosted indigo glass cards */
+  --color-field: rgb(6 8 30 / 0.7); /* form inputs */
+  --color-surface: rgb(130 140 255 / 0.07); /* tints inside cards: chips, hovers, zebra rows */
+  --color-surface-2: rgb(130 140 255 / 0.13);
+  --color-red-700: #ff9b9b; /* form errors on dark */
   --color-whatsapp: #128c4b;
 
   --radius-card: 1.125rem;
-  --shadow-card: 0 1px 2px rgb(10 27 48 / 0.04), 0 12px 32px -16px rgb(10 27 48 / 0.12);
-  --shadow-lift: 0 1px 2px rgb(10 27 48 / 0.05), 0 28px 60px -24px rgb(10 27 48 / 0.3);
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 48px -30px rgb(0 0 0 / 0.9), 0 0 40px -24px rgb(99 102 241 / 0.45);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(140 150 255 / 0.3), 0 32px 64px -32px rgb(0 0 0 / 0.95), 0 0 70px -24px rgb(110 92 255 / 0.6);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
+    color-scheme: dark;
+    background-color: var(--color-navy-900);
+    background-image: linear-gradient(180deg, #060819 0%, #080a26 35%, #0c0b33 70%, #110c3d 100%);
+    background-attachment: fixed;
     scroll-padding-top: 7rem; /* keep anchor targets & focused fields clear of the sticky header */
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply font-sans text-ink antialiased;
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip; /* decorative offsets (floating quote cards) never cause sideways scroll */
     font-feature-settings: 'ss01', 'cv11';
   }
   h1,
   h2 {
-    @apply font-display font-normal text-balance text-navy;
+    @apply font-display font-normal text-balance text-heading;
     letter-spacing: -0.015em;
     line-height: 1.04;
   }
   h3,
   h4 {
-    @apply text-balance text-navy;
+    @apply text-balance text-heading;
     letter-spacing: -0.01em;
   }
   p {
@@ -116,9 +132,51 @@
   .bg-navy-900 :focus-visible {
     outline-color: var(--color-sky-brand);
   }
+  /* Headline treatment from the brand moodboard: white → ice-blue body, azure → violet accent words. */
+  h1 {
+    background: linear-gradient(180deg, #ffffff 35%, #d4d8ff 75%, #b9bfff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h1 em,
+  h2 em,
+  .text-gradient {
+    background: linear-gradient(100deg, #7dd3fc 0%, #818cf8 50%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.08em; /* keep italic overhang from clipping */
+  }
+  option {
+    background: #0b1638;
+    color: var(--color-ink);
+  }
+  /* Frosted glass: every card picks up blur and a soft azure glow (added to any ring/shadow utility). */
+  .bg-card {
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    --tw-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 24px 48px -30px rgb(0 0 0 / 0.9), 0 0 40px -24px rgb(99 102 241 / 0.45);
+  }
+  /* Bands are separated by light hairlines, not heavy colour changes. */
+  .bg-section {
+    background-image:
+      radial-gradient(60% 55% at 50% 120%, rgb(124 92 255 / 0.26), transparent 70%),
+      radial-gradient(40% 45% at 0% 0%, rgb(34 211 238 / 0.07), transparent 70%),
+      radial-gradient(40% 45% at 100% 10%, rgb(79 125 255 / 0.1), transparent 70%),
+      linear-gradient(180deg, rgb(8 10 36 / 0.2), rgb(22 16 70 / 0.35)),
+      linear-gradient(90deg, transparent, rgb(160 170 255 / 0.35) 30%, rgb(192 132 252 / 0.35) 70%, transparent),
+      linear-gradient(90deg, transparent, rgb(160 170 255 / 0.18) 50%, transparent);
+    background-repeat: no-repeat;
+    background-size: auto, auto, auto, auto, 100% 1px, 100% 1px;
+    background-position: center, center, center, center, top, bottom;
+  }
   ::selection {
-    background: var(--color-sky-200);
-    color: var(--color-navy);
+    background: rgb(129 140 248 / 0.45);
+    color: #fff;
+  }
+  html {
+    scrollbar-color: rgb(129 140 248 / 0.35) var(--color-navy-900);
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -151,19 +209,25 @@ html[data-consent] #cookie-banner {
   }
 }
 @utility btn-primary {
-  @apply btn bg-navy text-white shadow-[0_1px_0_rgb(255_255_255/0.08)_inset,0_10px_24px_-12px_rgb(10_27_48/0.6)] hover:bg-blue-brand;
+  @apply btn text-white;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 0 0 1px rgb(124 110 255 / 0.55), 0 10px 30px -10px rgb(110 92 255 / 0.75);
+  &:hover {
+    background: linear-gradient(135deg, #4f8ff7 0%, #7275f3 50%, #9a6bf7 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 1px rgb(150 140 255 / 0.8), 0 14px 40px -10px rgb(124 92 255 / 0.9);
+  }
 }
 @utility btn-light {
-  @apply btn bg-white text-navy hover:bg-sky-50;
+  @apply btn bg-white text-navy-900 hover:bg-sky-200;
 }
 @utility btn-white {
   @apply btn-light;
 }
 @utility btn-outline {
-  @apply btn border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-white;
+  @apply btn border border-white/25 text-heading hover:border-blue-brand hover:bg-white/10;
 }
 @utility btn-outline-light {
-  @apply btn border border-white/35 text-white hover:border-white hover:bg-white hover:text-navy;
+  @apply btn border border-white/35 text-white hover:border-white hover:bg-white hover:text-navy-900;
 }
 
 /* Small uppercase label with a leading rule, used above section headings. */
@@ -182,7 +246,7 @@ html[data-consent] #cookie-banner {
   @apply font-semibold text-blue-brand underline decoration-blue-brand/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-blue-brand;
 }
 @utility card {
-  @apply rounded-(--radius-card) bg-white ring-1 ring-line;
+  @apply rounded-(--radius-card) bg-card ring-1 ring-line;
 }
 @utility display-xl {
   @apply font-display text-[2.9rem] leading-[1] sm:text-[4.25rem] lg:text-[5.25rem];
@@ -228,7 +292,7 @@ html[data-consent] #cookie-banner {
 }
 @keyframes header-elevate {
   to {
-    box-shadow: 0 10px 30px -18px rgb(10 27 48 / 0.35);
+    box-shadow: 0 12px 34px -16px rgb(0 0 0 / 0.8), 0 1px 0 rgb(108 176 255 / 0.12);
   }
 }
 @supports (animation-timeline: view()) {
@@ -243,5 +307,261 @@ html[data-consent] #cookie-banner {
       animation-timeline: scroll(root);
       animation-range: 0 120px;
     }
+  }
+}
+
+/*
+ * Backdrop: three fixed layers behind every page.
+ *  1. body::before — a slow aurora: large, heavily blurred blue/indigo light that drifts over ~45s.
+ *  2. body::after  — a blueprint line grid (96px major / 24px minor) that fades toward the edges.
+ *  3. html::after  — film grain over everything at very low opacity, which removes gradient banding.
+ * Transform/opacity only (GPU-composited) and frozen for visitors who prefer reduced motion.
+ */
+body::before,
+body::after,
+html::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+}
+body::before,
+body::after {
+  z-index: -1;
+}
+body::before {
+  inset: -25%;
+  background:
+    radial-gradient(30% 26% at 14% 8%, rgb(34 211 238 / 0.12), transparent 70%),
+    radial-gradient(38% 32% at 30% 18%, rgb(59 110 255 / 0.22), transparent 70%),
+    radial-gradient(36% 32% at 86% 26%, rgb(99 102 241 / 0.24), transparent 70%),
+    radial-gradient(46% 38% at 55% 96%, rgb(147 92 246 / 0.24), transparent 70%);
+  filter: blur(30px);
+  animation:
+    aurora 32s ease-in-out infinite alternate,
+    aurora-hue 18s ease-in-out infinite alternate;
+}
+body::after {
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(150 160 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(150 160 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(150 160 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(150 160 255 / 0.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(130% 95% at 50% 0%, #000 25%, rgb(0 0 0 / 0.35) 60%, transparent 90%);
+  mask-image: radial-gradient(130% 95% at 50% 0%, #000 25%, rgb(0 0 0 / 0.35) 60%, transparent 90%);
+}
+html::after {
+  inset: 0;
+  z-index: 100;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate3d(7%, 5%, 0) scale(1.12) rotate(4deg); }
+  66% { transform: translate3d(-6%, 3%, 0) scale(1.05) rotate(-3deg); }
+  100% { transform: translate3d(3%, -4%, 0) scale(1.1) rotate(2deg); }
+}
+/* The glow breathes between cyan-blue and violet. */
+@keyframes aurora-hue {
+  0% { filter: blur(30px) hue-rotate(-18deg) saturate(1.1); opacity: 0.85; }
+  50% { filter: blur(30px) hue-rotate(8deg) saturate(1.25); opacity: 1; }
+  100% { filter: blur(30px) hue-rotate(28deg) saturate(1.15); opacity: 0.9; }
+}
+
+/* Interactive glass cards lift and glow on hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.bg-card,
+  .group.bg-card {
+    transition: transform 0.4s var(--ease-out-soft), --tw-shadow 0.4s;
+  }
+  a.bg-card:hover,
+  .group.bg-card:hover {
+    transform: translateY(-3px);
+    --tw-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(140 150 255 / 0.3), 0 30px 60px -30px rgb(0 0 0 / 0.95), 0 0 60px -22px rgb(110 92 255 / 0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+/*
+ * Premium edges: every glass card gets a 1px gradient border — bright along the top, fading
+ * down the sides, with a faint violet return at the base — drawn with a masked pseudo-element
+ * so it follows the card radius. Cards positioned with utilities (absolute/sticky) keep theirs.
+ */
+@layer base {
+  /* In the base layer so positioning utilities (absolute, sticky…) on a card still win. */
+  .bg-card,
+  .card {
+    position: relative;
+  }
+}
+.bg-card::after,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgb(190 200 255 / 0.4), rgb(140 150 255 / 0.08) 38%, rgb(140 150 255 / 0.05) 70%, rgb(167 139 250 / 0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+@media (hover: hover) {
+  a.bg-card:hover::after,
+  .group.bg-card:hover::after,
+  .group.card:hover::after {
+    background: linear-gradient(180deg, rgb(125 211 252 / 0.7), rgb(129 140 248 / 0.35) 45%, rgb(192 132 252 / 0.55));
+  }
+}
+
+/* Photography sits in a soft frame so bright images don't punch holes in the dark layout. */
+main img {
+  outline: 1px solid rgb(255 255 255 / 0.06);
+  outline-offset: -1px;
+}
+
+/* Header gets a gradient hairline instead of a flat rule. */
+header.header-elevate {
+  border-bottom-color: transparent;
+  background-image: linear-gradient(90deg, transparent, rgb(160 170 255 / 0.3) 25%, rgb(192 132 252 / 0.3) 75%, transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: bottom;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Motion layer. Everything below is decorative, GPU-friendly, and switched off for visitors who
+ * prefer reduced motion (see the block at the end).
+ * --------------------------------------------------------------------------------------------- */
+@property --edge-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* 1. Blueprint grid drifts slowly diagonally, and a soft beam of light sweeps across it. */
+body::after {
+  inset: -96px;
+  animation: grid-drift 40s linear infinite;
+}
+@keyframes grid-drift {
+  to { transform: translate3d(96px, 96px, 0); }
+}
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(125 211 252 / 0.05) 45%, rgb(167 139 250 / 0.07) 50%, rgb(125 211 252 / 0.05) 55%, transparent 65%);
+  background-size: 250% 100%;
+  mix-blend-mode: screen;
+  animation: beam-sweep 14s ease-in-out infinite;
+}
+@keyframes beam-sweep {
+  0% { background-position: 120% 0; }
+  60%, 100% { background-position: -120% 0; }
+}
+
+/* 2. Alternating sections: the violet glow at the foot slowly breathes. */
+.bg-section {
+  animation: section-glow 9s ease-in-out infinite alternate;
+}
+@keyframes section-glow {
+  from { background-size: 100% 100%, auto, auto, auto, 100% 1px, 100% 1px; }
+  to { background-size: 130% 125%, auto, auto, auto, 100% 1px, 100% 1px; }
+}
+
+/* 3. Accent words: the cyan → indigo → violet gradient flows through the letters. */
+h1 em,
+h2 em,
+.text-gradient {
+  background-image: linear-gradient(100deg, #7dd3fc 0%, #818cf8 25%, #c084fc 50%, #818cf8 75%, #7dd3fc 100%);
+  background-size: 200% 100%;
+  animation: text-flow 8s linear infinite;
+}
+@keyframes text-flow {
+  to { background-position: -200% 0; }
+}
+
+/* 4. Primary buttons: the gradient drifts and a highlight glints across every few seconds. */
+.btn-primary {
+  background-size: 200% 200% !important;
+  background-image: linear-gradient(135deg, #3b82f6 0%, #6366f1 30%, #8b5cf6 55%, #6366f1 80%, #3b82f6 100%) !important;
+  animation: btn-flow 6s ease-in-out infinite alternate;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-primary:hover {
+  filter: brightness(1.12) saturate(1.1);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: btn-glint 5s ease-in-out infinite;
+}
+@keyframes btn-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes btn-glint {
+  0%, 60% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+
+/* 5. Card edges: on hover the border becomes a rotating cyan/indigo/violet light. */
+@media (hover: hover) {
+  a.bg-card:hover::after,
+  .group.bg-card:hover::after,
+  .group.card:hover::after {
+    background: conic-gradient(from var(--edge-angle), rgb(125 211 252 / 0.85), rgb(129 140 248 / 0.25) 25%, rgb(192 132 252 / 0.85) 50%, rgb(129 140 248 / 0.25) 75%, rgb(125 211 252 / 0.85));
+    animation: edge-spin 4s linear infinite;
+  }
+}
+@keyframes edge-spin {
+  to { --edge-angle: 360deg; }
+}
+
+/* 6. Small badges on dark (e.g. "Card machine offer") pulse softly. */
+.bg-sky-brand {
+  animation: badge-pulse 3.2s ease-in-out infinite;
+}
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(0 173 241 / 0.45); }
+  50% { box-shadow: 0 0 0 6px rgb(0 173 241 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  html::before,
+  .bg-section,
+  h1 em,
+  h2 em,
+  .text-gradient,
+  .btn-primary,
+  .btn-primary::before,
+  .bg-sky-brand,
+  a.bg-card:hover::after,
+  .group.bg-card:hover::after,
+  .group.card:hover::after {
+    animation: none !important;
+  }
+  .btn-primary::before {
+    display: none;
   }
 }

@@ -200,7 +200,7 @@ export function ServiceSelect({
         aria-labelledby={labelId}
         hidden={!open}
         style={{ maxHeight: placement.maxHeight }}
-        className={`absolute right-0 left-0 z-40 overflow-y-auto overscroll-contain rounded-2xl bg-white p-1.5 text-left shadow-(--shadow-lift) ring-1 ring-line ${
+        className={`absolute right-0 left-0 z-40 overflow-y-auto overscroll-contain rounded-2xl bg-card p-1.5 text-left shadow-(--shadow-lift) ring-1 ring-line ${
           placement.up ? 'bottom-full mb-2' : 'top-full mt-2'
         }`}
       >
@@ -229,13 +229,13 @@ export function ServiceSelect({
               >
                 <span
                   className={`grid size-9 shrink-0 place-items-center rounded-full ring-1 transition-colors ${
-                    isSelected ? 'bg-navy text-white ring-navy' : 'bg-white text-blue-brand ring-line'
+                    isSelected ? 'bg-navy text-white ring-heading' : 'bg-card text-blue-brand ring-line'
                   }`}
                 >
                   <Icon name={s.icon} className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[0.95rem] font-semibold text-navy">{s.shortName}</span>
+                  <span className="block text-[0.95rem] font-semibold text-heading">{s.shortName}</span>
                   <span className="block truncate text-xs text-muted">{s.tagline}</span>
                 </span>
                 {isSelected && <Icon name="check" className="size-4 shrink-0 text-blue-brand" strokeWidth={2.6} />}

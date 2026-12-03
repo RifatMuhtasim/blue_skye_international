@@ -25,7 +25,7 @@ export default function NotFound() {
       <ul className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
         {primaryServices.map((s) => (
           <li key={s.slug}>
-            <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-2xl p-4 text-left font-semibold text-navy ring-1 ring-line hover:bg-surface hover:ring-navy/30">
+            <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-2xl p-4 text-left font-semibold text-heading ring-1 ring-line hover:bg-surface hover:ring-heading/30">
               <Icon name={s.icon} className="size-6 text-blue-brand" /> {s.shortName}
             </Link>
           </li>

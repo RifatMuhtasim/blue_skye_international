@@ -38,7 +38,7 @@ function Price({ amount, suffix = '/month', note, from = false }: { amount: numb
     <div>
       {from && <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">From</p>}
       <p className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-display text-[3.25rem] leading-none text-navy">{formatGBP(amount)}</span>
+        <span className="font-display text-[3.25rem] leading-none text-heading">{formatGBP(amount)}</span>
         <span className="text-sm font-medium text-muted">{suffix}</span>
       </p>
       {note && <p className="mt-1 text-sm text-muted">{note}</p>}
@@ -57,7 +57,7 @@ function Badge({ children }: { children: ReactNode }) {
 
 function Chip({ children, icon }: { children: ReactNode; icon?: 'calendar' | 'clock' }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-navy ring-1 ring-line">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-heading ring-1 ring-line">
       {icon && <Icon name={icon} className="size-3.5 text-blue-brand" />}
       {children}
     </span>
@@ -71,7 +71,7 @@ function KeyRates({ fees }: { fees: Fee[] }) {
   if (!debit && !credit) {
     return (
       <p className="rounded-xl bg-surface px-4 py-3.5 text-sm text-muted ring-1 ring-line">
-        <span className="font-semibold text-navy">Card rates</span> confirmed in your tailored quote
+        <span className="font-semibold text-heading">Card rates</span> confirmed in your tailored quote
       </p>
     )
   }
@@ -83,7 +83,7 @@ function KeyRates({ fees }: { fees: Fee[] }) {
       ].map(([label, value]) => (
         <div key={label} className="rounded-xl bg-surface px-4 py-3.5 ring-1 ring-line">
           <dt className="text-xs font-medium text-muted">{label}</dt>
-          <dd className="mt-1 font-display text-3xl leading-none text-navy">{value ?? '—'}</dd>
+          <dd className="mt-1 font-display text-3xl leading-none text-heading">{value ?? '—'}</dd>
         </div>
       ))}
     </dl>
@@ -97,7 +97,7 @@ const FeeRows = ({ fees }: { fees: Fee[] }) => (
         <th scope="row" className="py-2.5 pr-4 text-left font-normal text-muted">
           {f.label}
         </th>
-        <td className="py-2.5 text-right font-semibold text-navy tabular-nums">{f.value}</td>
+        <td className="py-2.5 text-right font-semibold text-heading tabular-nums">{f.value}</td>
       </tr>
     ))}
   </>
@@ -157,7 +157,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
     <article
       id={machineAnchor(terminal.id)}
       aria-labelledby={`t-${terminal.id}`}
-      className="scroll-mt-8 overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-line lg:scroll-mt-20"
+      className="scroll-mt-8 overflow-hidden rounded-[1.5rem] bg-card ring-1 ring-line lg:scroll-mt-20"
     >
       <div className="grid lg:grid-cols-12">
         {/* Device */}
@@ -168,7 +168,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
             {terminal.model}
           </h4>
           <p className="mt-2 text-sm text-muted">
-            Plans from <strong className="font-semibold text-navy">{formatGBP(from)}/month</strong> · {terminal.connectivity}
+            Plans from <strong className="font-semibold text-heading">{formatGBP(from)}/month</strong> · {terminal.connectivity}
           </p>
           <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-sm">
             {terminal.keyFeatures.map((f) => (
@@ -180,7 +180,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
           </ul>
           {terminal.specs && (
             <details className="group mt-6 rounded-xl ring-1 ring-line [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-semibold text-navy">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-semibold text-heading">
                 Full specification
                 <Icon name="chevron" className="size-4 transition-transform group-open:rotate-180" />
               </summary>
@@ -203,9 +203,9 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
           {terminal.plans.map((p) => {
             const total = steppedTotal(p)
             return (
-              <section key={p.id} aria-labelledby={`p-${p.id}`} className="flex flex-col bg-white p-6 sm:p-8">
+              <section key={p.id} aria-labelledby={`p-${p.id}`} className="flex flex-col bg-card p-6 sm:p-8">
                 <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
-                  <h5 id={`p-${p.id}`} className="text-lg font-semibold text-navy">
+                  <h5 id={`p-${p.id}`} className="text-lg font-semibold text-heading">
                     {p.name}
                   </h5>
                   {p.badge && <Badge>{p.badge}</Badge>}
@@ -228,7 +228,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
 
                 {p.rentalOptions && (
                   <p className="mt-4 text-sm text-muted">
-                    <span className="font-semibold text-navy">Rental options: </span>
+                    <span className="font-semibold text-heading">Rental options: </span>
                     {p.rentalOptions.length > 6
                       ? `${formatGBP(p.rentalOptions[0])} to ${formatGBP(p.rentalOptions[p.rentalOptions.length - 1])} a month`
                       : p.rentalOptions.map(formatGBP).join(' · ')}
@@ -248,7 +248,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
                 </div>
                 <Link
                   to={quoteHref(service, p.id)}
-                  className="mt-8 inline-flex items-center gap-2 self-start border-b border-navy/30 pb-0.5 text-sm font-semibold text-navy transition-colors hover:border-blue-brand hover:text-blue-brand"
+                  className="mt-8 inline-flex items-center gap-2 self-start border-b border-heading/30 pb-0.5 text-sm font-semibold text-heading transition-colors hover:border-blue-brand hover:text-blue-brand"
                 >
                   Ask about this plan <Icon name="arrow" className="size-4" />
                   <span className="sr-only">: {terminal.model}, {p.name}</span>
@@ -265,7 +265,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
 function OfferCard({ offer, service }: { offer: Offer; service: string }) {
   const hasOptions = !!(offer.priceOptions || offer.tiers)
   return (
-    <article aria-labelledby={`o-${offer.id}`} className="reveal flex flex-col rounded-[1.375rem] bg-white p-3 ring-1 ring-line">
+    <article aria-labelledby={`o-${offer.id}`} className="reveal flex flex-col rounded-[1.375rem] bg-card p-3 ring-1 ring-line">
       <div className="relative">
         <ArtPanel variant={offer.art} size="md" />
         {offer.badge && (
@@ -283,7 +283,7 @@ function OfferCard({ offer, service }: { offer: Offer; service: string }) {
         <div className="mt-6">
           {offer.price === 0 ? (
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-display text-[3.25rem] leading-none text-navy">£0</span>
+              <span className="font-display text-[3.25rem] leading-none text-heading">£0</span>
               <span className="text-sm font-medium text-muted">{offer.priceSuffix ?? '/month'}</span>
             </p>
           ) : (
@@ -317,11 +317,11 @@ function OfferCard({ offer, service }: { offer: Offer; service: string }) {
               <tbody>
                 {offer.tiers.map((t) => (
                   <tr key={t.label} className="border-t border-line">
-                    <th scope="row" className="py-2.5 text-left font-semibold text-navy">
+                    <th scope="row" className="py-2.5 text-left font-semibold text-heading">
                       {formatGBP(t.price)}/month
                     </th>
                     {['Debit card', 'Credit card'].map((l) => (
-                      <td key={l} className="py-2.5 text-right font-display text-xl text-navy tabular-nums">
+                      <td key={l} className="py-2.5 text-right font-display text-xl text-heading tabular-nums">
                         {t.fees.find((f) => f.label === l)?.value}
                       </td>
                     ))}
@@ -353,7 +353,7 @@ function OfferCard({ offer, service }: { offer: Offer; service: string }) {
         </div>
         <Link
           to={quoteHref(service, offer.id)}
-          className="mt-7 inline-flex items-center gap-2 self-start border-b border-navy/30 pb-0.5 text-sm font-semibold text-navy transition-colors hover:border-blue-brand hover:text-blue-brand"
+          className="mt-7 inline-flex items-center gap-2 self-start border-b border-heading/30 pb-0.5 text-sm font-semibold text-heading transition-colors hover:border-blue-brand hover:text-blue-brand"
         >
           Ask about this package <Icon name="arrow" className="size-4" />
           <span className="sr-only">: {offer.name}</span>
@@ -398,18 +398,18 @@ function CompareTerminals() {
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={r.key} className={i % 2 ? 'bg-surface' : 'bg-white'}>
-                <th scope="row" className={`sticky left-0 px-5 py-4 text-left ${i % 2 ? 'bg-surface' : 'bg-white'}`}>
-                  <span className="block font-semibold text-navy">{r.device}</span>
+              <tr key={r.key} className={i % 2 ? 'bg-surface' : 'bg-card'}>
+                <th scope="row" className={`sticky left-0 px-5 py-4 text-left ${i % 2 ? 'bg-surface' : 'bg-card'}`}>
+                  <span className="block font-semibold text-heading">{r.device}</span>
                   <span className="block text-xs text-muted">{r.plan}</span>
                 </th>
                 <td className="px-5 py-4">{r.type}</td>
                 <td className="px-5 py-4">{r.connectivity}</td>
                 <td className="px-5 py-4 whitespace-nowrap">{r.contract}</td>
-                <td className="px-5 py-4 font-semibold whitespace-nowrap text-navy">{r.price}</td>
+                <td className="px-5 py-4 font-semibold whitespace-nowrap text-heading">{r.price}</td>
                 <td className="px-5 py-4 whitespace-nowrap">{r.total !== undefined ? formatGBP(r.total) : '—'}</td>
-                <td className="px-5 py-4 font-semibold text-navy tabular-nums">{r.debit}</td>
-                <td className="px-5 py-4 font-semibold text-navy tabular-nums">{r.credit}</td>
+                <td className="px-5 py-4 font-semibold text-heading tabular-nums">{r.debit}</td>
+                <td className="px-5 py-4 font-semibold text-heading tabular-nums">{r.credit}</td>
               </tr>
             ))}
           </tbody>
@@ -506,14 +506,14 @@ export function MachineCatalogue({
                 onClick={() => setActive(t)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold whitespace-nowrap transition-colors sm:rounded-full sm:px-6 ${
-                  selected ? 'bg-navy text-white shadow-sm' : 'text-navy hover:bg-white'
+                  selected ? 'bg-blue-brand/20 text-white ring-1 ring-blue-brand/50 shadow-sm' : 'text-heading hover:bg-white/10'
                 }`}
               >
                 <span className="sm:hidden">{TAB_LABELS[t].short}</span>
                 <span className="hidden sm:inline">{TAB_LABELS[t].long}</span>
                 <span
                   aria-hidden="true"
-                  className={`hidden rounded-full px-2 py-0.5 text-[0.7rem] tabular-nums sm:inline ${selected ? 'bg-white/15 text-white' : 'bg-white text-muted ring-1 ring-line'}`}
+                  className={`hidden rounded-full px-2 py-0.5 text-[0.7rem] tabular-nums sm:inline ${selected ? 'bg-white/15 text-white' : 'bg-card text-muted ring-1 ring-line'}`}
                 >
                   {TAB_LABELS[t].count}
                 </span>

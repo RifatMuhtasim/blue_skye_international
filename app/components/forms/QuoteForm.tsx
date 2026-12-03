@@ -89,7 +89,7 @@ export function QuoteForm({ preselected, postcode, plan }: { preselected?: strin
         type="file"
         accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
         hint="PDF, JPG or PNG, up to 10 MB. We only use your bill to prepare your quote and store it securely."
-        className="[&_input]:file:mr-4 [&_input]:file:rounded-full [&_input]:file:border-0 [&_input]:file:bg-sky-100 [&_input]:file:px-4 [&_input]:file:py-2 [&_input]:file:font-semibold [&_input]:file:text-navy"
+        className="[&_input]:file:mr-4 [&_input]:file:rounded-full [&_input]:file:border-0 [&_input]:file:bg-sky-100 [&_input]:file:px-4 [&_input]:file:py-2 [&_input]:file:font-semibold [&_input]:file:text-heading"
         error={errors.bill}
       />
 

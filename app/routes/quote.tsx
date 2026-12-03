@@ -51,7 +51,7 @@ export default function Quote() {
             <QuoteForm key={`${prefill.service}-${prefill.postcode}-${prefill.plan}`} preselected={prefill.service} postcode={prefill.postcode} plan={prefill.plan} />
           </div>
           <aside aria-labelledby="next-heading" className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-(--radius-card) bg-surface p-8">
+            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card)">
               <h2 id="next-heading" className="text-3xl">
                 What happens next?
               </h2>
@@ -68,7 +68,7 @@ export default function Quote() {
                 ))}
               </ol>
             </div>
-            <div className="rounded-(--radius-card) bg-surface p-8">
+            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card)">
               <h2 className="text-3xl">Our promise</h2>
               <CheckList className="mt-5" items={['Free and no obligation', 'No hidden costs', 'Your data kept secure']} />
             </div>

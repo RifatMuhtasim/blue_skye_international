@@ -5,7 +5,7 @@ import { site, whatsappUrl } from '../content/site'
 import { stock } from '../content/stockImages'
 import { Icon, WhatsAppIcon } from './Icon'
 import { StockImage } from './Images'
-import { Logo } from './Logo'
+import { LogoOnDark } from './Logo'
 
 const navLinks = [
   { to: '/about', label: 'About' },
@@ -15,7 +15,7 @@ const navLinks = [
 
 const navItem = ({ isActive }: { isActive: boolean }) =>
   `relative px-4 py-2.5 text-[0.94rem] font-medium transition-colors hover:text-blue-brand after:absolute after:inset-x-4 after:-bottom-px after:h-px after:origin-left after:bg-navy after:transition-transform after:duration-300 ${
-    isActive ? 'text-navy after:scale-x-100' : 'text-ink/80 after:scale-x-0'
+    isActive ? 'text-heading after:scale-x-100' : 'text-ink/80 after:scale-x-0'
   }`
 
 export function Header() {
@@ -53,7 +53,7 @@ export function Header() {
   const servicesActive = location.pathname.startsWith('/services')
 
   return (
-    <header className="header-elevate sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80">
+    <header className="header-elevate sticky top-0 z-40 border-b border-line bg-navy-900/80 backdrop-blur-xl supports-[backdrop-filter]:bg-navy-900/60">
       {/* Top contact strip */}
       <div className="hidden bg-navy-900 text-[0.8rem] text-white/75 md:block">
         <div className="container-page flex h-9 items-center justify-between gap-6">
@@ -79,7 +79,7 @@ export function Header() {
       </div>
 
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
-        <Logo />
+        <LogoOnDark className="h-7 w-auto sm:h-9 lg:h-10" />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center">
@@ -95,7 +95,7 @@ export function Header() {
                 <Icon name="chevron" className={`size-4 transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`} />
               </button>
               {/* Full-width services panel */}
-              <div id="services-menu" hidden={!servicesOpen} className="absolute inset-x-0 top-full border-t border-line bg-white shadow-(--shadow-lift)">
+              <div id="services-menu" hidden={!servicesOpen} className="absolute inset-x-0 top-full border-t border-line bg-card shadow-(--shadow-lift)">
                 <div className="container-page grid grid-cols-12 gap-10 py-10">
                   <div className="col-span-5">
                     <p className="eyebrow">Most popular</p>
@@ -103,11 +103,11 @@ export function Header() {
                       {primaryServices.map((s) => (
                         <li key={s.slug}>
                           <Link to={servicePath(s.slug)} className="group flex items-start gap-4 rounded-xl p-3 transition-colors hover:bg-surface">
-                            <span className="grid size-11 shrink-0 place-items-center rounded-full text-blue-brand ring-1 ring-line group-hover:bg-white">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-full text-blue-brand ring-1 ring-line group-hover:bg-white/10">
                               <Icon name={s.icon} className="size-5" />
                             </span>
                             <span>
-                              <span className="block font-semibold text-navy">{s.shortName}</span>
+                              <span className="block font-semibold text-heading">{s.shortName}</span>
                               <span className="mt-0.5 block text-sm leading-snug text-muted">{s.summary}</span>
                             </span>
                           </Link>
@@ -120,7 +120,7 @@ export function Header() {
                     <ul className="mt-5 space-y-1">
                       {secondaryServices.map((s) => (
                         <li key={s.slug}>
-                          <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-xl p-3 font-semibold text-navy transition-colors hover:bg-surface">
+                          <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-xl p-3 font-semibold text-heading transition-colors hover:bg-surface">
                             <Icon name={s.icon} className="size-5 text-blue-brand" />
                             {s.shortName}
                           </Link>
@@ -161,10 +161,10 @@ export function Header() {
             </span>
             <span className="leading-tight">
               <span className="block text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">Call us</span>
-              <span className="block font-semibold text-navy">{site.phone.display}</span>
+              <span className="block font-semibold text-heading">{site.phone.display}</span>
             </span>
           </a>
-          <a href={`tel:${site.phone.tel}`} className="hidden size-12 place-items-center rounded-full text-navy hover:bg-surface sm:grid xl:hidden">
+          <a href={`tel:${site.phone.tel}`} className="hidden size-12 place-items-center rounded-full text-heading hover:bg-surface sm:grid xl:hidden">
             <Icon name="phone" className="size-5" />
             <span className="sr-only">Call us on {site.phone.display}</span>
           </a>
@@ -173,7 +173,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="grid size-12 place-items-center rounded-full text-navy hover:bg-surface lg:hidden"
+            className="grid size-12 place-items-center rounded-full text-heading hover:bg-surface lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((o) => !o)}
@@ -185,13 +185,13 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!menuOpen} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white lg:hidden">
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!menuOpen} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-card lg:hidden">
         <div className="container-page py-6">
           <p className="eyebrow">Services</p>
           <ul className="mt-3">
             {[...primaryServices, ...secondaryServices].map((s) => (
               <li key={s.slug} className="border-b border-line">
-                <NavLink to={servicePath(s.slug)} className="flex items-center gap-3 py-3.5 font-medium text-navy">
+                <NavLink to={servicePath(s.slug)} className="flex items-center gap-3 py-3.5 font-medium text-heading">
                   <Icon name={s.icon} className="size-5 text-blue-brand" />
                   {s.shortName}
                 </NavLink>
@@ -201,7 +201,7 @@ export function Header() {
           <ul className="mt-6">
             {[{ to: '/services', label: 'All services' }, ...navLinks].map((l) => (
               <li key={l.to}>
-                <NavLink to={l.to} end className="block py-2.5 font-display text-3xl text-navy">
+                <NavLink to={l.to} end className="block py-2.5 font-display text-3xl text-heading">
                   {l.label}
                 </NavLink>
               </li>

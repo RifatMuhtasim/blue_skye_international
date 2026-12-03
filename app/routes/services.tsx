@@ -48,7 +48,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section aria-labelledby="more-heading" className="bg-surface py-24 sm:py-32">
+      <section aria-labelledby="more-heading" className="bg-section py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="more-heading"
@@ -72,13 +72,13 @@ export default function Services() {
               <li key={s.slug}>
                 <Link
                   to={servicePath(s.slug)}
-                  className="group flex h-full items-start gap-4 rounded-2xl p-5 ring-1 ring-line hover:bg-surface hover:ring-navy/30"
+                  className="group flex h-full items-start gap-4 rounded-2xl p-5 ring-1 ring-line hover:bg-surface hover:ring-heading/30"
                 >
                   <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
                     <Icon name={s.icon} />
                   </span>
                   <span>
-                    <span className="block text-lg font-semibold text-navy group-hover:text-blue-brand">{s.name}</span>
+                    <span className="block text-lg font-semibold text-heading group-hover:text-blue-brand">{s.name}</span>
                     <span className="mt-1 block text-muted">{s.summary}</span>
                   </span>
                 </Link>

@@ -83,7 +83,7 @@ export default function Contact() {
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-muted">{c.label}</span>
-                    <a href={c.href} className="text-lg font-semibold text-navy hover:text-blue-brand hover:underline">
+                    <a href={c.href} className="text-lg font-semibold text-heading hover:text-blue-brand hover:underline">
                       {c.value}
                     </a>
                   </span>
@@ -95,7 +95,7 @@ export default function Contact() {
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-muted">WhatsApp</span>
-                  <a href={whatsappUrl()} target="_blank" rel="noopener" className="text-lg font-semibold text-navy hover:text-blue-brand hover:underline">
+                  <a href={whatsappUrl()} target="_blank" rel="noopener" className="text-lg font-semibold text-heading hover:text-blue-brand hover:underline">
                     {site.whatsapp.display}
                     <span className="sr-only"> (opens WhatsApp in a new tab)</span>
                   </a>
@@ -116,7 +116,7 @@ export default function Contact() {
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-muted">Opening hours</span>
-                  <span className="text-lg font-semibold text-navy">{site.hours.display}</span>
+                  <span className="text-lg font-semibold text-heading">{site.hours.display}</span>
                 </span>
               </p>
             </address>
