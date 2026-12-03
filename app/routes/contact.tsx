@@ -36,7 +36,7 @@ export default function Contact() {
         title={<>Get in <em className="text-sky-brand">touch</em></>}
         intro="Talk to a real person in our friendly UK team. Call, email, message us on WhatsApp, or use the form below."
         crumbs={crumbs}
-        image={stock.contact}
+        image={stock.call}
       />
 
       <section aria-labelledby="options-heading" className="py-16 sm:py-20">

@@ -245,7 +245,7 @@ export default function About() {
               </ul>
             </div>
             <div className="overflow-hidden rounded-(--radius-card) sm:col-span-2">
-              <StockImage image={stock.consultation} aspect={16 / 7} sizes="(min-width: 1024px) 44rem, 100vw" maxWidth={1080} />
+              <StockImage image={stock.consultationWide} aspect={16 / 7} sizes="(min-width: 1024px) 44rem, 100vw" maxWidth={1080} />
             </div>
           </div>
         </div>
