@@ -20,11 +20,36 @@ npm run dev          # development server at http://localhost:5173
 npm run build        # prerender all pages to build/client (+ 404.html and sitemap.xml)
 npx wrangler dev     # serve build/client exactly as Cloudflare will, at http://localhost:8787
 npm run typecheck    # React Router type generation + TypeScript
-npm run lint         # oxlint
+npm run lint         # oxlint — any warning fails
 npm run check:seo    # after a build: one <h1>, title ≤60, description ≤155, canonical, OG/Twitter, JSON-LD, alt text
+npm run test:smoke   # after a build: opens every page in headless Chrome — console/hydration errors, status codes, broken links
+npm run test:lighthouse  # after a build: Lighthouse CI (accessibility, SEO, best practices, CLS) — see lighthouserc.json
+npm run check        # everything above in order (type check → lint → build → SEO → smoke test)
 ```
 
+The smoke test and Lighthouse need Google Chrome or Chromium; set `CHROME_PATH` if it isn't found automatically.
+
 ### Deploying to Cloudflare
+
+**Automatic (CI/CD with GitHub Actions).** `.github/workflows/ci-cd.yml` runs on every push and pull request:
+
+| Job | Runs on | What it does |
+| --- | --- | --- |
+| **Quality checks** | every push and PR | `npm ci` → type check → strict lint → build → SEO checks → browser smoke test; saves the build |
+| **Lighthouse** | after quality checks | Lighthouse CI on 4 key pages; fails if accessibility or SEO < 95, best practices < 90 or CLS ≥ 0.1 (performance < 85 is a warning). Reports are saved as a run artifact |
+| **Deploy** | pushes to `main` only, after both pass | uploads the *same tested build* to Cloudflare with `wrangler deploy` |
+
+Feature branches and pull requests are checked but never deployed. To re-deploy by hand, open the **Actions** tab →
+**CI/CD** → *Run workflow* on `main`.
+
+One-time setup: in GitHub go to **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Secret | Where to find it |
+| --- | --- |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → **Workers & Pages** → *Account ID* (right-hand sidebar) |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers** |
+
+**Manual (from your computer):**
 
 ```bash
 npx wrangler login

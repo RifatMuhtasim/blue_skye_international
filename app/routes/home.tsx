@@ -1,8 +1,12 @@
 import { Link } from 'react-router'
 import { Icon, type IconKey } from '../components/Icon'
 import { StockImage } from '../components/Images'
-import { Arrow, CtaBand, HowItWorks, SectionHeading, ServiceCard, Testimonials, WhoWeHelp, WhyChooseUs } from '../components/Sections'
-import { primaryServices, secondaryServices, servicePath, services } from '../content/services'
+import { DeviceArt } from '../components/DeviceArt'
+import { ServiceSelect } from '../components/forms/ServiceSelect'
+import { Arrow, CheckList, CtaBand, FaqAccordion, HowItWorks, SectionHeading, Testimonials, WhoWeHelp, WhyChooseUs } from '../components/Sections'
+import { catalogueStats, formatGBP, terminals } from '../content/cardMachines'
+import { generalFaqs } from '../content/faqs'
+import { primaryServices, secondaryServices, serviceNoun, servicePath, services } from '../content/services'
 import { site } from '../content/site'
 import { stock, stockUrl } from '../content/stockImages'
 import { localBusinessSchema, organizationSchema, serviceListSchema } from '../lib/schema'
@@ -41,6 +45,13 @@ const assurances: { icon: IconKey; title: string; text: string }[] = [
   { icon: 'layers', title: 'One partner', text: 'Energy, payments and connectivity' },
 ]
 
+// Offer figures come from the card machine price list, so they stay in sync with it.
+const offerStats = catalogueStats(['terminals'])
+const offerDevices = terminals
+  .filter((t) => t.plans.some((p) => p.price === offerStats.fromRental))
+  .map((t) => t.model)
+  .join(' or ')
+
 export default function Home() {
   return (
     <>
@@ -62,40 +73,31 @@ export default function Home() {
               Running a busy kitchen or shop is hard enough. Let us sort your energy, card machines and broadband — so you can
               get back to your customers.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:hidden">
-              <a href={`tel:${site.phone.tel}`} className="btn-outline-light">
-                <Icon name="phone" className="size-4" /> {site.phone.display}
-              </a>
-            </div>
           </div>
 
           {/* Quick quote: sends the visitor to the full form with service and postcode pre-filled. */}
-          <div className="hidden lg:col-span-5 lg:block">
+          <div className="lg:col-span-5">
             <form
               action="/contact/request-a-quote"
               method="get"
-              className="rounded-[1.5rem] bg-white/[0.08] p-8 ring-1 ring-white/15 backdrop-blur-xl"
+              className="rounded-[1.5rem] bg-white/[0.08] p-6 ring-1 ring-white/15 backdrop-blur-xl sm:p-8"
               aria-labelledby="quick-quote-title"
             >
               <p id="quick-quote-title" className="font-display text-3xl leading-tight">
                 Start your free quote
               </p>
               <p className="mt-2 text-sm text-white/70">Two quick details and we’ll take it from there.</p>
-              <label htmlFor="qq-service" className="mt-7 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
+              <span id="qq-service-label" className="mt-7 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
                 I’m interested in
-              </label>
-              <select
-                id="qq-service"
-                name="service"
-                className="mt-2 block min-h-12 w-full rounded-xl border-0 bg-white px-4 text-base text-navy ring-1 ring-white/20 focus:ring-2 focus:ring-sky-brand focus:outline-none"
-                defaultValue="business-utilities"
-              >
-                {services.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.shortName}
-                  </option>
-                ))}
-              </select>
+              </span>
+              <div className="relative mt-2 rounded-xl bg-white px-4 ring-1 ring-white/20 focus-within:ring-2 focus-within:ring-sky-brand">
+                <ServiceSelect
+                  id="qq-service"
+                  labelId="qq-service-label"
+                  defaultValue="business-utilities"
+                  className="block min-h-12 w-full bg-transparent text-base font-medium text-navy focus:outline-none"
+                />
+              </div>
               <label htmlFor="qq-postcode" className="mt-5 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
                 Business postcode
               </label>
@@ -137,8 +139,75 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Primary services */}
-      <section aria-labelledby="services-heading" className="py-24 sm:py-32">
+      {/* How can we help? */}
+      <section aria-labelledby="help-heading" className="pt-20 pb-6 sm:pt-24">
+        <div className="container-page">
+          <h2 id="help-heading" className="text-center font-display text-3xl sm:text-4xl">
+            How can we <em className="text-blue-brand">help today?</em>
+          </h2>
+          <ul className="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {[
+              ...services.map((s) => ({ to: servicePath(s.slug), icon: s.icon, label: s.shortName })),
+              { to: '/contact/book-an-appointment', icon: 'calendar' as const, label: 'Book a call' },
+            ].map((q) => (
+              <li key={q.to}>
+                <Link
+                  to={q.to}
+                  className="group flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center ring-1 ring-line transition-colors hover:bg-navy hover:ring-navy"
+                >
+                  <span className="grid size-11 place-items-center rounded-full bg-surface text-blue-brand transition-colors group-hover:bg-white/10 group-hover:text-sky-brand">
+                    <Icon name={q.icon} className="size-5" />
+                  </span>
+                  <span className="text-sm leading-snug font-semibold text-navy group-hover:text-white">{q.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Featured offer */}
+      <section aria-labelledby="offer-heading" className="py-16 sm:py-20">
+        <div className="container-page">
+          <div className="relative isolate grid items-center gap-10 overflow-hidden rounded-[1.75rem] bg-navy px-6 pt-12 text-white sm:px-12 lg:grid-cols-12 lg:py-12">
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_26rem_at_100%_50%,rgb(0_173_241/0.28),transparent_60%)]" />
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full bg-sky-brand px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-navy-900 uppercase">
+                <Icon name="sparkle" className="size-3.5" strokeWidth={2.4} /> Card machine offer
+              </p>
+              <h2 id="offer-heading" className="display-md mt-6 text-white">
+                Card machines from <em className="text-sky-brand">{formatGBP(offerStats.fromRental)} a month</em>
+              </h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+                Rent an {offerDevices} for {formatGBP(offerStats.fromRental)} a month for your first 12 months. Debit card rates from{' '}
+                {offerStats.fromDebit}%, with every fee shown up front.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link to="/services/card-machines#machines" className="btn-light">
+                  See machines &amp; prices <Arrow />
+                </Link>
+                <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 px-2 font-semibold text-white/90 hover:text-white">
+                  <Icon name="phone" className="size-4 text-sky-brand" /> {site.phone.display}
+                </a>
+              </div>
+              <p className="mt-6 text-xs leading-relaxed text-white/55">
+                £1 a month for 12 months, then the standard rental for the remaining 6 months of an 18-month contract. Subject to status;
+                full terms confirmed in your quote.
+              </p>
+            </div>
+            <div className="relative lg:col-span-5">
+              <div aria-hidden="true" className="absolute inset-x-8 bottom-4 -z-10 h-1/2 rounded-full bg-white/10 blur-2xl" />
+              <div className="relative mx-auto aspect-[5/4] w-full max-w-lg">
+                <DeviceArt variant="countertop" className="absolute bottom-[2%] left-[-14%] w-[86%]" />
+                <DeviceArt variant="smartpos" className="absolute right-[-14%] bottom-0 w-[92%] drop-shadow-[0_24px_30px_rgb(0_0_0/0.35)]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Primary services as feature rows */}
+      <section aria-labelledby="services-heading" className="pt-8 pb-24 sm:pb-32">
         <div className="container-page">
           <SectionHeading
             id="services-heading"
@@ -155,13 +224,41 @@ export default function Home() {
               </Link>
             }
           />
-          <div className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-16 space-y-20 sm:space-y-28">
             {primaryServices.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} index={i} />
+              <article key={s.slug} aria-labelledby={`feature-${s.slug}`} className="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-2' : ''}`}>
+                  <div className="relative overflow-hidden rounded-[1.5rem]">
+                    <StockImage image={s.image} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" maxWidth={1080} />
+                    <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-navy shadow-sm backdrop-blur">
+                      <Icon name={s.icon} className="size-4 text-blue-brand" /> {s.shortName}
+                    </span>
+                  </div>
+                </div>
+                <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-1' : ''}`}>
+                  <p className="font-display text-xl text-blue-brand italic">{String(i + 1).padStart(2, '0')}</p>
+                  <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-muted uppercase">{s.tagline}</p>
+                  <h3 id={`feature-${s.slug}`} className="mt-3 font-display text-4xl leading-tight font-normal sm:text-5xl">
+                    {s.h1}
+                  </h3>
+                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{s.intro[0]}</p>
+                  <CheckList items={s.highlights} className="mt-7" />
+                  <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link to={servicePath(s.slug)} className="btn-outline">
+                      Explore {serviceNoun(s)} <Arrow />
+                    </Link>
+                    {s.slug === 'card-machines' && (
+                      <span className="text-sm text-muted">
+                        Plans from <strong className="font-semibold text-navy">{formatGBP(offerStats.fromRental)}/month</strong>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
 
-          <div className="mt-20 grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:items-center">
+          <div className="mt-24 grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:items-center">
             <p className="font-display text-3xl text-navy lg:col-span-4">We can also help with</p>
             <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-8">
               {secondaryServices.map((s) => (
@@ -187,6 +284,32 @@ export default function Home() {
       <WhoWeHelp />
       <HowItWorks />
       <Testimonials />
+
+      {/* FAQ */}
+      <section aria-labelledby="home-faq-heading" className="py-24 sm:py-32">
+        <div className="container-page grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">FAQ</p>
+            <h2 id="home-faq-heading" className="display-md mt-5">
+              Questions, <em className="text-blue-brand">answered</em>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+              The things business owners ask us most. Can’t see yours? Call us on{' '}
+              <a href={`tel:${site.phone.tel}`} className="link">
+                {site.phone.display}
+              </a>
+              .
+            </p>
+            <Link to="/faq" className="link mt-8 inline-flex items-center gap-2">
+              See all FAQs <Arrow />
+            </Link>
+          </div>
+          <div className="lg:col-span-7">
+            <FaqAccordion faqs={generalFaqs.slice(0, 5)} />
+          </div>
+        </div>
+      </section>
+
       <CtaBand />
     </>
   )

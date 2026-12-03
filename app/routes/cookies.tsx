@@ -1,5 +1,5 @@
 import { LegalPage } from '../components/LegalPage'
-import { CONSENT_KEY, openCookieSettings } from '../components/CookieBanner'
+import { CONSENT_KEY, openCookieSettings } from '../lib/consent'
 import { breadcrumbSchema } from '../lib/schema'
 import { buildMeta } from '../lib/seo'
 import type { Route } from './+types/cookies'

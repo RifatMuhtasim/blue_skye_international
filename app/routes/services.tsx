@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
-import { QuickQuote } from '../components/QuickQuote'
-import { CtaBand, HowItWorks, PageHero, SectionHeading, ServiceCard } from '../components/Sections'
+import { QuoteSection } from '../components/QuickQuote'
+import { HowItWorks, PageHero, SectionHeading, ServiceCard } from '../components/Sections'
 import { primaryServices, secondaryServices, servicePath, services } from '../content/services'
 import { stock } from '../content/stockImages'
 import { breadcrumbSchema, serviceListSchema } from '../lib/schema'
@@ -90,24 +90,15 @@ export default function Services() {
 
       <HowItWorks />
 
-      <section aria-labelledby="services-quote-heading" className="py-24 sm:py-28">
-        <div className="container-page">
-          <div className="grid gap-10 rounded-[1.5rem] bg-surface p-8 sm:p-12 lg:grid-cols-12 lg:items-center lg:p-16">
-            <div className="lg:col-span-5">
-              <p className="eyebrow">Free quote</p>
-              <h2 id="services-quote-heading" className="display-md mt-5">
-                Start with <em className="text-blue-brand">two details</em>
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted">Choose a service and enter your postcode — we’ll take it from there.</p>
-            </div>
-            <div className="rounded-(--radius-card) bg-white p-6 ring-1 ring-line sm:p-8 lg:col-span-7">
-              <QuickQuote idPrefix="services-qq" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand />
+      <QuoteSection
+        headingId="services-quote-heading"
+        title={
+          <>
+            Start with <em className="text-sky-brand">two details</em>
+          </>
+        }
+        intro="Choose a service and enter your postcode — we’ll take it from there and email you a tailored quote."
+      />
     </>
   )
 }

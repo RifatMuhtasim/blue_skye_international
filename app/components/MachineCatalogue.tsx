@@ -25,6 +25,9 @@ const TAB_LABELS: Record<CatalogueTab, { long: string; short: string; count: num
   online: { long: 'Online payments', short: 'Online', count: onlineOffers.length },
 }
 
+// Stable default so effects that depend on `tabs` don't re-run every render.
+const ALL_TABS: CatalogueTab[] = ['terminals', 'epos', 'online']
+
 const quoteHref = (service: string, plan: string) => `/contact/request-a-quote?service=${service}&plan=${plan}`
 
 // ---------------------------------------------------------------------------
@@ -424,7 +427,7 @@ function CompareTerminals() {
  */
 export function MachineCatalogue({
   service,
-  tabs = ['terminals', 'epos', 'online'],
+  tabs = ALL_TABS,
 }: {
   service: string
   tabs?: CatalogueTab[]
