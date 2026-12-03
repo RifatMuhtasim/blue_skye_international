@@ -20,23 +20,24 @@ export function Footer() {
 
       {/* Sign-off band */}
       <div className="container-page">
-      <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-12 lg:items-end lg:py-20">
-        <p className="font-display text-5xl leading-[1] sm:text-6xl lg:col-span-7 lg:text-7xl">
-          Business, <em className="text-sky-brand">sorted.</em>
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a href={whatsappUrl()} target="_blank" rel="noopener" className="btn-outline-light">
-            <WhatsAppIcon className="size-4" /> WhatsApp us
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+        <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-12 lg:items-end lg:py-20">
+          <p className="font-display text-5xl leading-[1] sm:text-6xl lg:col-span-7 lg:text-7xl">
+            Business, <em className="text-sky-brand">sorted.</em>
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+            <a href={whatsappUrl()} target="_blank" rel="noopener" className="btn-outline-light">
+              <WhatsAppIcon className="size-4" /> WhatsApp us
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
-      </div>
       </div>
 
       <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-4">
           <LogoOnDark />
-          <p className="mt-7 max-w-sm leading-relaxed text-white/70">{site.description}</p>
+          <div aria-hidden="true" className="mt-7 h-px w-16 bg-linear-to-r from-sky-brand to-transparent" />
+          <p className="mt-6 max-w-sm leading-relaxed text-white/70">{site.description}</p>
           {/* NAP block — must match the LocalBusiness schema exactly. */}
           <address className="mt-8 space-y-3 text-[0.95rem] not-italic">
             <p className="font-semibold text-white">{site.name}</p>
