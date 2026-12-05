@@ -120,7 +120,7 @@ badge. In code, search for `TODO(client)`, `data-placeholder` or `<Placeholder`.
 | 3 | **Customer testimonials** | `app/content/testimonials.ts` — replace the entries and remove `placeholder: true` |
 | 4 | **Company registration number** | `app/content/site.ts` → `companyNumber` |
 | 5 | **Social media links** | `app/content/site.ts` → `socials` (also added to the Organization schema as `sameAs`) |
-| 6 | **Brand fonts** | Put the `.woff2` files in `public/fonts/`, then update `@font-face`, `--font-sans` / `--font-display` in `app/app.css` and the preloads in `app/root.tsx`. Instrument Serif and Plus Jakarta Sans are used until then. |
+| 6 | **Brand fonts** | Put the `.woff2` files in `public/fonts/`, then update `@font-face`, `--font-sans` / `--font-display` in `app/app.css` and the preloads in `app/root.tsx`. Plus Jakarta Sans is used until then. |
 | 7 | **Stock photos** | `app/content/stockImages.ts` (see below) |
 | 8 | **Logo** | `app/media/blue_skye_logo.png` is the supplied logo. If it changes, replace it and run `npx tsx scripts/generate-brand-assets.ts` to regenerate the favicons, `public/logo.png` and the social image `public/og-default.jpg`. An SVG logo would be sharper. |
 | 9 | **Legal pages** | `app/routes/privacy.tsx`, `cookies.tsx`, `terms.tsx` are templates and must be reviewed by the client’s legal adviser |
@@ -189,7 +189,7 @@ the partner rate card *UK ASIA Merchant Solutions.pdf*, supplied 30 November 202
   FAQPage on the FAQ and service pages, and BreadcrumbList on all inner pages.
 - `sitemap.xml` is generated on every build from `app/content/paths.ts`. `robots.txt` points to it.
 - UK English, `lang="en-GB"`, and the same name, phone and email everywhere (footer, contact page and schema).
-- WCAG 2.2 AA: skip link, landmarks, visible focus rings, 44px+ touch targets, labelled form fields with linked
+- WCAG 2.2 AA: skip link, landmarks, visible focus rings, touch targets of 36px or more (40–48px on main actions), labelled form fields with linked
   errors, `prefers-reduced-motion` support and colour contrast checked for the brand palette. Brand sky blue `#00adf1`
   is used for accents and on dark backgrounds only, because it fails contrast as small text on white.
 - Performance: prerendered HTML, a self-hosted preloaded font with a size-matched fallback, AVIF/WebP images with
@@ -203,19 +203,38 @@ serif display font, or switch it to `font-display: optional`.
 
 ## Design system
 
-- **Colours** (`app/app.css` → `@theme`): midnight navy `#0a1b30` for headings and dark sections, warm ivory
-  `#f7f5f0` for alternating sections, logo blue `#1f5ea8` for links and actions, and brand sky `#00adf1` only as an
-  accent on dark backgrounds and in italic highlight words.
-- **Type:** Instrument Serif for display headings (`display-xl`, `display-lg`, `display-md`), with one italic accent
-  phrase per heading. Plus Jakarta Sans for body text and UI. Both are self-hosted and preloaded.
-- **Service pages** (`app/routes/service.tsx`): hero with highlights, a sticky "On this page" menu
-  (`SectionNav`), then Overview → What we offer → Benefits → How it works → Buying guide → FAQs → quick quote →
-  related services. Each section's content lives in `app/content/services.ts` (`tagline`, `highlights`, `options`,
-  `steps`, `considerations`, `faqs`).
-- **Motion:** cards fade up as they scroll into view, and the header gains a shadow on scroll. Both use CSS
-  scroll-driven animations (no JavaScript) and are turned off for `prefers-reduced-motion`.
-- **Components:** pill buttons (`btn-primary`, `btn-light`, `btn-outline`, `btn-outline-light`), `eyebrow` labels
-  with a leading rule, hairline dividers in place of heavy shadows, and 18px card radius.
+- **Colours** (`app/app.css` → `@theme`): a dark theme built on the logo's sky blue. Deep navy page `#07111f`,
+  alternating bands `#0a1726` and cards `#0e1c30`; brand navy `#0b2240` for feature surfaces (heroes, "How it
+  works", call-to-action panels); logo sky `#00adf1` for primary buttons (with navy text, 7.5:1), icons and accent
+  words; lighter sky `#4cc3f5` for links and eyebrows. No violet. Each token's contrast ratio is noted beside it.
+- **Style:** a modern product-site layout — one sans family, generous space, sections on a single canvas separated
+  by hairlines, framed visuals, hairline-divided grids and small monospace labels.
+- **Type:** Plus Jakarta Sans for everything (self-hosted, preloaded). Headings (`display-xl`, `display-lg`,
+  `display-md`, `statement`) are weight 560 with tight tracking; an accent phrase per heading is set upright in the
+  brand sky. Small labels use the system monospace (`eyebrow`, `mono-label`).
+- **Layout patterns** (`app/components/Sections.tsx`): `SectionHeading` (title left, intro and link right),
+  `PageHero` (text left, framed photo or custom `aside` right, optional full-width `footer` row), `NextLinks`
+  (hairline-divided onward links), `StepTimeline` (dots on a line), `WhyChooseUs` (photo with a floating quote,
+  numbered reasons), `Testimonials` (large quote cards) and `CtaBand` (navy panel with a photo on the right).
+  Photos keep their established positions: hero photos on the right, the home hero photo full-bleed behind the
+  headline and quick quote, service photos alternating sides on the home page.
+- **Service pages** (`app/routes/service.tsx`): hero with the photo (or drawn devices) on the right and a
+  highlights or price row, a sticky "On this page" menu (`SectionNav`), then Overview → What we offer (2×2 grid) →
+  Benefits (photo left) → How it works → Buying guide → FAQs → quick quote → related services. Each section's
+  content lives in `app/content/services.ts` (`tagline`, `highlights`, `options`, `steps`, `considerations`, `faqs`).
+- **Blueprint grid** (`app/components/GridBackdrop.tsx`): hero and call-to-action surfaces carry a fine sky-blue
+  grid that fades out from a focal point, with light pulses running along the grid lines and a few glowing
+  intersections. Content sections stay clean. Pick a preset per surface: `hero`, `photo`, `band`, `panel`,
+  `product`, `footer`, `center`.
+- **Motion:** hero content fades up in sequence on load (`enter` with `[--enter:n]`), hero photos settle from a
+  slight zoom, sections and cards fade up as they scroll into view and cascade left to right (`reveal`), timeline
+  steps draw a sky line (`step-line`), glows drift slowly and product renders float. All CSS (scroll-driven
+  animations, no JavaScript), transform and opacity only, and switched off for `prefers-reduced-motion`. Sections
+  that contain scroll animations use `overflow-clip`, not `overflow-hidden`, because a hidden-overflow box becomes
+  the animations' scroll container and stops them.
+- **Components:** compact pill buttons (`btn-primary`, `btn-light`, `btn-outline`, `btn-outline-light`, plus
+  `btn-lg` for forms), `link-arrow` ("Learn more →") links, `card` and `panel` surfaces with hairline edges, 12px card
+  and 16px panel radius.
 
 ## Compliance notes (brief §11)
 

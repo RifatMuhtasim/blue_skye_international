@@ -1,12 +1,11 @@
 import { data, Link } from 'react-router'
-import { Breadcrumbs } from '../components/Breadcrumbs'
+import { DeviceShowcase, HeroStats, MachineChooser } from '../components/CatalogueExtras'
 import { Icon } from '../components/Icon'
 import { StockImage } from '../components/Images'
-import { DeviceShowcase, HeroStats, MachineChooser } from '../components/CatalogueExtras'
 import { ArtPanel, MachineCatalogue, type CatalogueTab } from '../components/MachineCatalogue'
 import { QuoteSection } from '../components/QuickQuote'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
-import { Arrow, CheckList, FaqAccordion, SectionHeading, ServiceCard } from '../components/Sections'
+import { Arrow, CheckList, FaqAccordion, PageHero, SectionHeading, ServiceCard, StepTimeline } from '../components/Sections'
 import { getService, serviceNoun, services } from '../content/services'
 import { site, whatsappUrl } from '../content/site'
 import { eposGroups, onlineOffers, terminals } from '../content/cardMachines'
@@ -94,6 +93,25 @@ const sectionsFor = (slug: string) =>
         ? [...BASE_SECTIONS.slice(0, 2), { id: 'machines', label: CATALOGUE[slug].label }, ...BASE_SECTIONS.slice(2)]
         : BASE_SECTIONS)
 
+// Sections sit on one canvas separated by hairlines; the first one follows the sticky menu's own rule.
+// The negative scroll margin lands menu jumps on the content, not on the section's empty top padding.
+const section = (first = false) =>
+  `-scroll-mt-12 py-24 sm:py-28 ${first ? '' : 'border-t border-line'}`
+
+/** Three hero selling points in hairline-divided columns. */
+function HighlightsRow({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-3 border-t border-line pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
+      {items.map((h) => (
+        <li key={h} className="flex items-start gap-2.5 text-[0.9375rem] text-ink sm:px-6 sm:first:pl-0">
+          <Icon name="check" className="mt-0.5 size-4.5 shrink-0 text-sky-brand" strokeWidth={2} />
+          {h}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function ServicePage({ loaderData }: Route.ComponentProps) {
   const service = getService(loaderData.slug)!
   const path = `/services/${service.slug}`
@@ -101,192 +119,178 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   const related = service.related.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean)
   const name = serviceNoun(service)
   const catalogue = CATALOGUE[service.slug]
-
-
   const leadsWithProducts = service.slug === 'card-machines'
+
+  // Hero right-hand column: the device line-up on catalogue pages, otherwise the service photo
+  // with a small floating card — the same placement as before.
+  const heroAside = catalogue ? (
+    <DeviceShowcase tabs={catalogue.tabs} />
+  ) : (
+    <>
+      <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
+        <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
+      </div>
+      <div className="enter absolute bottom-4 left-4 flex items-center gap-3.5 rounded-(--radius-card) bg-card p-4 pr-6 text-heading shadow-(--shadow-lift) ring-1 ring-line [--enter:5] sm:left-0 lg:-left-2">
+        <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+          <Icon name="mail" className="size-4.5" />
+        </span>
+        <span>
+          <span className="block text-[0.9375rem] font-semibold">Free, tailored quote</span>
+          <span className="block text-[0.8125rem] text-muted">Sent to you by email · No obligation</span>
+        </span>
+      </div>
+    </>
+  )
+
   const overviewSection = (
-    <>
-      {/* Overview */}
-      <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-4 py-24 sm:py-28 md:scroll-mt-12 lg:scroll-mt-16">
-        <div className="container-page grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow">Overview</p>
-            <h2 id="overview-heading" className="display-md mt-5">
-              {service.name.split(' — ')[0]}, <em className="text-blue-brand">made simple</em>
+    <section id="overview" aria-labelledby="overview-heading" className={section(!leadsWithProducts)}>
+      <div className="container-page">
+        {/* Title on the left; both intro paragraphs and the link together on the right. */}
+        <div className="reveal">
+          <p className="eyebrow">Overview</p>
+          <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-16">
+            <h2 id="overview-heading" className="display-md">
+              {service.name.split(' — ')[0]}, <em>made simple</em>
             </h2>
-            <div className="mt-8 space-y-6 text-lg leading-relaxed text-muted">
-              {service.intro.map((p, i) => (
-                <p key={p.slice(0, 24)} className={i === 0 ? 'text-xl leading-relaxed text-ink' : ''}>
-                  {p}
-                </p>
-              ))}
-            </div>
-          </div>
-          <aside aria-labelledby="who-for-heading" className="lg:col-span-5 lg:pl-6">
-            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card) sm:p-10">
-              <h3 id="who-for-heading" className="font-display text-3xl font-normal">
-                Who it’s for
-              </h3>
-              <CheckList items={service.whoFor} className="mt-6" />
-              <h3 className="mt-10 text-xs font-semibold tracking-[0.2em] text-muted uppercase">What’s included</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {service.includes.map((i) => (
-                  <li key={i} className="rounded-full bg-card px-3.5 py-1.5 text-sm font-medium text-heading ring-1 ring-line">
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </>
-  )
-  const optionsSection = (
-    <>
-      {/* Options */}
-      <section id="options" aria-labelledby="options-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 border-t border-line py-24 sm:py-28 ">
-        <div className="container-page">
-          <SectionHeading
-            id="options-heading"
-            eyebrow="What we offer"
-            title={
-              <>
-                What we can <em className="text-blue-brand">arrange for you</em>
-              </>
-            }
-            intro="Every business is different, so we recommend the options that fit how you work — never a one-size-fits-all package."
-          />
-          <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {service.options.map((o) => (
-              <li key={o.title} className="reveal group card flex flex-col p-8 transition-shadow duration-300 hover:shadow-(--shadow-lift)">
-                <span className="grid size-14 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line transition-colors duration-300 group-hover:bg-navy group-hover:text-white group-hover:ring-heading">
-                  <Icon name={o.icon} className="size-6" />
-                </span>
-                <h3 className="mt-8 text-xl font-semibold">{o.title}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-muted">{o.text}</p>
-                <Link to={quoteUrl} className="mt-8 inline-flex items-center gap-2 border-t border-line pt-5 text-sm font-semibold text-heading hover:text-blue-brand">
-                  Ask about this <Arrow />
-                  <span className="sr-only">: {o.title}</span>
+            <div className="max-w-xl lg:pt-1.5">
+              <p className="text-[1.0625rem] leading-relaxed text-ink">{service.intro[0]}</p>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{service.intro[1]}</p>
+              <div className="mt-6">
+                <Link to={quoteUrl} className="link-arrow">
+                  Get a tailored quote <Arrow />
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
-  )
-  const machinesSection = (
-    <>
-      {/* Machines & prices */}
-      {catalogue && (
-        <section
-          id="machines"
-          aria-labelledby="machines-heading"
-          className={`scroll-mt-4 py-24 sm:py-28 md:scroll-mt-12 lg:scroll-mt-16 ${leadsWithProducts ? 'bg-section' : 'border-t border-line bg-page'}`}
-        >
-          <div className="container-page">
-            <SectionHeading
-              id="machines-heading"
-              eyebrow={catalogue.label}
-              title={
-                <>
-                  {catalogue.title}, <em className="text-blue-brand">priced clearly</em>
-                </>
-              }
-              intro={catalogue.intro}
-            />
-            <div className="mt-14">
-              <MachineCatalogue service={service.slug} tabs={catalogue.tabs} />
+              </div>
             </div>
           </div>
-        </section>
-      )}
-    </>
-  )
-  const chooserSection = (
-    <>
-      {/* Chooser (catalogue pages) */}
-      <section id="options" aria-labelledby="options-heading" className="scroll-mt-4 py-24 sm:py-28 md:scroll-mt-12 lg:scroll-mt-16">
-        <div className="container-page">
-          <SectionHeading
-            id="options-heading"
-            eyebrow="Find your machine"
-            title={
-              <>
-                Which card machine is <em className="text-blue-brand">right for you?</em>
-              </>
-            }
-            intro="Tell us how you serve customers and we’ll point you to the right machine — then compare rentals and rates side by side."
-          />
-          <div className="mt-14">
-            <MachineChooser />
-          </div>
         </div>
-      </section>
-    </>
-  )
-  return (
-    <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy text-white">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(80rem_40rem_at_100%_0%,rgb(31_94_168/0.45),transparent_60%)]" />
-        <div className="container-page grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-6">
-            <Breadcrumbs
-              tone="dark"
-              crumbs={[
-                { name: 'Home', path: '/' },
-                { name: 'Services', path: '/services' },
-                { name: service.shortName, path },
-              ]}
-            />
-            <p className="eyebrow-light mt-10">{service.tagline}</p>
-            <h1 className="display-lg mt-5 text-white">{service.h1}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">{service.summary}</p>
-            <ul className="mt-8 space-y-3">
-              {service.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-3 text-white/90">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-sky-brand/15 text-sky-brand">
-                    <Icon name="check" className="size-3.5" strokeWidth={2.5} />
-                  </span>
-                  {h}
+        <div className="mt-14 grid gap-10 border-t border-line pt-12 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-line">
+          <div className="reveal lg:pr-12">
+            <h3 className="text-[0.875rem] font-medium text-muted">Who it’s for</h3>
+            <CheckList items={service.whoFor} className="mt-5 text-ink" />
+          </div>
+          <div className="reveal lg:pl-12">
+            <h3 className="text-[0.875rem] font-medium text-muted">What’s included</h3>
+            <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {service.includes.map((i) => (
+                <li key={i} className="flex items-center gap-2.5 text-[0.875rem] text-ink">
+                  <Icon name="plus" className="size-3.5 shrink-0 text-blue-brand" strokeWidth={2} />
+                  {i}
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={`tel:${site.phone.tel}`} className="btn-outline-light">
-                <Icon name="phone" className="size-4" /> {site.phone.display}
-              </a>
-            </div>
           </div>
-          {catalogue ? (
-            <div className="lg:col-span-6 lg:pl-6">
-              <DeviceShowcase tabs={catalogue.tabs} />
-            </div>
-          ) : (
-          <div className="relative lg:col-span-6 lg:pl-6">
-            <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-              <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} />
-            </div>
-            <div className="absolute bottom-4 left-4 flex items-center gap-4 rounded-(--radius-card) bg-card p-5 pr-7 text-heading shadow-(--shadow-lift) sm:left-0 lg:-left-2">
-              <span className="grid size-12 place-items-center rounded-full bg-surface text-blue-brand">
-                <Icon name="mail" className="size-5" />
-              </span>
-              <span>
-                <span className="block font-semibold">Free, tailored quote</span>
-                <span className="block text-sm text-muted">Sent to you by email · No obligation</span>
-              </span>
-            </div>
-          </div>
-          )}
         </div>
-        {catalogue && (
-          <div className="container-page">
-            <HeroStats tabs={catalogue.tabs} />
-          </div>
-        )}
-      </section>
+      </div>
+    </section>
+  )
+
+  const optionsSection = (
+    <section id="options" aria-labelledby="options-heading" className={section()}>
+      <div className="container-page">
+        <SectionHeading
+          id="options-heading"
+          eyebrow="What we offer"
+          title={
+            <>
+              What we can <em>arrange for you</em>
+            </>
+          }
+          intro="Every business is different, so we recommend the options that fit how you work — never a one-size-fits-all package."
+        />
+        {/* Bento: each option as a cell with a small product-style card. */}
+        <ul className="reveal mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:-mx-6">
+          {service.options.map((o) => (
+            <li key={o.title} className="flex min-h-[19rem] flex-col bg-page p-6 sm:p-8">
+              <div aria-hidden="true" className="relative flex flex-1 items-center justify-center pb-8">
+                <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_45%,rgb(0_118_206/0.14),transparent_70%)]" />
+                <div className="relative w-full max-w-[16rem] rounded-xl bg-card p-3 shadow-(--shadow-lift) ring-1 ring-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sky-brand/15 text-sky-brand ring-1 ring-sky-brand/30">
+                      <Icon name={o.icon} className="size-4" />
+                    </span>
+                    <span className="truncate text-[0.8125rem] font-medium text-heading">{o.title}</span>
+                    <span className="ml-auto size-1.5 shrink-0 rounded-full bg-sky-brand" />
+                  </div>
+                  <div className="mt-3 space-y-1.5">
+                    <span className="block h-1.5 w-4/5 rounded-full bg-white/10" />
+                    <span className="block h-1.5 w-3/5 rounded-full bg-white/[0.06]" />
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-[0.9375rem] font-semibold">{o.title}</h3>
+              <p className="mt-1 max-w-md text-[0.875rem] leading-relaxed text-muted">{o.text}</p>
+              <Link to={quoteUrl} className="link-arrow mt-4 self-start text-[0.8125rem]">
+                Ask about this <Arrow className="size-3.5" />
+                <span className="sr-only">: {o.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+
+  const machinesSection = catalogue && (
+    <section id="machines" aria-labelledby="machines-heading" className={section()}>
+      <div className="container-page">
+        <SectionHeading
+          id="machines-heading"
+          eyebrow={catalogue.label}
+          title={
+            <>
+              {catalogue.title}, <em>priced clearly</em>
+            </>
+          }
+          intro={catalogue.intro}
+        />
+        <div className="mt-14">
+          <MachineCatalogue service={service.slug} tabs={catalogue.tabs} />
+        </div>
+      </div>
+    </section>
+  )
+
+  const chooserSection = (
+    <section id="options" aria-labelledby="options-heading" className={section(true)}>
+      <div className="container-page">
+        <SectionHeading
+          id="options-heading"
+          eyebrow="Find your machine"
+          title={
+            <>
+              Which card machine is <em>right for you?</em>
+            </>
+          }
+          intro="Tell us how you serve customers and we’ll point you to the right machine — then compare rentals and rates side by side."
+        />
+        <div className="mt-14">
+          <MachineChooser />
+        </div>
+      </div>
+    </section>
+  )
+
+  return (
+    <>
+      <PageHero
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: service.shortName, path },
+        ]}
+        label={service.tagline}
+        title={service.h1}
+        intro={service.summary}
+        aside={heroAside}
+        footer={catalogue ? <HeroStats tabs={catalogue.tabs} /> : <HighlightsRow items={service.highlights} />}
+      >
+        <Link to={quoteUrl} className="btn-primary">
+          Get a quote <Arrow />
+        </Link>
+        <a href={`tel:${site.phone.tel}`} className="btn-outline">
+          <Icon name="phone" className="size-4" /> {site.phone.display}
+        </a>
+      </PageHero>
 
       <SectionNav links={sectionsFor(service.slug)} />
 
@@ -304,31 +308,31 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         </>
       )}
 
-      {/* Benefits */}
-      <section id="benefits" aria-labelledby="benefits-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 bg-section py-24 sm:py-28">
-        <div className="container-page grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-(--radius-card)">
+      {/* Benefits: photo (or device art) on the left, benefits on the right — as before */}
+      <section id="benefits" aria-labelledby="benefits-heading" className={section()}>
+        <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="reveal lg:col-span-5">
+            <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-line">
               {catalogue ? (
                 <ArtPanel variant={service.slug === 'card-machines' ? 'portable' : 'dual-screen'} className="aspect-[4/5] content-center bg-card" />
               ) : (
-                <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 30rem, 100vw" maxWidth={1080} />
+                <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 28rem, 100vw" maxWidth={1080} />
               )}
             </div>
           </div>
-          <div className="lg:col-span-7 lg:pl-6">
-            <p className="eyebrow">Benefits</p>
-            <h2 id="benefits-heading" className="display-md mt-5">
-              Why choose Blue Skye for <em className="text-blue-brand">{name}</em>
-            </h2>
-            <ul className="mt-12 grid gap-x-10 sm:grid-cols-2">
+          <div className="lg:col-span-7 lg:pl-4">
+            <div className="reveal">
+              <p className="eyebrow">Benefits</p>
+              <h2 id="benefits-heading" className="display-md mt-6">
+                Why choose Blue Skye for <em>{name}</em>
+              </h2>
+            </div>
+            <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
               {service.benefits.map((b, i) => (
-                <li key={b.title} className="border-t border-surface-2 py-7">
-                  <span className="font-display text-2xl text-blue-brand italic" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  <h3 className="mt-2 text-lg font-semibold">{b.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{b.text}</p>
+                <li key={b.title} className="reveal border-t border-line py-6">
+                  <p className="mono-label">0.{i + 1}</p>
+                  <h3 className="mt-3 text-[1rem] font-semibold">{b.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{b.text}</p>
                 </li>
               ))}
             </ul>
@@ -337,72 +341,59 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       </section>
 
       {/* Process */}
-      <section id="process" aria-labelledby="process-heading" className="relative isolate scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 overflow-hidden bg-navy py-24 text-white sm:py-28 ">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_0%_100%,rgb(31_94_168/0.4),transparent_60%)]" />
+      <section id="process" aria-labelledby="process-heading" className={section()}>
         <div className="container-page">
           <SectionHeading
             id="process-heading"
-            tone="dark"
             eyebrow="How it works"
             title={
               <>
-                Your {name} quote in <em className="text-sky-brand">{['one', 'two', 'three', 'four', 'five'][service.steps.length - 1]} simple steps</em>
+                Your {name} quote in <em>{['one', 'two', 'three', 'four', 'five'][service.steps.length - 1]} simple steps</em>
               </>
             }
           />
-          <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-            {service.steps.map((s, i) => (
-              <li key={s.title} className="reveal relative border-t border-white/15 pt-8">
-                <span className="font-display text-6xl leading-none text-sky-brand italic" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold text-white">{s.title}</h3>
-                <p className="mt-3 max-w-sm leading-relaxed text-white/70">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <StepTimeline steps={service.steps} />
         </div>
       </section>
 
       {/* Buying guide */}
-      <section id="guide" aria-labelledby="guide-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 py-24 sm:py-28 ">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <section id="guide" aria-labelledby="guide-heading" className={section()}>
+        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal">
             <p className="eyebrow">Buying guide</p>
-            <h2 id="guide-heading" className="display-md mt-5">
-              What to consider when <em className="text-blue-brand">choosing</em>
+            <h2 id="guide-heading" className="display-md mt-6">
+              What to consider when <em>choosing</em>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
               Plain-English guidance on the things that matter most, so you can compare options with confidence.
             </p>
-            <div className="mt-10 flex items-center gap-4 rounded-(--radius-card) bg-card p-6 ring-1 ring-line shadow-(--shadow-card)">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-card text-blue-brand ring-1 ring-line">
-                <Icon name="headset" className="size-5" />
+            <p className="mt-8 flex items-center gap-3 text-[0.9375rem] text-muted">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface text-blue-brand ring-1 ring-line">
+                <Icon name="headset" className="size-4.5" />
               </span>
-              <p className="text-sm leading-relaxed text-muted">
-                <span className="block font-semibold text-heading">Still not sure?</span>
+              <span>
+                Still not sure?{' '}
                 <Link to="/contact/book-an-appointment" className="link">
                   Book a free consultation
-                </Link>{' '}
-                and we’ll talk it through.
-              </p>
-            </div>
+                </Link>
+              </span>
+            </p>
           </div>
-          <div className="lg:col-span-7">
+          <div>
             <FaqAccordion faqs={service.considerations.map((c) => ({ question: c.title, answer: c.text }))} />
           </div>
         </div>
       </section>
 
       {/* FAQs */}
-      <section id="faqs" aria-labelledby="service-faq-heading" className="scroll-mt-4 md:scroll-mt-12 lg:scroll-mt-16 border-t border-line py-24 sm:py-28 ">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <section id="faqs" aria-labelledby="service-faq-heading" className={section()}>
+        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal">
             <p className="eyebrow">FAQs</p>
-            <h2 id="service-faq-heading" className="display-md mt-5">
-              Questions, <em className="text-blue-brand">answered</em>
+            <h2 id="service-faq-heading" className="display-md mt-6">
+              Questions, <em>answered</em>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
               Can’t find your answer? See our{' '}
               <Link to="/faq" className="link">
                 full FAQ
@@ -414,7 +405,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
               .
             </p>
           </div>
-          <div className="lg:col-span-7">
+          <div>
             <FaqAccordion faqs={service.faqs} />
           </div>
         </div>
@@ -426,7 +417,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         headingId="get-quote-heading"
         title={
           <>
-            Ready for your <em className="text-sky-brand">{name}</em> quote?
+            Ready for your <em>{name}</em> quote?
           </>
         }
         intro="Tell us about your business and we’ll email you a clear, tailored quote — with every fee explained."
@@ -434,7 +425,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         formTitle={`Your ${name} quote`}
       />
 
-      {/* Related */}
+      {/* Related: photo cards, as before */}
       <section aria-labelledby="related-heading" className="border-t border-line py-24 sm:py-28">
         <div className="container-page">
           <SectionHeading
@@ -442,17 +433,17 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             eyebrow="Related services"
             title={
               <>
-                Better <em className="text-blue-brand">together</em>
+                Better <em>together</em>
               </>
             }
             intro="Many customers bundle these services to save time on admin — one team, one point of contact."
             action={
-              <Link to="/services" className="link inline-flex items-center gap-2">
+              <Link to="/services" className="link-arrow">
                 View all services <Arrow />
               </Link>
             }
           />
-          <div className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-3">
+          <div className="mt-14 grid gap-x-5 gap-y-12 md:grid-cols-3">
             {related.map((s) => (
               <ServiceCard key={s.slug} service={s} />
             ))}

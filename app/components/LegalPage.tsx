@@ -17,7 +17,7 @@ export function LegalPage({ title, path, updated, intro, children }: { title: st
         <div className="container-page max-w-3xl">
           <p
             data-placeholder="client-content"
-            className="rounded-2xl border border-dashed border-amber-600 bg-amber-50 p-5 text-amber-900"
+            className="rounded-2xl border border-dashed border-amber-300/45 bg-amber-300/10 p-5 text-amber-100"
           >
             <strong>Template — to be reviewed.</strong> This page is a starting template and must be checked by Blue Skye
             International’s legal adviser before launch, including the company registration number and registered address.

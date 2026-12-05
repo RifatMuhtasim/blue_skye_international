@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ContactForm } from '../components/forms/ContactForm'
 import { Icon, WhatsAppIcon } from '../components/Icon'
 import { Placeholder } from '../components/Placeholder'
-import { PageHero } from '../components/Sections'
+import { Arrow, PageHero } from '../components/Sections'
 import { site, whatsappUrl } from '../content/site'
 import { stock } from '../content/stockImages'
 import { breadcrumbSchema, localBusinessSchema } from '../lib/schema'
@@ -23,105 +24,156 @@ export const meta: Route.MetaFunction = () =>
     jsonLd: [localBusinessSchema(), breadcrumbSchema(crumbs)],
   })
 
-const channels = [
-  { icon: 'phone' as const, label: 'Telephone', value: site.phone.display, href: `tel:${site.phone.tel}` },
-  { icon: 'phone' as const, label: 'Mobile', value: site.mobile.display, href: `tel:${site.mobile.tel}` },
-  { icon: 'mail' as const, label: 'Email', value: site.email, href: `mailto:${site.email}` },
+const options: { title: string; text: string; link: ReactNode; to: string; external?: boolean }[] = [
+  {
+    title: 'Request a quote',
+    text: 'Tell us about your business — we’ll email you a tailored quote.',
+    link: 'Request a quote',
+    to: '/contact/request-a-quote',
+  },
+  {
+    title: 'Book an appointment',
+    text: 'Choose a time for a free phone or video consultation with our team.',
+    link: 'Book a call',
+    to: '/contact/book-an-appointment',
+  },
+  {
+    title: 'Message us on WhatsApp',
+    text: 'Send us a question or a photo of a recent bill — whatever is easiest for you.',
+    link: 'Open WhatsApp',
+    to: whatsappUrl(),
+    external: true,
+  },
 ]
+
+/** One cell of the contact details grid: a label, the detail itself and an optional action link. */
+function Detail({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col bg-page p-6 sm:p-7">
+      <p className="text-[0.9375rem] font-semibold text-heading">{title}</p>
+      <div className="mt-1 text-[0.9375rem] text-muted">{children}</div>
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  )
+}
+
+const action = 'link-arrow text-[0.8125rem]'
 
 export default function Contact() {
   return (
     <>
       <PageHero
-        title={<>Get in <em className="text-sky-brand">touch</em></>}
+        title={
+          <>
+            Get in <em>touch</em>
+          </>
+        }
         intro="Talk to a real person in our friendly UK team. Call, email, message us on WhatsApp, or use the form below."
         crumbs={crumbs}
         image={stock.call}
       />
 
-      <section aria-labelledby="options-heading" className="py-16 sm:py-20">
+      {/* Ways to get in touch */}
+      <section aria-labelledby="options-heading" className="pt-14 pb-20 sm:pt-16 sm:pb-24">
         <div className="container-page">
           <h2 id="options-heading" className="sr-only">
             Ways to contact us
           </h2>
-          <ul className="grid gap-6 md:grid-cols-2">
-            <li className="card flex flex-col p-8">
-              <span className="grid size-12 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
-                <Icon name="pound" className="size-5" />
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold">Request a quote</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-muted">Tell us about your business — we’ll email you a tailored quote.</p>
-              <Link to="/contact/request-a-quote" className="link mt-6 inline-flex items-center gap-2 self-start">
-                Request a quote <Icon name="arrow" className="size-4" />
-              </Link>
-            </li>
-            <li className="card flex flex-col p-8">
-              <span className="grid size-12 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
-                <Icon name="calendar" className="size-5" />
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold">Book an appointment</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-muted">Choose a time for a free phone or video consultation.</p>
-              <Link to="/contact/book-an-appointment" className="btn-primary mt-6 self-start">
-                Book an appointment
-              </Link>
-            </li>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {options.map((o) => (
+              <li key={o.title} className="reveal card flex min-h-[13rem] flex-col p-6 sm:p-7">
+                <h3 className="text-[1.0625rem] font-semibold">{o.title}</h3>
+                <p className="mt-auto pt-8 text-[0.9375rem] leading-relaxed text-muted">{o.text}</p>
+                {o.external ? (
+                  <a href={o.to} target="_blank" rel="noopener" className={`${action} mt-4 self-start`}>
+                    <WhatsAppIcon className="size-3.5 text-whatsapp-bright" /> {o.link} <Arrow className="size-3.5" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link to={o.to} className={`${action} mt-4 self-start`}>
+                    {o.link} <Arrow className="size-3.5" />
+                  </Link>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section aria-labelledby="details-heading" className="pb-20 sm:pb-24">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 id="details-heading" className="display-md">
-              Contact details
+      {/* Contact details: label on the left, hairline-divided grid on the right */}
+      <section aria-labelledby="details-heading" className="border-t border-line py-20 sm:py-24">
+        <div className="container-page grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
+          <h2 id="details-heading" className="reveal text-[0.9375rem] font-semibold tracking-normal text-heading">
+            Contact details
+          </h2>
+          <address className="reveal grid gap-px overflow-clip rounded-(--radius-panel) bg-line not-italic ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+            <Detail
+              title="Telephone"
+              action={
+                <a href={`tel:${site.phone.tel}`} className={action}>
+                  Call {site.phone.display} <Arrow className="size-3.5" />
+                </a>
+              }
+            >
+              {site.hours.short}
+            </Detail>
+            <Detail
+              title="Mobile"
+              action={
+                <a href={`tel:${site.mobile.tel}`} className={action}>
+                  Call {site.mobile.display} <Arrow className="size-3.5" />
+                </a>
+              }
+            >
+              Also on WhatsApp
+            </Detail>
+            <Detail
+              title="Email"
+              action={
+                <a href={`mailto:${site.email}`} className={action}>
+                  {site.email} <Arrow className="size-3.5" />
+                </a>
+              }
+            >
+              For quotes, bills and questions
+            </Detail>
+            <Detail
+              title="WhatsApp"
+              action={
+                <a href={whatsappUrl()} target="_blank" rel="noopener" className={action}>
+                  {site.whatsapp.display} <Arrow className="size-3.5" />
+                  <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+                </a>
+              }
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-whatsapp-bright" aria-hidden="true" /> Chat with our UK team
+              </span>
+            </Detail>
+            <Detail title="Address">
+              <Placeholder>Business address to be supplied</Placeholder>
+            </Detail>
+            <Detail title="Opening hours">{site.hours.display}</Detail>
+          </address>
+        </div>
+      </section>
+
+      {/* Message form */}
+      <section aria-labelledby="message-heading" className="border-t border-line py-20 sm:py-24">
+        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div className="reveal">
+            <p className="eyebrow">Send a message</p>
+            <h2 id="message-heading" className="display-md mt-6">
+              How can we <em>help?</em>
             </h2>
-            <address className="mt-8 space-y-6 not-italic">
-              {channels.map((c) => (
-                <p key={c.label} className="flex items-start gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
-                    <Icon name={c.icon} />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-muted">{c.label}</span>
-                    <a href={c.href} className="text-lg font-semibold text-heading hover:text-blue-brand hover:underline">
-                      {c.value}
-                    </a>
-                  </span>
-                </p>
-              ))}
-              <p className="flex items-start gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-whatsapp ring-1 ring-line">
-                  <WhatsAppIcon />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-muted">WhatsApp</span>
-                  <a href={whatsappUrl()} target="_blank" rel="noopener" className="text-lg font-semibold text-heading hover:text-blue-brand hover:underline">
-                    {site.whatsapp.display}
-                    <span className="sr-only"> (opens WhatsApp in a new tab)</span>
-                  </a>
-                </span>
-              </p>
-              <p className="flex items-start gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
-                  <Icon name="pin" />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-muted">Address</span>
-                  <Placeholder>Business address to be supplied</Placeholder>
-                </span>
-              </p>
-              <p className="flex items-start gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
-                  <Icon name="clock" />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-muted">Opening hours</span>
-                  <span className="text-lg font-semibold text-heading">{site.hours.display}</span>
-                </span>
-              </p>
-            </address>
+            <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
+              Tell us a little about your business and what you need, and our team will get back to you by phone or email.
+            </p>
+            <p className="mt-6 flex items-center gap-2 text-[0.875rem] text-muted">
+              <Icon name="clock" className="size-4 text-blue-brand" /> {site.hours.display}
+            </p>
           </div>
-          <div className="card p-6 sm:p-10">
+          <div className="reveal card p-6 sm:p-8">
             <ContactForm />
           </div>
         </div>

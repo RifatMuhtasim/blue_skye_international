@@ -9,18 +9,18 @@ export function DeviceShowcase({ tabs }: { tabs: CatalogueTab[] }) {
   const stats = catalogueStats(tabs)
   const showTerminals = tabs.includes('terminals')
   return (
-    <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-card via-surface to-sky-100 p-6 sm:p-8">
+    <div className="relative isolate overflow-hidden rounded-(--radius-panel) bg-gradient-to-br from-card via-surface to-sky-100 p-6 sm:p-8">
       <div aria-hidden="true" className="absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-sky-brand/25 blur-3xl" />
       {/* Overlapping device line-up: two supporting devices behind a larger hero device. */}
       <div className="relative mx-auto aspect-[4/3] w-full max-w-[34rem]" role="group" aria-label="Payment devices available">
         <DeviceArt
           variant={showTerminals ? 'countertop' : 'dual-screen'}
-          className="absolute bottom-[6%] left-[-8%] w-[62%] opacity-95"
+          className="float-y float-y-late absolute bottom-[6%] left-[-8%] w-[62%] opacity-95"
         />
-        <DeviceArt variant="smartpos" className="absolute right-[-8%] bottom-[6%] w-[62%] opacity-95" />
+        <DeviceArt variant="smartpos" className="float-y absolute right-[-8%] bottom-[6%] w-[62%] opacity-95" />
         <DeviceArt
           variant={showTerminals ? 'portable' : 'epos-station'}
-          className="absolute bottom-0 left-1/2 w-[82%] -translate-x-1/2 drop-shadow-[0_24px_30px_rgb(10_27_48/0.18)]"
+          className="float-y float-y-mid absolute bottom-0 left-1/2 w-[82%] -translate-x-1/2 drop-shadow-[0_24px_30px_rgb(10_27_48/0.18)]"
         />
       </div>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -49,14 +49,14 @@ export function HeroStats({ tabs }: { tabs: CatalogueTab[] }) {
     s.noSetupFee ? { value: '£0', label: 'Set-up on selected plans' } : { value: 'Free', label: 'No-obligation quote' },
   ]
   return (
-    <dl className="grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
       {items.map((i, idx) => (
         <div
           key={i.label}
-          className={`py-6 sm:py-8 ${idx % 2 ? 'pl-5 sm:pl-8' : 'pr-5'} lg:px-8 lg:first:pl-0 ${idx > 0 ? 'lg:border-l lg:border-white/10' : ''} ${idx % 2 ? 'border-l border-white/10' : ''} ${idx > 1 ? 'border-t border-white/10 lg:border-t-0' : ''}`}
+          className={`py-6 sm:py-8 ${idx % 2 ? 'pl-5 sm:pl-8' : 'pr-5'} lg:px-8 lg:first:pl-0 ${idx > 0 ? 'lg:border-l lg:border-line' : ''} ${idx % 2 ? 'border-l border-line' : ''} ${idx > 1 ? 'border-t border-line lg:border-t-0' : ''}`}
         >
-          <dt className="text-sm text-white/65">{i.label}</dt>
-          <dd className="mt-1 font-display text-4xl leading-none text-white sm:text-5xl">{i.value}</dd>
+          <dt className="text-[0.8125rem] text-muted">{i.label}</dt>
+          <dd className="mt-2 text-[1.75rem] leading-none font-[560] tracking-[-0.03em] text-heading sm:text-[2.25rem]">{i.value}</dd>
         </div>
       ))}
     </dl>
@@ -77,7 +77,7 @@ export function MachineChooser() {
                 e.preventDefault()
                 showInCatalogue(c.target)
               }}
-              className="group flex h-full flex-col rounded-[1.375rem] bg-card p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-(--shadow-lift) hover:ring-heading/20"
+              className="group flex h-full flex-col rounded-(--radius-panel) bg-card p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-(--shadow-lift) hover:ring-sky-brand/40"
             >
               <ArtPanel variant={c.art} size="sm" />
               <span className="flex flex-1 flex-col px-3 pt-5 pb-3">
@@ -94,7 +94,7 @@ export function MachineChooser() {
                       </>
                     )}
                   </span>
-                  <span className="grid size-8 place-items-center rounded-full bg-surface text-heading transition-colors group-hover:bg-navy group-hover:text-white">
+                  <span className="grid size-8 place-items-center rounded-full bg-surface text-heading transition-colors group-hover:bg-sky-brand group-hover:text-navy-900">
                     <Icon name="arrow" className="size-4" />
                   </span>
                 </span>

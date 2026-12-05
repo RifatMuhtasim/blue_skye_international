@@ -38,7 +38,7 @@ function Price({ amount, suffix = '/month', note, from = false }: { amount: numb
     <div>
       {from && <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">From</p>}
       <p className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-display text-[3.25rem] leading-none text-heading">{formatGBP(amount)}</span>
+        <span className="text-[2.75rem] leading-none font-[560] tracking-[-0.035em] text-heading">{formatGBP(amount)}</span>
         <span className="text-sm font-medium text-muted">{suffix}</span>
       </p>
       {note && <p className="mt-1 text-sm text-muted">{note}</p>}
@@ -48,7 +48,7 @@ function Price({ amount, suffix = '/month', note, from = false }: { amount: numb
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-1 text-[0.7rem] font-semibold tracking-[0.08em] text-white uppercase">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-brand/10 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.08em] text-sky-200 uppercase ring-1 ring-sky-brand/30">
       <Icon name="sparkle" className="size-3 text-sky-brand" strokeWidth={2.2} />
       {children}
     </span>
@@ -83,7 +83,7 @@ function KeyRates({ fees }: { fees: Fee[] }) {
       ].map(([label, value]) => (
         <div key={label} className="rounded-xl bg-surface px-4 py-3.5 ring-1 ring-line">
           <dt className="text-xs font-medium text-muted">{label}</dt>
-          <dd className="mt-1 font-display text-3xl leading-none text-heading">{value ?? '—'}</dd>
+          <dd className="mt-1.5 text-[1.625rem] leading-none font-[560] tracking-[-0.03em] text-heading">{value ?? '—'}</dd>
         </div>
       ))}
     </dl>
@@ -157,14 +157,14 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
     <article
       id={machineAnchor(terminal.id)}
       aria-labelledby={`t-${terminal.id}`}
-      className="scroll-mt-8 overflow-hidden rounded-[1.5rem] bg-card ring-1 ring-line lg:scroll-mt-20"
+      className="reveal scroll-mt-10 overflow-hidden rounded-(--radius-panel) bg-card ring-1 ring-line"
     >
       <div className="grid lg:grid-cols-12">
         {/* Device */}
         <div className="flex flex-col border-b border-line p-6 sm:p-8 lg:col-span-4 lg:border-r lg:border-b-0">
           <ArtPanel variant={terminal.art} />
           <p className="mt-7 text-xs font-semibold tracking-[0.18em] text-blue-brand uppercase">{terminal.type}</p>
-          <h4 id={`t-${terminal.id}`} className="mt-2 font-display text-4xl font-normal">
+          <h4 id={`t-${terminal.id}`} className="mt-2 text-[1.75rem] font-semibold tracking-[-0.025em]">
             {terminal.model}
           </h4>
           <p className="mt-2 text-sm text-muted">
@@ -265,7 +265,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
 function OfferCard({ offer, service }: { offer: Offer; service: string }) {
   const hasOptions = !!(offer.priceOptions || offer.tiers)
   return (
-    <article aria-labelledby={`o-${offer.id}`} className="reveal flex flex-col rounded-[1.375rem] bg-card p-3 ring-1 ring-line">
+    <article aria-labelledby={`o-${offer.id}`} className="reveal flex flex-col rounded-(--radius-panel) bg-card p-3 ring-1 ring-line">
       <div className="relative">
         <ArtPanel variant={offer.art} size="md" />
         {offer.badge && (
@@ -283,7 +283,7 @@ function OfferCard({ offer, service }: { offer: Offer; service: string }) {
         <div className="mt-6">
           {offer.price === 0 ? (
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-display text-[3.25rem] leading-none text-heading">£0</span>
+              <span className="text-[2.75rem] leading-none font-[560] tracking-[-0.035em] text-heading">£0</span>
               <span className="text-sm font-medium text-muted">{offer.priceSuffix ?? '/month'}</span>
             </p>
           ) : (
@@ -321,7 +321,7 @@ function OfferCard({ offer, service }: { offer: Offer; service: string }) {
                       {formatGBP(t.price)}/month
                     </th>
                     {['Debit card', 'Credit card'].map((l) => (
-                      <td key={l} className="py-2.5 text-right font-display text-xl text-heading tabular-nums">
+                      <td key={l} className="py-2.5 text-right text-lg font-semibold text-heading tabular-nums">
                         {t.fees.find((f) => f.label === l)?.value}
                       </td>
                     ))}
@@ -381,7 +381,7 @@ function CompareTerminals() {
   return (
     <div className="mt-16">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <h4 className="font-display text-3xl font-normal">Compare card terminals</h4>
+        <h4 className="text-2xl font-semibold tracking-[-0.02em]">Compare card terminals</h4>
         <p className="text-sm text-muted lg:hidden">Scroll sideways to see every column.</p>
       </div>
       <div className="mt-6 overflow-x-auto rounded-(--radius-card) ring-1 ring-line" tabIndex={0} role="region" aria-label="Compare card terminals (scrolls sideways)">
@@ -481,7 +481,7 @@ export function MachineCatalogue({
       : { id: `${baseId}-panel-${t}` }
 
   return (
-    <div ref={rootRef} className="scroll-mt-8 lg:scroll-mt-20">
+    <div ref={rootRef} className="scroll-mt-10">
       {tabs.length > 1 && (
         <div
           role="tablist"
@@ -506,7 +506,7 @@ export function MachineCatalogue({
                 onClick={() => setActive(t)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold whitespace-nowrap transition-colors sm:rounded-full sm:px-6 ${
-                  selected ? 'bg-blue-brand/20 text-white ring-1 ring-blue-brand/50 shadow-sm' : 'text-heading hover:bg-white/10'
+                  selected ? 'bg-sky-brand/15 text-white ring-1 ring-sky-brand/50 shadow-sm' : 'text-heading hover:bg-white/5'
                 }`}
               >
                 <span className="sm:hidden">{TAB_LABELS[t].short}</span>
@@ -541,7 +541,7 @@ export function MachineCatalogue({
           {eposGroups.map((g) => (
             <div key={g.id}>
               <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
-                <h4 className="font-display text-3xl font-normal">{g.title}</h4>
+                <h4 className="text-2xl font-semibold tracking-[-0.02em]">{g.title}</h4>
                 <p className="max-w-md text-sm text-muted">{g.intro}</p>
               </div>
               <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -559,7 +559,7 @@ export function MachineCatalogue({
           <h3 className="sr-only">Online payments</h3>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h4 className="font-display text-3xl font-normal">Take payments online</h4>
+              <h4 className="text-2xl font-semibold tracking-[-0.02em]">Take payments online</h4>
               <p className="mt-4 leading-relaxed text-muted">
                 Accept card payments on your website, in mobile apps, or by sending a secure payment link by text, email or WhatsApp — ideal for phone and
                 delivery orders.

@@ -59,11 +59,11 @@ export function BookingForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative space-y-6" aria-labelledby="booking-form-title">
-      <h2 id="booking-form-title" className="text-4xl">
+      <h2 id="booking-form-title" className="text-[1.5rem] tracking-[-0.025em]">
         Request an appointment
       </h2>
       <p className="text-muted">
-        Fields marked <span className="text-red-700">*</span> are required.
+        Fields marked <span className="text-danger">*</span> are required.
       </p>
       <ErrorSummary errors={errors} summaryRef={summaryRef} />
       <div className="grid gap-6 sm:grid-cols-2">

@@ -229,7 +229,7 @@ export function ServiceSelect({
               >
                 <span
                   className={`grid size-9 shrink-0 place-items-center rounded-full ring-1 transition-colors ${
-                    isSelected ? 'bg-navy text-white ring-heading' : 'bg-card text-blue-brand ring-line'
+                    isSelected ? 'bg-sky-brand text-navy-900 ring-sky-brand' : 'bg-card text-blue-brand ring-line'
                   }`}
                 >
                   <Icon name={s.icon} className="size-4" />

@@ -52,10 +52,11 @@ export function SectionNav({ links, cta }: { links: SectionLink[]; cta?: { href:
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-[4.5rem] z-30 border-b border-line bg-navy-900/75 backdrop-blur-xl md:top-[6.75rem] lg:top-[7.5rem]"
+      // Sticks directly under the 64px site header, so header and menu read as one bar.
+      className="sticky top-16 z-30 border-b border-line bg-navy-900/85 backdrop-blur-xl"
     >
       <div className="container-page flex items-center justify-between gap-6">
-        <ul className="-mx-1 flex min-w-0 snap-x gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-3 flex min-w-0 snap-x overflow-x-auto [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,#000_82%,transparent)] [&::-webkit-scrollbar]:hidden">
           {links.map((l) => {
             const isActive = active === l.id
             return (
@@ -64,8 +65,8 @@ export function SectionNav({ links, cta }: { links: SectionLink[]; cta?: { href:
                   href={`#${l.id}`}
                   onClick={(e) => jump(e, l.id)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`relative block px-3 py-4 text-sm font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors ${
-                    isActive ? 'text-heading after:bg-blue-brand' : 'text-muted after:bg-transparent hover:text-heading'
+                  className={`relative block px-3 py-3.5 text-[0.875rem] font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:transition-colors ${
+                    isActive ? 'text-heading after:bg-sky-brand' : 'text-muted after:bg-transparent hover:text-heading'
                   }`}
                 >
                   {l.label}

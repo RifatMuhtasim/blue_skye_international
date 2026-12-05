@@ -1,12 +1,24 @@
 import { Link } from 'react-router'
-import { Icon, type IconKey } from '../components/Icon'
-import { StockImage } from '../components/Images'
 import { DeviceArt } from '../components/DeviceArt'
 import { ServiceSelect } from '../components/forms/ServiceSelect'
-import { Arrow, CheckList, CtaBand, FaqAccordion, HowItWorks, SectionHeading, Testimonials, WhoWeHelp, WhyChooseUs } from '../components/Sections'
+import { GridBackdrop } from '../components/GridBackdrop'
+import { Icon, type IconKey } from '../components/Icon'
+import { StockImage } from '../components/Images'
+import {
+  Arrow,
+  CheckList,
+  CtaBand,
+  FaqAccordion,
+  HowItWorks,
+  NextLinks,
+  SectionHeading,
+  Testimonials,
+  WhoWeHelp,
+  WhyChooseUs,
+} from '../components/Sections'
 import { catalogueStats, formatGBP, terminals } from '../content/cardMachines'
 import { generalFaqs } from '../content/faqs'
-import { primaryServices, secondaryServices, serviceNoun, servicePath, services } from '../content/services'
+import { primaryServices, secondaryServices, serviceNoun, servicePath } from '../content/services'
 import { site } from '../content/site'
 import { stock } from '../content/stockImages'
 import { localBusinessSchema, organizationSchema, serviceListSchema } from '../lib/schema'
@@ -52,26 +64,30 @@ const offerDevices = terminals
   .map((t) => t.model)
   .join(' or ')
 
+const fieldLabel = 'block text-[0.8125rem] font-medium text-white/70'
+const fieldBox = 'mt-2 rounded-lg bg-field ring-1 ring-white/20 transition-shadow focus-within:ring-2 focus-within:ring-sky-brand'
+
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy-900 text-white">
+      {/* Hero: the restaurant photo fills the background; headline left, quick quote right. */}
+      <section className="relative isolate overflow-clip bg-navy-900 text-white">
         <div className="absolute inset-0 -z-20">
-          <StockImage image={stock.hero} aspect={HERO_ASPECT} sizes="100vw" priority quality={HERO_QUALITY} className="h-full w-full object-cover" />
+          <StockImage image={stock.hero} aspect={HERO_ASPECT} sizes="100vw" priority quality={HERO_QUALITY} className="enter-zoom h-full w-full object-cover" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900 via-navy-900/85 to-navy-900/30" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/90 via-transparent to-navy-900/40" />
+        <GridBackdrop variant="photo" />
 
         <div className="container-page grid gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-12 lg:items-end lg:pt-32 lg:pb-28">
           <div className="lg:col-span-7">
-            <p className="eyebrow-light">Business utilities · Payments · Connectivity</p>
-            <h1 className="display-xl mt-7 text-white">
-              Everything your business runs on, <em className="text-sky-brand">sorted.</em>
+            <p className="eyebrow-light enter">Business utilities · Payments · Connectivity</p>
+            <h1 className="display-xl enter mt-7 [--enter:1]">
+              Everything your business runs on, <em>sorted.</em>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              Running a busy kitchen or shop is hard enough. Let us sort your energy, card machines and broadband — so you can
-              get back to your customers.
+            <p className="enter mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg [--enter:2]">
+              Running a busy kitchen or shop is hard enough. Let us sort your energy, card machines and broadband — so you can get back to your
+              customers.
             </p>
           </div>
 
@@ -80,105 +96,102 @@ export default function Home() {
             <form
               action="/contact/request-a-quote"
               method="get"
-              className="rounded-[1.5rem] bg-white/[0.08] p-6 ring-1 ring-white/15 backdrop-blur-xl sm:p-8"
+              className="enter overflow-hidden rounded-2xl bg-navy-900/70 shadow-(--shadow-lift) ring-1 ring-white/15 backdrop-blur-xl [--enter:3]"
               aria-labelledby="quick-quote-title"
             >
-              <p id="quick-quote-title" className="font-display text-3xl leading-tight">
-                Start your free quote
-              </p>
-              <p className="mt-2 text-sm text-white/70">Two quick details and we’ll take it from there.</p>
-              <span id="qq-service-label" className="mt-7 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
-                I’m interested in
-              </span>
-              <div className="relative mt-2 rounded-xl bg-card px-4 ring-1 ring-white/20 focus-within:ring-2 focus-within:ring-sky-brand">
-                <ServiceSelect
-                  id="qq-service"
-                  labelId="qq-service-label"
-                  defaultValue="business-utilities"
-                  className="block min-h-12 w-full bg-transparent text-base font-medium text-heading focus:outline-none"
-                />
+              <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-white/10 px-5 py-3">
+                <span className="size-2.5 rounded-full bg-white/15" />
+                <span className="size-2.5 rounded-full bg-white/15" />
+                <span className="size-2.5 rounded-full bg-white/15" />
+                <span className="mono-label ml-2 text-[0.6875rem]">Quick quote</span>
               </div>
-              <label htmlFor="qq-postcode" className="mt-5 block text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
-                Business postcode
-              </label>
-              <input
-                id="qq-postcode"
-                name="postcode"
-                autoComplete="postal-code"
-                placeholder="e.g. E1 6AN"
-                className="mt-2 block min-h-12 w-full rounded-xl border-0 bg-card px-4 text-base text-heading ring-1 ring-white/20 placeholder:text-muted focus:ring-2 focus:ring-sky-brand focus:outline-none"
-              />
-              <button type="submit" className="btn-primary mt-6 w-full">
-                Continue <Arrow />
-              </button>
-              <p className="mt-5 flex items-center justify-center gap-2 text-sm text-white/70">
-                Prefer to talk?
-                <a href={`tel:${site.phone.tel}`} className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
-                  {site.phone.display}
-                </a>
-              </p>
+              <div className="p-5 sm:p-7">
+                <p id="quick-quote-title" className="text-[1.25rem] font-semibold tracking-[-0.02em] text-heading">
+                  Start your free quote
+                </p>
+                <p className="mt-1 text-[0.875rem] text-white/70">Two quick details and we’ll take it from there.</p>
+                <span id="qq-service-label" className={`mt-6 ${fieldLabel}`}>
+                  I’m interested in
+                </span>
+                <div className={`relative px-3.5 ${fieldBox}`}>
+                  <ServiceSelect
+                    id="qq-service"
+                    labelId="qq-service-label"
+                    defaultValue="business-utilities"
+                    className="block min-h-11 w-full bg-transparent text-[0.9375rem] font-medium text-heading focus:outline-none"
+                  />
+                </div>
+                <label htmlFor="qq-postcode" className={`mt-4 ${fieldLabel}`}>
+                  Business postcode
+                </label>
+                <input
+                  id="qq-postcode"
+                  name="postcode"
+                  autoComplete="postal-code"
+                  placeholder="e.g. E1 6AN"
+                  className={`block min-h-11 w-full border-0 bg-field px-3.5 text-[0.9375rem] text-heading placeholder:text-muted focus:outline-none ${fieldBox}`}
+                />
+                <button type="submit" className="btn-primary btn-lg mt-6 w-full">
+                  Continue <Arrow />
+                </button>
+                <p className="mt-4 text-center text-[0.8125rem] text-white/70">
+                  Prefer to talk?{' '}
+                  <a href={`tel:${site.phone.tel}`} className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                    {site.phone.display}
+                  </a>
+                </p>
+              </div>
             </form>
           </div>
         </div>
       </section>
 
-      {/* Assurance strip */}
-      <section aria-label="Why customers trust us" className="border-b border-line bg-page">
-        <ul className="container-page grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {assurances.map((a) => (
-            <li key={a.title} className="flex items-center gap-4 py-6 sm:py-8 lg:px-8 lg:first:pl-0 lg:last:pr-0">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-card text-blue-brand ring-1 ring-line">
-                <Icon name={a.icon} className="size-5" />
-              </span>
-              <span>
-                <span className="block font-semibold text-heading">{a.title}</span>
-                <span className="block text-sm text-muted">{a.text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* How can we help? */}
-      <section aria-labelledby="help-heading" className="pt-20 pb-6 sm:pt-24">
+      {/* Assurances */}
+      <section aria-label="Why customers trust us" className="border-b border-line pt-12 pb-14 sm:pt-14">
         <div className="container-page">
-          <h2 id="help-heading" className="text-center font-display text-3xl sm:text-4xl">
-            How can we <em className="text-blue-brand">help today?</em>
-          </h2>
-          <ul className="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            {[
-              ...services.map((s) => ({ to: servicePath(s.slug), icon: s.icon, label: s.shortName })),
-              { to: '/contact/book-an-appointment', icon: 'calendar' as const, label: 'Book a call' },
-            ].map((q) => (
-              <li key={q.to}>
-                <Link
-                  to={q.to}
-                  className="group flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center ring-1 ring-line transition-colors hover:bg-navy hover:ring-heading"
-                >
-                  <span className="grid size-11 place-items-center rounded-full bg-card text-blue-brand ring-1 ring-line transition-colors group-hover:bg-white/10 group-hover:text-sky-brand">
-                    <Icon name={q.icon} className="size-5" />
-                  </span>
-                  <span className="text-sm leading-snug font-semibold text-heading group-hover:text-white">{q.label}</span>
-                </Link>
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {assurances.map((a) => (
+              <li key={a.title} className="reveal flex items-center gap-3.5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+                  <Icon name={a.icon} className="size-4.5" />
+                </span>
+                <span>
+                  <span className="block text-[0.9375rem] font-semibold text-heading">{a.title}</span>
+                  <span className="block text-[0.8125rem] text-muted">{a.text}</span>
+                </span>
               </li>
             ))}
           </ul>
+          <p className="mono-label mt-10">What every Blue Skye customer gets</p>
         </div>
       </section>
 
-      {/* Featured offer */}
-      <section aria-labelledby="offer-heading" className="py-16 sm:py-20">
+      {/* Statement */}
+      <section aria-labelledby="statement-heading" className="py-24 sm:py-32">
         <div className="container-page">
-          <div className="relative isolate grid items-center gap-10 overflow-hidden rounded-[1.75rem] bg-navy px-6 pt-12 text-white sm:px-12 lg:grid-cols-12 lg:py-12">
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_26rem_at_100%_50%,rgb(0_173_241/0.28),transparent_60%)]" />
-            <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full bg-sky-brand px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-navy-900 uppercase">
+          <h2 id="statement-heading" className="statement reveal max-w-4xl">
+            One partner for your business essentials.{' '}
+            <span className="text-muted">
+              We help UK businesses save time and money on utilities, payments and connectivity — all from one friendly team.
+            </span>
+          </h2>
+        </div>
+      </section>
+
+      {/* Featured offer: copy left, devices right */}
+      <section aria-labelledby="offer-heading" className="pb-16 sm:pb-20">
+        <div className="container-page">
+          <div className="relative isolate grid items-center gap-10 overflow-clip rounded-(--radius-panel) bg-navy px-6 pt-12 text-white ring-1 ring-white/10 sm:px-12 lg:grid-cols-12 lg:py-12">
+            <div aria-hidden="true" className="glow-drift absolute inset-0 -z-10 bg-[radial-gradient(50rem_26rem_at_100%_50%,rgb(0_173_241/0.28),transparent_60%)]" />
+            <GridBackdrop variant="product" />
+            <div className="reveal lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full bg-sky-brand px-3 py-1 font-mono text-[0.6875rem] font-semibold tracking-[0.06em] text-navy-900 uppercase">
                 <Icon name="sparkle" className="size-3.5" strokeWidth={2.4} /> Card machine offer
               </p>
               <h2 id="offer-heading" className="display-md mt-6 text-white">
-                Card machines from <em className="text-sky-brand">{formatGBP(offerStats.fromRental)} a month</em>
+                Card machines from <em>{formatGBP(offerStats.fromRental)} a month</em>
               </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+              <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white/80">
                 Rent an {offerDevices} for {formatGBP(offerStats.fromRental)} a month for your first 12 months. Debit card rates from{' '}
                 {offerStats.fromDebit}%, with every fee shown up front.
               </p>
@@ -186,40 +199,40 @@ export default function Home() {
                 <Link to="/services/card-machines#machines" className="btn-light">
                   See machines &amp; prices <Arrow />
                 </Link>
-                <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 px-2 font-semibold text-white/90 hover:text-white">
+                <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 px-2 text-[0.9375rem] font-medium text-white/90 hover:text-white">
                   <Icon name="phone" className="size-4 text-sky-brand" /> {site.phone.display}
                 </a>
               </div>
               <p className="mt-6 text-xs leading-relaxed text-white/55">
-                £1 a month for 12 months, then the standard rental for the remaining 6 months of an 18-month contract. Subject to status;
-                full terms confirmed in your quote.
+                £1 a month for 12 months, then the standard rental for the remaining 6 months of an 18-month contract. Subject to status; full
+                terms confirmed in your quote.
               </p>
             </div>
             <div className="relative lg:col-span-5">
               <div aria-hidden="true" className="absolute inset-x-8 bottom-4 -z-10 h-1/2 rounded-full bg-white/10 blur-2xl" />
               <div className="relative mx-auto aspect-[5/4] w-full max-w-lg">
-                <DeviceArt variant="countertop" className="absolute bottom-[2%] left-[-14%] w-[86%]" />
-                <DeviceArt variant="smartpos" className="absolute right-[-14%] bottom-0 w-[92%] drop-shadow-[0_24px_30px_rgb(0_0_0/0.35)]" />
+                <DeviceArt variant="countertop" className="float-y float-y-late absolute bottom-[2%] left-[-14%] w-[86%]" />
+                <DeviceArt variant="smartpos" className="float-y absolute right-[-14%] bottom-0 w-[92%] drop-shadow-[0_24px_30px_rgb(0_0_0/0.35)]" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Primary services as feature rows */}
-      <section aria-labelledby="services-heading" className="pt-8 pb-24 sm:pb-32">
+      {/* Primary services as feature rows: photo and copy alternate sides */}
+      <section aria-labelledby="services-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="services-heading"
             eyebrow="Our services"
             title={
               <>
-                The essentials, <em className="text-blue-brand">handled properly</em>
+                The essentials, <em>handled properly</em>
               </>
             }
             intro="Tell us what you need and we’ll find options that suit your business — with every cost explained clearly."
             action={
-              <Link to="/services" className="link inline-flex items-center gap-2">
+              <Link to="/services" className="link-arrow">
                 View all services <Arrow />
               </Link>
             }
@@ -228,27 +241,28 @@ export default function Home() {
             {primaryServices.map((s, i) => (
               <article key={s.slug} aria-labelledby={`feature-${s.slug}`} className="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-2' : ''}`}>
-                  <div className="relative overflow-hidden rounded-[1.5rem]">
-                    <StockImage image={s.image} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" maxWidth={1080} />
-                    <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-navy shadow-sm backdrop-blur">
-                      <Icon name={s.icon} className="size-4 text-blue-brand" /> {s.shortName}
+                  <div className="relative overflow-hidden rounded-(--radius-panel) ring-1 ring-line">
+                    <StockImage image={s.image} aspect={4 / 3} sizes="(min-width: 1024px) 34rem, 100vw" maxWidth={1080} />
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy-900/75 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur">
+                      <Icon name={s.icon} className="size-3.5 text-sky-brand" /> {s.shortName}
                     </span>
                   </div>
                 </div>
                 <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-1' : ''}`}>
-                  <p className="font-display text-xl text-blue-brand italic">{String(i + 1).padStart(2, '0')}</p>
-                  <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-muted uppercase">{s.tagline}</p>
-                  <h3 id={`feature-${s.slug}`} className="mt-3 font-display text-4xl leading-tight font-normal sm:text-5xl">
+                  <p className="eyebrow">
+                    {i + 1}.0 {s.tagline}
+                  </p>
+                  <h3 id={`feature-${s.slug}`} className="mt-5 text-[1.875rem] leading-[1.08] font-[560] tracking-[-0.03em] sm:text-[2.375rem]">
                     {s.h1}
                   </h3>
-                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{s.intro[0]}</p>
-                  <CheckList items={s.highlights} className="mt-7" />
-                  <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink">{s.intro[0]}</p>
+                  <CheckList items={s.highlights} className="mt-7 text-ink" />
+                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                     <Link to={servicePath(s.slug)} className="btn-outline">
                       Explore {serviceNoun(s)} <Arrow />
                     </Link>
                     {s.slug === 'card-machines' && (
-                      <span className="text-sm text-muted">
+                      <span className="text-[0.875rem] text-muted">
                         Plans from <strong className="font-semibold text-heading">{formatGBP(offerStats.fromRental)}/month</strong>
                       </span>
                     )}
@@ -258,24 +272,16 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-24 grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:items-center">
-            <p className="font-display text-3xl text-heading lg:col-span-4">We can also help with</p>
-            <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-8">
-              {secondaryServices.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    to={servicePath(s.slug)}
-                    className="group flex min-h-16 items-center justify-between gap-3 rounded-xl px-5 py-4 ring-1 ring-line transition-colors hover:bg-navy hover:ring-heading"
-                  >
-                    <span className="flex items-center gap-3 font-semibold text-heading group-hover:text-white">
-                      <Icon name={s.icon} className="size-5 text-blue-brand group-hover:text-sky-brand" />
-                      {s.shortName}
-                    </span>
-                    <Icon name="arrow" className="size-4 text-muted group-hover:text-white" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-24 border-t border-line pt-10">
+            <h3 className="reveal text-[0.875rem] font-medium text-muted">We can also help with</h3>
+            <div className="mt-8">
+              <NextLinks
+                items={[
+                  ...secondaryServices.map((s) => ({ title: s.summary, to: servicePath(s.slug), link: s.shortName })),
+                  { title: 'Not sure where to start? Talk it through with our team.', to: '/contact/book-an-appointment', link: 'Book a free call' },
+                ]}
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -286,25 +292,25 @@ export default function Home() {
       <Testimonials />
 
       {/* FAQ */}
-      <section aria-labelledby="home-faq-heading" className="py-24 sm:py-32">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <section aria-labelledby="home-faq-heading" className="border-t border-line py-24 sm:py-32">
+        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal">
             <p className="eyebrow">FAQ</p>
-            <h2 id="home-faq-heading" className="display-md mt-5">
-              Questions, <em className="text-blue-brand">answered</em>
+            <h2 id="home-faq-heading" className="display-md mt-6">
+              Questions, <em>answered</em>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
               The things business owners ask us most. Can’t see yours? Call us on{' '}
               <a href={`tel:${site.phone.tel}`} className="link">
                 {site.phone.display}
               </a>
               .
             </p>
-            <Link to="/faq" className="link mt-8 inline-flex items-center gap-2">
+            <Link to="/faq" className="link-arrow mt-6">
               See all FAQs <Arrow />
             </Link>
           </div>
-          <div className="lg:col-span-7">
+          <div>
             <FaqAccordion faqs={generalFaqs.slice(0, 5)} />
           </div>
         </div>

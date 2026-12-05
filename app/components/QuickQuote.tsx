@@ -2,14 +2,15 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { site, whatsappUrl } from '../content/site'
 import { ServiceSelect } from './forms/ServiceSelect'
+import { GridBackdrop } from './GridBackdrop'
 import { Icon, WhatsAppIcon, type IconKey } from './Icon'
 
 const fieldBox =
-  'relative flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl bg-card px-4 py-2.5 ring-1 ring-line-strong/80 transition-shadow focus-within:ring-2 focus-within:ring-blue-brand hover:ring-heading/60'
+  'relative flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl bg-card px-4 py-2.5 ring-1 ring-line-strong/80 transition-shadow focus-within:ring-2 focus-within:ring-sky-brand hover:ring-sky-brand/60'
 
 function FieldLabel({ id, icon, children }: { id?: string; icon: IconKey; children: ReactNode }) {
   return (
-    <span id={id} className="flex items-center gap-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-muted uppercase">
+    <span id={id} className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-muted uppercase">
       <Icon name={icon} className="size-3.5 text-blue-brand" />
       {children}
     </span>
@@ -38,16 +39,16 @@ export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free 
       action="/contact/request-a-quote"
       method="get"
       aria-labelledby={titleId}
-      className="rounded-[1.5rem] bg-card p-5 text-ink shadow-[0_30px_70px_-30px_rgb(0_0_0/0.55)] sm:p-8"
+      className="rounded-2xl bg-card p-5 text-ink shadow-(--shadow-lift) ring-1 ring-white/10 sm:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p id={titleId} className="font-display text-3xl leading-tight text-heading">
+          <p id={titleId} className="text-[1.25rem] font-semibold tracking-[-0.02em] text-heading">
             {title}
           </p>
           <p className="mt-1.5 text-sm text-muted">Two quick details — we’ll do the rest.</p>
         </div>
-        <span className="shrink-0 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-brand ring-1 ring-sky-200">Free</span>
+        <span className="shrink-0 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-brand ring-1 ring-sky-brand/30">Free</span>
       </div>
 
       <div className="mt-7 space-y-3">
@@ -72,7 +73,7 @@ export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free 
         </Field>
       </div>
 
-      <button type="submit" className="btn-primary mt-5 min-h-14 w-full px-5 text-base whitespace-nowrap">
+      <button type="submit" className="btn-primary btn-lg mt-5 w-full">
         Continue to your quote <Icon name="arrow" data-arrow className="size-4" />
       </button>
 
@@ -98,7 +99,7 @@ export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free 
 const nextSteps = ['Tell us two quick details', 'We compare trusted suppliers', 'Your tailored quote arrives by email']
 
 const pill =
-  'inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white hover:text-navy-900'
+  'inline-flex min-h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-[0.875rem] font-medium text-white ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:ring-white/25'
 
 /**
  * Closing "get a quote" section shared by service pages and the Services page:
@@ -120,14 +121,15 @@ export function QuoteSection({
   formTitle?: string
 }) {
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-4 py-20 sm:py-24 md:scroll-mt-12 lg:scroll-mt-16">
+    <section id={id} aria-labelledby={headingId} className="-scroll-mt-12 py-20 sm:py-24">
       <div className="container-page">
-        <div className="relative isolate grid gap-10 overflow-hidden rounded-[2rem] bg-navy px-5 py-10 text-white sm:px-12 sm:py-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:px-16">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55rem_30rem_at_0%_0%,rgb(31_94_168/0.5),transparent_60%)]" />
+        <div className="relative isolate grid gap-10 overflow-clip rounded-(--radius-panel) bg-navy ring-1 ring-white/10 px-5 py-10 text-white sm:px-12 sm:py-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:px-16">
+          <div aria-hidden="true" className="glow-drift absolute inset-0 -z-10 bg-[radial-gradient(55rem_30rem_at_0%_0%,rgb(0_118_206/0.5),transparent_60%)]" />
           <div aria-hidden="true" className="absolute -right-24 -bottom-24 -z-10 size-96 rounded-full bg-sky-brand/15 blur-3xl" />
+          <GridBackdrop variant="panel" />
 
           {/* Heading — first on every screen size */}
-          <div className="lg:col-span-6 lg:row-start-1">
+          <div className="reveal lg:col-span-6 lg:row-start-1">
             <p className="eyebrow-light">Free, no-obligation quote</p>
             <h2 id={headingId} className="display-md mt-5 text-white">
               {title}
@@ -136,7 +138,7 @@ export function QuoteSection({
           </div>
 
           {/* Form — straight after the heading on phones, beside it on desktop */}
-          <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center lg:pl-4">
+          <div className="reveal lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center lg:pl-4">
             <div className="mx-auto max-w-md lg:mr-0">
               <QuickQuote service={service} idPrefix={`${headingId}-qq`} title={formTitle} />
             </div>
@@ -146,7 +148,7 @@ export function QuoteSection({
           <div className="lg:col-span-6 lg:row-start-2 lg:pt-9">
             <ol className="space-y-4" aria-label="What happens next">
               {nextSteps.map((s, i) => (
-                <li key={s} className="flex items-center gap-4">
+                <li key={s} className="reveal flex items-center gap-4">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-semibold text-sky-brand ring-1 ring-white/15">
                     {i + 1}
                   </span>
