@@ -21,10 +21,10 @@ export function CookieBanner() {
     <section
       id="cookie-banner"
       aria-label="Cookie consent"
-      className="fixed inset-x-3 bottom-3 z-50 max-w-xl rounded-(--radius-card) bg-card p-6 shadow-(--shadow-lift) ring-1 ring-line sm:right-auto sm:bottom-6 sm:left-6 sm:p-7"
+      className="fixed inset-x-3 bottom-3 z-50 max-w-md rounded-(--radius-panel) bg-card p-5 shadow-(--shadow-lift) ring-1 ring-line sm:right-auto sm:bottom-6 sm:left-6 sm:p-6"
     >
-      <h2 className="text-2xl">Cookies on our website</h2>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+      <h2 className="text-[1.125rem] tracking-[-0.02em]">Cookies on our website</h2>
+      <p className="mt-2 text-[0.875rem] leading-relaxed text-muted">
         We use essential cookies to make this site work. With your permission, we’d also like to use optional cookies to
         understand how the site is used and improve it. Read our{' '}
         <Link to="/cookie-policy" className="link">
@@ -32,7 +32,7 @@ export function CookieBanner() {
         </Link>
         .
       </p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <button type="button" className="btn-primary" onClick={() => choose('accepted')}>
           Accept optional cookies
         </button>

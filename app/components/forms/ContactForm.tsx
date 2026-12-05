@@ -26,7 +26,7 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative space-y-6" aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title" className="text-4xl">
+      <h2 id="contact-form-title" className="text-[1.5rem] tracking-[-0.025em]">
         Send us a message
       </h2>
       <ErrorSummary errors={errors} summaryRef={summaryRef} />

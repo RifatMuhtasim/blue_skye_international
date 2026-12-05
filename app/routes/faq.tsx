@@ -28,26 +28,32 @@ export default function Faq() {
         intro="Straight answers to the questions business owners ask us most. Can’t see yours? Our team is happy to help."
         crumbs={crumbs}
       />
-      <section aria-labelledby="faq-heading" className="py-24 sm:py-32">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 id="faq-heading" className="display-md">
-              Getting <em className="text-blue-brand">started</em>
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              Looking for something specific? Each service page has its own questions too:
-            </p>
-            <ul className="mt-6 space-y-3">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`${servicePath(s.slug)}#service-faq-heading`} className="link">
-                    {s.shortName} FAQ
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-8">
+      <section aria-labelledby="faq-heading" className="py-14 sm:py-16">
+        <div className="container-page">
+          {/* Topic chips: general questions here, service questions on each service page. */}
+          <nav aria-label="FAQs by service" className="reveal flex flex-wrap items-center gap-2">
+            <span aria-current="page" className="rounded-full bg-white/10 px-3.5 py-1.5 text-[0.8125rem] font-medium text-heading ring-1 ring-white/15">
+              General
+            </span>
+            {services.map((s) => (
+              <Link
+                key={s.slug}
+                to={`${servicePath(s.slug)}#service-faq-heading`}
+                className="rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium text-muted ring-1 ring-line transition-colors hover:text-heading hover:ring-sky-brand/40"
+              >
+                {s.shortName}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-14 grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-16">
+            <div className="reveal">
+              <h2 id="faq-heading" className="text-[1.25rem] font-semibold tracking-[-0.02em]">
+                Getting started
+              </h2>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+                Looking for something specific? Each service page has its own questions too — choose a service above.
+              </p>
+            </div>
             <FaqAccordion faqs={generalFaqs} />
           </div>
         </div>

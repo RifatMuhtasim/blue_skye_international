@@ -46,13 +46,13 @@ export default function Quote() {
       />
       <section className="py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-          <div className="card p-6 sm:p-10">
+          <div className="card p-6 sm:p-8">
             {/* key forces the checkbox defaults to update when ?service= changes after hydration */}
             <QuoteForm key={`${prefill.service}-${prefill.postcode}-${prefill.plan}`} preselected={prefill.service} postcode={prefill.postcode} plan={prefill.plan} />
           </div>
-          <aside aria-labelledby="next-heading" className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card)">
-              <h2 id="next-heading" className="text-3xl">
+          <aside aria-labelledby="next-heading" className="space-y-3 lg:sticky lg:top-24 lg:self-start">
+            <div className="reveal card p-7">
+              <h2 id="next-heading" className="text-[1.25rem] tracking-[-0.02em]">
                 What happens next?
               </h2>
               <ol className="mt-5 space-y-4">
@@ -62,21 +62,21 @@ export default function Quote() {
                   'We email you a clear, tailored quote.',
                 ].map((s, i) => (
                   <li key={s} className="flex gap-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy text-sm font-semibold text-white">{i + 1}</span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sky-brand/15 text-sm font-semibold text-sky-brand ring-1 ring-sky-brand/30">{i + 1}</span>
                     <span className="pt-1 leading-relaxed">{s}</span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="rounded-(--radius-card) bg-card p-8 ring-1 ring-line shadow-(--shadow-card)">
-              <h2 className="text-3xl">Our promise</h2>
+            <div className="reveal card p-7">
+              <h2 className="text-[1.25rem] tracking-[-0.02em]">Our promise</h2>
               <CheckList className="mt-5" items={['Free and no obligation', 'No hidden costs', 'Your data kept secure']} />
             </div>
-            <div className="rounded-(--radius-card) bg-navy p-8 text-white">
-              <h2 className="text-3xl text-white">Rather talk?</h2>
+            <div className="reveal rounded-(--radius-card) bg-navy p-7 text-white ring-1 ring-white/10">
+              <h2 className="text-[1.25rem] tracking-[-0.02em] text-white">Rather talk?</h2>
               <p className="mt-2 text-white/85">{site.hours.display}</p>
               <div className="mt-5 flex flex-col gap-3">
-                <a href={`tel:${site.phone.tel}`} className="btn-white">
+                <a href={`tel:${site.phone.tel}`} className="btn-light">
                   <Icon name="phone" className="size-5" /> {site.phone.display}
                 </a>
                 <a href={whatsappUrl()} target="_blank" rel="noopener" className="btn-outline-light">

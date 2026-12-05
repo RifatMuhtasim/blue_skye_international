@@ -4,16 +4,20 @@ import type { Faq, Service } from '../content/services'
 import { serviceNoun, servicePath } from '../content/services'
 import { site } from '../content/site'
 import { stock, type SiteImage } from '../content/stockImages'
-import type { TeamMember } from '../content/team'
 import { testimonials } from '../content/testimonials'
 import type { Crumb } from '../lib/schema'
 import { Breadcrumbs } from './Breadcrumbs'
-import { Icon, type IconKey } from './Icon'
-import { LocalImage, StockImage } from './Images'
+import { GridBackdrop } from './GridBackdrop'
+import { Icon } from './Icon'
+import { StockImage } from './Images'
 import { Placeholder } from './Placeholder'
 
 export const Arrow = ({ className = 'size-4' }: { className?: string }) => <Icon name="arrow" data-arrow className={className} />
 
+/**
+ * Section header. Left-aligned (default): a small label, then the title on the left and the intro
+ * and an optional link on the right — stacked on small screens. `align="center"` centres it all.
+ */
 export function SectionHeading({
   eyebrow,
   title,
@@ -34,68 +38,104 @@ export function SectionHeading({
   const dark = tone === 'dark'
   if (align === 'center') {
     return (
-      <div className="mx-auto max-w-3xl text-center">
+      <div className="reveal mx-auto max-w-3xl text-center">
         {eyebrow && <p className={dark ? 'eyebrow-light' : 'eyebrow'}>{eyebrow}</p>}
-        <h2 id={id} className={`display-md mt-5 ${dark ? 'text-white' : ''}`}>
+        <h2 id={id} className={`display-md ${eyebrow ? 'mt-6' : ''} ${dark ? 'text-white' : ''}`}>
           {title}
         </h2>
-        {intro && <p className={`mx-auto mt-5 max-w-2xl text-lg leading-relaxed ${dark ? 'text-white/75' : 'text-muted'}`}>{intro}</p>}
+        {intro && <p className={`mx-auto mt-5 max-w-2xl text-[1.0625rem] leading-relaxed ${dark ? 'text-white/75' : 'text-ink'}`}>{intro}</p>}
+        {action && <div className="mt-6">{action}</div>}
       </div>
     )
   }
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-      <div className="lg:col-span-7">
-        {eyebrow && <p className={dark ? 'eyebrow-light' : 'eyebrow'}>{eyebrow}</p>}
-        <h2 id={id} className={`display-md mt-5 ${dark ? 'text-white' : ''}`}>
+    <div className="reveal">
+      {eyebrow && <p className={dark ? 'eyebrow-light' : 'eyebrow'}>{eyebrow}</p>}
+      <div className={`grid gap-6 lg:grid-cols-2 lg:gap-16 ${eyebrow ? 'mt-6' : ''}`}>
+        <h2 id={id} className={`display-md ${dark ? 'text-white' : ''}`}>
           {title}
         </h2>
+        {(intro || action) && (
+          <div className="lg:pt-1.5">
+            {intro && <p className={`max-w-xl text-[1.0625rem] leading-relaxed ${dark ? 'text-white/75' : 'text-ink'}`}>{intro}</p>}
+            {action && <div className={intro ? 'mt-6' : ''}>{action}</div>}
+          </div>
+        )}
       </div>
-      {(intro || action) && (
-        <div className="lg:col-span-5 lg:pb-2">
-          {intro && <p className={`text-lg leading-relaxed ${dark ? 'text-white/75' : 'text-muted'}`}>{intro}</p>}
-          {action && <div className="mt-5">{action}</div>}
-        </div>
-      )}
     </div>
   )
 }
 
-/** Dark hero used on inner pages, with breadcrumb and optional image. */
+/**
+ * Page hero: breadcrumb, title and intro on the left; a framed photo (or any custom `aside`) on the
+ * right. Without either it is a compact title block. `footer` adds a full-width row underneath.
+ */
 export function PageHero({
   title,
   intro,
   crumbs,
   image,
+  aside,
+  label,
   children,
+  footer,
 }: {
   title: ReactNode
   intro: ReactNode
   crumbs: Crumb[]
   image?: SiteImage
+  /** Custom right-hand column (e.g. a photo with a floating card, or drawn products). Overrides `image`. */
+  aside?: ReactNode
+  /** Small label above the title. */
+  label?: ReactNode
+  /** Buttons under the intro. */
   children?: ReactNode
+  /** Full-width row at the foot of the hero (key facts, highlights). */
+  footer?: ReactNode
 }) {
-  return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(80rem_40rem_at_100%_0%,rgb(31_94_168/0.45),transparent_60%)]" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-      <div className={`container-page grid items-center gap-12 py-14 sm:py-20 ${image ? 'lg:grid-cols-12 lg:py-24' : 'lg:py-28'}`}>
-        <div className={image ? 'lg:col-span-6' : 'max-w-4xl'}>
-          <Breadcrumbs crumbs={crumbs} tone="dark" />
-          <h1 className="display-lg mt-8 text-white">{title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">{intro}</p>
-          {children && <div className="mt-10 flex flex-col gap-3 sm:flex-row">{children}</div>}
-        </div>
-        {image && (
-          <div className="lg:col-span-6 lg:pl-6">
-            <div className="relative overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-              <StockImage image={image} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-tr from-navy/40 via-transparent to-transparent" />
-            </div>
-          </div>
-        )}
+  const right =
+    aside ??
+    (image && (
+      <div className="relative overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
+        <StockImage image={image} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} className="enter-zoom" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-tr from-navy/40 via-transparent to-transparent" />
       </div>
+    ))
+  return (
+    <section className="relative isolate overflow-clip border-b border-line">
+      <div
+        aria-hidden="true"
+        className="glow-drift absolute inset-0 -z-20 bg-[radial-gradient(60rem_32rem_at_82%_-6%,rgb(0_118_206/0.26),transparent_65%),radial-gradient(90rem_46rem_at_70%_-20%,rgb(11_34_64/0.9),transparent_70%)]"
+      />
+      <GridBackdrop variant="hero" />
+      <div className={`container-page grid items-center gap-12 pt-14 sm:pt-20 lg:pt-24 ${footer ? 'pb-12' : 'pb-14 sm:pb-20 lg:pb-24'} ${right ? 'lg:grid-cols-12' : ''}`}>
+        <div className={right ? 'lg:col-span-6' : 'max-w-3xl'}>
+          <Breadcrumbs crumbs={crumbs} tone="dark" className="enter" />
+          {label && <p className="eyebrow enter mt-8 [--enter:1]">{label}</p>}
+          <h1 className={`display-lg enter [--enter:1] ${label ? 'mt-5' : 'mt-6'}`}>{title}</h1>
+          <p className="enter mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted [--enter:2]">{intro}</p>
+          {children && <div className="enter mt-8 flex flex-wrap gap-3 [--enter:3]">{children}</div>}
+        </div>
+        {right && <div className="relative lg:col-span-6 lg:pl-6">{right}</div>}
+      </div>
+      {footer && <div className="container-page enter pb-12 [--enter:4] lg:pb-14">{footer}</div>}
     </section>
+  )
+}
+
+/** Row of onward links in hairline-divided columns: a short line of copy and a link under it. */
+export function NextLinks({ items }: { items: { title: string; to: string; link: string }[] }) {
+  return (
+    <ul className={`grid gap-10 sm:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-line ${items.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+      {items.map((item) => (
+        <li key={item.to} className="reveal flex flex-col justify-between lg:px-6 lg:first:pl-0 lg:last:pr-0">
+          <p className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] text-heading">{item.title}</p>
+          <Link to={item.to} className="link-arrow mt-6 self-start text-[0.875rem]">
+            {item.link} <Arrow className="size-3.5" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -103,7 +143,7 @@ export function ServiceCard({ service, index, headingLevel = 'h3' }: { service: 
   const H = headingLevel
   return (
     <article className="reveal group relative flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-(--radius-card) bg-surface-2">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line">
         <StockImage
           image={service.image}
           aspect={4 / 3}
@@ -111,21 +151,24 @@ export function ServiceCard({ service, index, headingLevel = 'h3' }: { service: 
           maxWidth={768}
           className="transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.04]"
         />
-        <span className="absolute top-4 left-4 grid size-11 place-items-center rounded-full bg-white/95 text-navy shadow-sm backdrop-blur">
-          <Icon name={service.icon} className="size-5" />
+        <span className="absolute top-4 left-4 grid size-10 place-items-center rounded-full bg-navy-900/75 text-sky-brand ring-1 ring-white/15 backdrop-blur">
+          <Icon name={service.icon} className="size-4.5" />
         </span>
       </div>
-      <div className="flex flex-1 flex-col pt-6">
-        {index !== undefined && <p className="font-display text-lg text-blue-brand italic">{String(index + 1).padStart(2, '0')}</p>}
-        <H className="mt-1 text-xl font-semibold">
+      <div className="flex flex-1 flex-col pt-5">
+        <H className="text-[1.0625rem] font-semibold">
           <Link to={servicePath(service.slug)} className="after:absolute after:inset-0 after:content-['']">
             {service.shortName}
           </Link>
         </H>
-        <p className="mt-2.5 flex-1 leading-relaxed text-muted">{service.summary}</p>
-        <span className="mt-5 inline-flex items-center gap-2 border-t border-line pt-4 text-sm font-semibold text-heading transition-colors group-hover:text-blue-brand">
-          Explore {serviceNoun(service)} <Arrow />
-        </span>
+        <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted">{service.summary}</p>
+        <p className="mono-label mt-5 flex items-center justify-between gap-3">
+          <span>
+            {index !== undefined && `${String(index + 1).padStart(2, '0')} · `}
+            {serviceNoun(service)}
+          </span>
+          <Arrow className="size-4 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-heading" />
+        </p>
       </div>
     </article>
   )
@@ -138,7 +181,7 @@ const reasons: { title: string; text: string }[] = [
   },
   {
     title: 'Friendly, real people',
-    text: 'Speak to our UK team by phone or WhatsApp. No call centres and no scripts — just straightforward, honest help.',
+    text: 'Reach our team by phone or WhatsApp. Supported by our dedicated call centre in Bangladesh, we provide clear, honest and professional assistance.',
   },
   {
     title: 'One partner for everything',
@@ -146,36 +189,37 @@ const reasons: { title: string; text: string }[] = [
   },
 ]
 
+/** Photo with a floating quote on the left; the three reasons to choose Blue Skye on the right. */
 export function WhyChooseUs() {
   return (
-    <section aria-labelledby="why-heading" className="bg-section py-24 sm:py-32">
+    <section aria-labelledby="why-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-        <div className="relative lg:col-span-5">
-          <div className="overflow-hidden rounded-(--radius-card)">
-            <StockImage image={stock.consultation} aspect={4 / 5} sizes="(min-width: 1024px) 32rem, 100vw" maxWidth={1080} />
+        <div className="reveal relative lg:col-span-5">
+          <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-line">
+            <StockImage image={stock.consultation} aspect={4 / 5} sizes="(min-width: 1024px) 28rem, 100vw" maxWidth={1080} />
           </div>
-          <div className="absolute -right-4 -bottom-8 max-w-[17rem] rounded-(--radius-card) bg-navy p-6 text-white shadow-(--shadow-lift) sm:-right-10">
-            <p className="font-display text-2xl leading-tight">“Speak to a real person, every time.”</p>
-            <p className="mt-3 text-sm text-white/70">Our UK team · {site.hours.short}</p>
+          <div className="absolute -right-4 -bottom-8 max-w-[16rem] rounded-(--radius-card) bg-navy p-5 text-white shadow-(--shadow-lift) ring-1 ring-white/10 sm:-right-10">
+            <p className="text-[1.125rem] leading-snug font-semibold tracking-[-0.02em]">“Speak to a real person, every time.”</p>
+            <p className="mono-label mt-3 text-white/60">Our UK team · {site.hours.short}</p>
           </div>
         </div>
-        <div className="lg:col-span-7">
+        <div className="reveal lg:col-span-7">
           <p className="eyebrow">Why Blue Skye</p>
-          <h2 id="why-heading" className="display-md mt-5">
-            Friendly, honest and <em className="text-blue-brand">refreshingly simple</em>
+          <h2 id="why-heading" className="display-md mt-6">
+            Friendly, honest and <em>refreshingly simple</em>
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+          <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink">
             We keep things clear and personal, so you can spend less time on contracts and more time running your business.
           </p>
-          <ol className="mt-12">
+          <ol className="mt-10 border-t border-line">
             {reasons.map((r, i) => (
-              <li key={r.title} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-surface-2 py-7 last:border-b sm:grid-cols-[5rem_1fr]">
-                <span className="font-display text-4xl leading-none text-blue-brand/70 italic" aria-hidden="true">
-                  0{i + 1}
+              <li key={r.title} className="reveal grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-6 sm:grid-cols-[4.5rem_1fr]">
+                <span className="mono-label pt-1" aria-hidden="true">
+                  0.{i + 1}
                 </span>
                 <div>
-                  <h3 className="text-xl font-semibold">{r.title}</h3>
-                  <p className="mt-2 max-w-lg leading-relaxed text-muted">{r.text}</p>
+                  <h3 className="text-[1.0625rem] font-semibold">{r.title}</h3>
+                  <p className="mt-1.5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">{r.text}</p>
                 </div>
               </li>
             ))}
@@ -196,43 +240,61 @@ const audiences = [
 
 export function WhoWeHelp() {
   return (
-    <section aria-labelledby="who-heading" className="py-24 sm:py-32">
+    <section aria-labelledby="who-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
           id="who-heading"
           eyebrow="Who we help"
           title={
             <>
-              Made for the businesses that <em className="text-blue-brand">keep Britain fed</em>
+              Made for the businesses that <em>keep Britain fed</em>
             </>
           }
           intro="We know hospitality and retail inside out — and we help businesses of every kind across the United Kingdom."
         />
-        <ul className="mt-16 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
-          {audiences.map((a, i) => (
-            <li
-              key={a.title}
-              className={`reveal group relative overflow-hidden rounded-(--radius-card) bg-navy ${i === audiences.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}
-            >
-              <div className={i === audiences.length - 1 ? 'aspect-[16/9] lg:aspect-[3/4.4]' : 'aspect-[3/4.4]'}>
-                <StockImage
-                  image={a.image}
-                  aspect={3 / 4.4}
-                  sizes="(min-width: 1024px) 16rem, 50vw"
-                  maxWidth={768}
-                  className="opacity-90 transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.05]"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <h3 className="font-display text-2xl font-normal text-white">{a.title}</h3>
-                <p className="mt-1 text-sm leading-snug text-white/80">{a.text}</p>
-              </div>
-            </li>
-          ))}
+        <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-5 lg:grid-cols-5">
+          {audiences.map((a, i) => {
+            const last = i === audiences.length - 1
+            return (
+              <li key={a.title} className={`reveal group ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
+                <div className={`overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line ${last ? 'aspect-[16/9] lg:aspect-[3/4.4]' : 'aspect-[3/4.4]'}`}>
+                  <StockImage
+                    image={a.image}
+                    aspect={3 / 4.4}
+                    sizes="(min-width: 1024px) 13rem, 50vw"
+                    maxWidth={768}
+                    className="transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="mt-4 text-[0.9375rem] font-semibold">{a.title}</h3>
+                <p className="mt-1 text-[0.875rem] leading-snug text-muted">{a.text}</p>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
+  )
+}
+
+/** Process steps on a horizontal timeline (stacked on small screens). */
+export function StepTimeline({ steps, headingLevel = 'h3' }: { steps: { title: string; text: string }[]; headingLevel?: 'h3' | 'h4' }) {
+  const H = headingLevel
+  return (
+    <ol
+      className={`relative mt-14 grid gap-10 [--step-top:5px] before:absolute before:inset-x-0 before:top-[5px] before:hidden before:h-px before:bg-line before:content-[''] md:gap-8 md:before:block ${
+        steps.length > 3 ? 'md:grid-cols-4' : 'md:grid-cols-3'
+      }`}
+    >
+      {steps.map((s, i) => (
+        <li key={s.title} className="reveal step-line max-md:before:hidden">
+          <span aria-hidden="true" className={`relative block size-[11px] rounded-full ring-4 ring-page ${i === 0 ? 'bg-sky-brand' : 'bg-line-strong'}`} />
+          <p className="mono-label mt-6">Step {String(i + 1).padStart(2, '0')}</p>
+          <H className="mt-2 text-[1.0625rem] font-semibold">{s.title}</H>
+          <p className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -242,73 +304,75 @@ const steps = [
   { title: 'We email your quote', text: 'You receive a clear, tailored quote by email. No pressure, no obligation — the choice is yours.' },
 ]
 
-export function HowItWorks({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3' }) {
-  const H = headingLevel
+export function HowItWorks() {
   return (
-    <section aria-labelledby="how-heading" className="relative isolate overflow-hidden bg-navy py-24 text-white sm:py-32">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_0%_100%,rgb(31_94_168/0.4),transparent_60%)]" />
+    <section aria-labelledby="how-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow-light">How it works</p>
-            <H id="how-heading" className="display-md mt-5 font-display font-normal text-white">
-              Your quote in <em className="text-sky-brand">three simple steps</em>
-            </H>
-          </div>
-        </div>
-        <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-          {steps.map((s, i) => (
-            <li key={s.title} className="reveal border-t border-white/15 pt-8">
-              <span className="font-display text-6xl leading-none text-sky-brand italic" aria-hidden="true">
-                0{i + 1}
-              </span>
-              <h3 className="mt-6 text-xl font-semibold text-white">{s.title}</h3>
-              <p className="mt-3 max-w-sm leading-relaxed text-white/70">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <SectionHeading
+          id="how-heading"
+          eyebrow="How it works"
+          title={
+            <>
+              Your quote in <em>three simple steps</em>
+            </>
+          }
+          intro="Tell us what you need. We do the comparing and the paperwork, and explain every option in plain English."
+        />
+        <StepTimeline steps={steps} />
       </div>
     </section>
   )
 }
 
+/* Quote cards alternate between three fills, like printed cards laid on the page. */
+const quoteCards = [
+  { card: 'bg-heading text-navy-900', meta: 'text-navy-900/70', tone: 'light' as const },
+  { card: 'bg-sky-brand text-navy-900', meta: 'text-navy-900/80', tone: 'light' as const },
+  { card: 'bg-card text-heading ring-1 ring-line', meta: 'text-muted', tone: 'dark' as const },
+]
+
 export function Testimonials() {
   return (
-    <section aria-labelledby="testimonials-heading" className="bg-section py-24 sm:py-32">
+    <section aria-labelledby="testimonials-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
           id="testimonials-heading"
           eyebrow="Testimonials"
           title={
             <>
-              Trusted by business owners <em className="text-blue-brand">across the UK</em>
+              Trusted by business owners <em>across the UK</em>
             </>
           }
         />
-        <ul className="mt-16 grid gap-5 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <li key={i} className="reveal card relative flex flex-col p-8 sm:p-10" data-placeholder={t.placeholder ? 'client-content' : undefined}>
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-display text-6xl leading-[0.6] text-blue-brand/40" aria-hidden="true">
-                  “
-                </span>
-                {t.placeholder && <Placeholder>Sample</Placeholder>}
-              </div>
-              <blockquote className="mt-6 flex-1 font-display text-2xl leading-snug text-heading">
-                <p>{t.quote}</p>
-              </blockquote>
-              <div className="mt-8 border-t border-line pt-5">
-                <p className="font-semibold text-heading">{t.name}</p>
-                <p className="text-sm text-muted">{t.business}</p>
-              </div>
-            </li>
-          ))}
+        <ul className="mt-14 grid gap-3 md:grid-cols-3">
+          {testimonials.map((t, i) => {
+            const style = quoteCards[i % quoteCards.length]
+            return (
+              <li
+                key={i}
+                className={`reveal flex min-h-[19rem] flex-col justify-between rounded-(--radius-card) p-7 sm:p-8 ${style.card}`}
+                data-placeholder={t.placeholder ? 'client-content' : undefined}
+              >
+                <blockquote className="text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
+                  <p>“{t.quote}”</p>
+                </blockquote>
+                <div className="mt-10 flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[0.875rem] font-semibold">{t.name}</p>
+                    <p className={`text-[0.8125rem] ${style.meta}`}>{t.business}</p>
+                  </div>
+                  {t.placeholder && <Placeholder tone={style.tone}>Sample</Placeholder>}
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
   )
 }
 
+/** Call-to-action panel: copy and buttons on the left, a photo on the right (large screens). */
 export function CtaBand({
   title = 'Prefer to talk it through?',
   text = 'Book a free phone or video consultation with our team at a time that suits you — Monday to Friday, 9am to 6pm.',
@@ -323,13 +387,14 @@ export function CtaBand({
   return (
     <section aria-label={title} className="py-20 sm:py-28">
       <div className="container-page">
-        <div className="relative isolate grid overflow-hidden rounded-[1.5rem] bg-navy text-white lg:grid-cols-12">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_30rem_at_0%_0%,rgb(31_94_168/0.45),transparent_60%)]" />
-          <div className="p-8 sm:p-12 lg:col-span-7 lg:p-16">
+        <div className="relative isolate grid overflow-clip rounded-(--radius-panel) bg-navy text-white ring-1 ring-white/10 lg:grid-cols-12">
+          <div aria-hidden="true" className="glow-drift absolute inset-0 -z-10 bg-[radial-gradient(50rem_30rem_at_0%_0%,rgb(0_118_206/0.45),transparent_60%)]" />
+          <GridBackdrop variant="panel" />
+          <div className="reveal p-8 sm:p-12 lg:col-span-7 lg:p-16">
             <p className="eyebrow-light">Free consultation</p>
-            <h2 className="display-md mt-5 text-white">{title}</h2>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{text}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <h2 className="display-md mt-6 text-white">{title}</h2>
+            <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">{text}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link to={primary.to} className="btn-light">
                 {primary.label} <Arrow />
               </Link>
@@ -353,77 +418,30 @@ export function FaqAccordion({ faqs, headingLevel = 'h3' }: { faqs: Faq[]; headi
   return (
     <div className="border-t border-line">
       {faqs.map((f) => (
-        <details key={f.question} className="group border-b border-line [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-6">
-            <H className="text-lg font-semibold transition-colors group-hover:text-blue-brand">{f.question}</H>
-            <span className="relative grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-line transition-colors group-open:bg-navy group-open:ring-heading">
-              <span className="absolute h-px w-3.5 bg-navy group-open:bg-white" />
-              <span className="absolute h-3.5 w-px bg-navy transition-transform duration-300 group-open:scale-y-0" />
+        <details key={f.question} className="reveal group border-b border-line [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5">
+            <H className="text-[1rem] font-medium transition-colors group-hover:text-blue-brand">{f.question}</H>
+            <span aria-hidden="true" className="relative grid size-6 shrink-0 place-items-center text-muted transition-colors group-hover:text-heading group-open:text-sky-brand">
+              <span className="absolute h-[1.5px] w-3 rounded-full bg-current" />
+              <span className="absolute h-3 w-[1.5px] rounded-full bg-current transition-transform duration-300 group-open:scale-y-0" />
             </span>
           </summary>
-          <p className="max-w-3xl pb-7 leading-relaxed text-muted">{f.answer}</p>
+          <p className="max-w-2xl pb-6 text-[0.9375rem] leading-relaxed text-muted">{f.answer}</p>
         </details>
       ))}
     </div>
   )
 }
 
-export function TeamGrid({ team }: { team: TeamMember[] }) {
-  return (
-    <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-      {team.map((m) => (
-        <li key={m.name} className="reveal">
-          <div className="aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-gradient-to-b from-surface to-section">
-            {m.photo ? (
-              <LocalImage
-                picture={m.photo}
-                alt={`Portrait of ${m.name}, ${m.role} at Blue Skye International`}
-                sizes="(min-width: 1024px) 18rem, (min-width: 640px) 50vw, 100vw"
-                className="h-full w-full object-cover object-top"
-              />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-5 p-6" data-placeholder="client-content">
-                <span aria-hidden="true" className="grid size-28 place-items-center rounded-full bg-card font-display text-5xl text-blue-brand ring-1 ring-line">
-                  {m.name.replace(/[^A-Z]/g, '').slice(0, 2)}
-                </span>
-                <Placeholder>Photo to be supplied</Placeholder>
-              </div>
-            )}
-          </div>
-          <h3 className="mt-5 font-display text-2xl font-normal">{m.name}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted">{m.role}</p>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export function CheckList({ items, className = '', tone = 'light' }: { items: string[]; className?: string; tone?: 'light' | 'dark' }) {
   return (
-    <ul className={`space-y-3.5 ${className}`}>
+    <ul className={`space-y-3 ${className}`}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3">
-          <Icon
-            name="check"
-            className={`mt-0.5 size-5 shrink-0 ${tone === 'dark' ? 'text-sky-brand' : 'text-blue-brand'}`}
-            strokeWidth={2}
-          />
+        <li key={item} className="flex items-start gap-3 text-[0.9375rem]">
+          <Icon name="check" className={`mt-0.5 size-4.5 shrink-0 ${tone === 'dark' ? 'text-sky-brand' : 'text-blue-brand'}`} strokeWidth={2} />
           <span className="leading-relaxed">{item}</span>
         </li>
       ))}
     </ul>
-  )
-}
-
-/** Thin outlined icon badge used in lists and cards. */
-export function IconBadge({ name, tone = 'light' }: { name: IconKey; tone?: 'light' | 'dark' }) {
-  return (
-    <span
-      className={`grid size-12 shrink-0 place-items-center rounded-full ring-1 ${
-        tone === 'dark' ? 'text-sky-brand ring-white/20' : 'bg-card text-blue-brand ring-line'
-      }`}
-    >
-      <Icon name={name} className="size-5" />
-    </span>
   )
 }

@@ -68,6 +68,7 @@ const paths = {
   ),
   check: <path d="m4.5 12.5 5 5 10-11" />,
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   menu: <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />,
   close: <path d="m5.5 5.5 13 13m0-13-13 13" />,
   chevron: <path d="m6 9 6 6 6-6" />,

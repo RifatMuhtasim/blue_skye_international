@@ -3,15 +3,15 @@ import type { InputHTMLAttributes, ReactNode, RefObject, SelectHTMLAttributes, T
 export type Errors = Record<string, string>
 
 const control =
-  'mt-2 block min-h-12 w-full rounded-lg border bg-field px-4 py-3 text-base text-ink transition-shadow placeholder:text-muted/80 focus:border-blue-brand focus:shadow-[0_0_0_4px_rgb(95_168_255/0.22)] focus:outline-none'
-const border = (error?: string) => (error ? 'border-red-700' : 'border-line-strong')
+  'mt-2 block min-h-11 w-full rounded-lg border bg-field px-3.5 py-2.5 text-[0.9375rem] text-heading transition-shadow placeholder:text-muted/80 focus:border-blue-brand focus:shadow-[0_0_0_4px_rgb(0_173_241/0.22)] focus:outline-none'
+const border = (error?: string) => (error ? 'border-danger' : 'border-line-strong')
 
 function Label({ id, label, required }: { id: string; label: string; required?: boolean }) {
   return (
-    <label htmlFor={id} className="block text-[0.95rem] font-semibold text-heading">
+    <label htmlFor={id} className="block text-[0.875rem] font-medium text-heading">
       {label}
       {required ? (
-        <span className="ml-1 text-red-700" aria-hidden="true">
+        <span className="ml-1 text-danger" aria-hidden="true">
           *
         </span>
       ) : (
@@ -31,7 +31,7 @@ function Hint({ id, hint }: { id: string; hint?: ReactNode }) {
 
 function ErrorText({ id, error }: { id: string; error?: string }) {
   return error ? (
-    <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-red-700">
+    <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-danger">
       <span aria-hidden="true">⚠</span> {error}
     </p>
   ) : null
@@ -144,10 +144,10 @@ export function ChoiceGroup({
   const id = `f-${name}`
   return (
     <fieldset aria-describedby={describedBy(id, hint, error)} aria-invalid={error ? true : undefined} id={id} tabIndex={-1}>
-      <legend className="font-semibold text-heading">
+      <legend className="text-[0.875rem] font-medium text-heading">
         {legend}
         {required && (
-          <span className="ml-1 text-red-700" aria-hidden="true">
+          <span className="ml-1 text-danger" aria-hidden="true">
             *
           </span>
         )}
@@ -157,7 +157,7 @@ export function ChoiceGroup({
         {options.map((o) => (
           <label
             key={o.value}
-            className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 transition-colors hover:bg-surface has-[:checked]:border-heading has-[:checked]:bg-surface ${border(error)}`}
+            className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 text-[0.9375rem] transition-colors hover:bg-surface has-[:checked]:border-sky-brand has-[:checked]:bg-surface ${border(error)}`}
           >
             <input
               type={type}
@@ -192,7 +192,7 @@ export function ConsentField({ error, children }: { error?: string; children: Re
         />
         <span className="leading-relaxed">
           {children}
-          <span className="ml-1 text-red-700" aria-hidden="true">
+          <span className="ml-1 text-danger" aria-hidden="true">
             *
           </span>
         </span>
@@ -224,12 +224,12 @@ export function ErrorSummary({ errors, summaryRef }: { errors: Errors; summaryRe
   const entries = Object.entries(errors)
   if (!entries.length) return null
   return (
-    <div ref={summaryRef} tabIndex={-1} role="alert" className="rounded-2xl border-2 border-red-700 bg-red-50 p-5">
-      <h2 className="font-sans text-lg font-semibold text-red-800">There {entries.length === 1 ? 'is a problem' : `are ${entries.length} problems`} with your form</h2>
+    <div ref={summaryRef} tabIndex={-1} role="alert" className="rounded-2xl border-2 border-danger bg-danger-surface p-5">
+      <h2 className="font-sans text-lg font-semibold text-danger">There {entries.length === 1 ? 'is a problem' : `are ${entries.length} problems`} with your form</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         {entries.map(([field, message]) => (
           <li key={field}>
-            <a href={`#f-${field}`} className="font-semibold text-red-800 underline underline-offset-2">
+            <a href={`#f-${field}`} className="font-semibold text-danger underline underline-offset-2">
               {message}
             </a>
           </li>

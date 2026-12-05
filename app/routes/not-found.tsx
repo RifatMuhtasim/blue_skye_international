@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { GridBackdrop } from '../components/GridBackdrop'
 import { Icon } from '../components/Icon'
 import { primaryServices, servicePath } from '../content/services'
 import { buildMeta } from '../lib/seo'
@@ -14,24 +15,25 @@ export const meta: Route.MetaFunction = () =>
 
 export default function NotFound() {
   return (
-    <section className="container-page py-20 text-center sm:py-28">
-      <p className="font-display text-8xl text-blue-brand italic sm:text-9xl" aria-hidden="true">
+    <section className="relative isolate container-page py-20 text-center sm:py-28">
+      <GridBackdrop variant="center" />
+      <p className="enter text-[5rem] leading-none font-[560] tracking-[-0.05em] text-blue-brand sm:text-[7rem]" aria-hidden="true">
         404
       </p>
-      <h1 className="display-lg mt-4">Sorry, we can’t find that page</h1>
-      <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
+      <h1 className="display-lg enter mt-4 [--enter:1]">Sorry, we can’t find that page</h1>
+      <p className="enter mx-auto mt-5 max-w-xl text-lg text-muted [--enter:2]">
         The page may have moved, or the address might be mistyped. Try one of these instead:
       </p>
-      <ul className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
+      <ul className="enter mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2 [--enter:3]">
         {primaryServices.map((s) => (
           <li key={s.slug}>
-            <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-2xl p-4 text-left font-semibold text-heading ring-1 ring-line hover:bg-surface hover:ring-heading/30">
+            <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-2xl p-4 text-left font-semibold text-heading ring-1 ring-line hover:bg-surface hover:ring-sky-brand/50">
               <Icon name={s.icon} className="size-6 text-blue-brand" /> {s.shortName}
             </Link>
           </li>
         ))}
       </ul>
-      <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <div className="enter mt-10 flex flex-col justify-center gap-3 sm:flex-row [--enter:4]">
         <Link to="/" className="btn-primary">
           Go to the home page
         </Link>

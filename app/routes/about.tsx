@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
-import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Icon, WhatsAppIcon, type IconKey } from '../components/Icon'
 import { LocalImage, StockImage } from '../components/Images'
 import { Placeholder } from '../components/Placeholder'
-import { Arrow, CtaBand, SectionHeading } from '../components/Sections'
+import { Arrow, CtaBand, PageHero, SectionHeading } from '../components/Sections'
 import { servicePath, services } from '../content/services'
 import { SITE_URL, site, whatsappUrl } from '../content/site'
 import { stock, stockUrl } from '../content/stockImages'
@@ -43,14 +42,13 @@ export const meta: Route.MetaFunction = () =>
     ],
   })
 
-const HERO_ASPECT = 4 / 3
-
+// Must match the hero image below (aspect 4/3, quality 60, up to 1080px) so the preload is reused.
 export const links: Route.LinksFunction = () => [
   {
     rel: 'preload',
     as: 'image',
     type: 'image/avif',
-    imageSrcSet: [480, 768, 1080].map((w) => `${stockUrl(stock.about.id, w, 'avif', HERO_ASPECT)} ${w}w`).join(', '),
+    imageSrcSet: [480, 768, 1080].map((w) => `${stockUrl(stock.about.id, w, 'avif', 4 / 3, 60)} ${w}w`).join(', '),
     imageSizes: '(min-width: 1024px) 38rem, 100vw',
     fetchPriority: 'high',
   },
@@ -126,99 +124,94 @@ const sectors = [
 
 // -------------------------------------------------------------------------------------------
 
+/** Key facts in hairline-divided columns along the foot of the hero. */
+function FactsRow() {
+  return (
+    <dl className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
+      {facts.map((f, i) => (
+        <div
+          key={f.label}
+          className={`pt-6 ${i % 2 ? 'border-l border-line pl-5 sm:pl-8' : 'pr-5'} ${i > 1 ? 'mt-6 border-t border-line lg:mt-0 lg:border-t-0' : ''} lg:px-8 lg:first:pl-0 ${i > 0 ? 'lg:border-l lg:border-line' : ''}`}
+        >
+          <dt className="text-[0.8125rem] text-muted">{f.label}</dt>
+          <dd className="mt-2 text-[1.75rem] leading-none font-[560] tracking-[-0.03em] text-heading sm:text-[2.25rem]">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 export default function About() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy text-white">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(80rem_40rem_at_100%_0%,rgb(31_94_168/0.45),transparent_60%)]" />
-        <div className="container-page grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-6">
-            <Breadcrumbs crumbs={crumbs} tone="dark" />
-            <p className="eyebrow-light mt-10">About Blue Skye International</p>
-            <h1 className="display-lg mt-5 text-white">
-              A friendly team <em className="text-sky-brand">on your side</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
-              We help UK businesses take control of their utilities, payments and connectivity — with honest advice, clear pricing and
-              one team to call.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href="#leadership" className="btn-light">
-                Meet our leadership <Arrow />
-              </a>
-              <a href={`tel:${site.phone.tel}`} className="btn-outline-light">
-                <Icon name="phone" className="size-4" /> {site.phone.display}
-              </a>
-            </div>
-          </div>
-          <div className="relative lg:col-span-6 lg:pl-6">
+      <PageHero
+        crumbs={crumbs}
+        label="About Blue Skye International"
+        title={
+          <>
+            A friendly team <em>on your side</em>
+          </>
+        }
+        intro="We help UK businesses take control of their utilities, payments and connectivity — with honest advice, clear pricing and one team to call."
+        aside={
+          <>
             <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-              <StockImage image={stock.about} aspect={HERO_ASPECT} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} />
+              <StockImage image={stock.about} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
             </div>
-            <div className="absolute bottom-4 left-4 max-w-[16rem] rounded-(--radius-card) bg-card p-5 text-heading shadow-(--shadow-lift) sm:-left-2 lg:-left-6">
-              <p className="font-display text-2xl leading-tight">“One team for everything your business runs on.”</p>
-              <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Our promise</p>
+            <div className="enter absolute bottom-4 left-4 max-w-[16rem] rounded-(--radius-card) bg-card p-5 text-heading shadow-(--shadow-lift) ring-1 ring-line [--enter:5] sm:-left-2 lg:-left-6">
+              <p className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.02em]">“One team for everything your business runs on.”</p>
+              <p className="mono-label mt-2">Our promise</p>
             </div>
-          </div>
-        </div>
-
-        {/* Key facts */}
-        <div className="container-page">
-          <dl className="grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
-            {facts.map((f, i) => (
-              <div
-                key={f.label}
-                className={`py-6 sm:py-8 ${i % 2 ? 'border-l border-white/10 pl-5 sm:pl-8' : 'pr-5'} ${i > 1 ? 'border-t border-white/10 lg:border-t-0' : ''} lg:px-8 lg:first:pl-0 ${i > 0 ? 'lg:border-l lg:border-white/10' : ''}`}
-              >
-                <dt className="text-sm text-white/65">{f.label}</dt>
-                <dd className="mt-1 font-display text-4xl leading-none text-white sm:text-5xl">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+          </>
+        }
+        footer={<FactsRow />}
+      >
+        <a href="#leadership" className="btn-primary">
+          Meet our leadership <Arrow />
+        </a>
+        <a href={`tel:${site.phone.tel}`} className="btn-outline">
+          <Icon name="phone" className="size-4" /> {site.phone.display}
+        </a>
+      </PageHero>
 
       {/* Mission */}
       <section aria-labelledby="mission-heading" className="py-24 sm:py-32">
         <div className="container-page">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="eyebrow">Our mission</p>
-            <h2 id="mission-heading" className="mt-8 font-display text-[2.1rem] leading-[1.15] sm:text-5xl lg:text-[3.4rem]">
-              Help UK businesses spend <em className="text-blue-brand">less time on admin</em> — and more time with their customers.
-            </h2>
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-              Blue Skye International was founded in {site.foundingYear} to make business services simpler for owners across the United
-              Kingdom — especially the restaurants, takeaways and shops that keep our high streets busy.
-            </p>
-          </div>
+          <p className="eyebrow reveal">Our mission</p>
+          <h2 id="mission-heading" className="statement reveal mt-8 max-w-4xl">
+            Help UK businesses spend less time on admin — and more time with their customers.{' '}
+            <span className="text-muted">
+              Blue Skye International was founded in {site.foundingYear} to make business services simpler for owners across the United Kingdom —
+              especially the restaurants, takeaways and shops that keep our high streets busy.
+            </span>
+          </h2>
         </div>
       </section>
 
       {/* Story: before / after */}
-      <section aria-labelledby="story-heading" className="bg-section py-24 sm:py-32">
+      <section aria-labelledby="story-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
+          <div className="reveal lg:col-span-5">
             <p className="eyebrow">Our story</p>
-            <h2 id="story-heading" className="display-md mt-5">
-              All your business solutions, <em className="text-blue-brand">in one place</em>
+            <h2 id="story-heading" className="display-md mt-6">
+              All your business solutions, <em>in one place</em>
             </h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-ink">
               <p>
                 Business owners told us the same thing again and again: they were juggling too many suppliers, contracts and bills — and
                 nobody had time to explain them properly.
               </p>
-              <p>
-                So we brought everything together. From gas, electricity and water to card machines, EPOS, phone lines and broadband, you
-                get one friendly team and clear, tailored quotes to help you make the right choice.
+              <p className="text-muted">
+                So we brought everything together. From gas, electricity and water to card machines, EPOS, phone lines and broadband, you get
+                one friendly team and clear, tailored quotes to help you make the right choice.
               </p>
             </div>
           </div>
-          <div className="grid content-start gap-5 sm:grid-cols-2 lg:col-span-7 lg:pl-6">
-            <div className="reveal rounded-(--radius-card) bg-card p-8 ring-1 ring-line sm:p-10">
-              <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">Without Blue Skye</p>
-              <h3 className="mt-3 font-display text-3xl font-normal">Too many suppliers</h3>
-              <ul className="mt-6 space-y-4 text-[0.95rem]">
+          <div className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7 lg:pl-6">
+            <div className="reveal card p-7 sm:p-8">
+              <p className="mono-label">Without Blue Skye</p>
+              <h3 className="mt-3 text-[1.375rem] font-semibold tracking-[-0.02em]">Too many suppliers</h3>
+              <ul className="mt-6 space-y-3.5 text-[0.9375rem]">
                 {before.map((b) => (
                   <li key={b} className="flex items-start gap-3 text-muted">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-surface-2 text-muted">
@@ -229,11 +222,11 @@ export default function About() {
                 ))}
               </ul>
             </div>
-            <div className="reveal relative isolate overflow-hidden rounded-(--radius-card) bg-navy p-8 text-white sm:p-10">
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(30rem_20rem_at_100%_0%,rgb(31_94_168/0.55),transparent_60%)]" />
-              <p className="text-xs font-semibold tracking-[0.18em] text-sky-200 uppercase">With Blue Skye</p>
-              <h3 className="mt-3 font-display text-3xl font-normal text-white">One partner</h3>
-              <ul className="mt-6 space-y-4 text-[0.95rem]">
+            <div className="reveal relative isolate overflow-clip rounded-(--radius-card) bg-navy p-7 ring-1 ring-white/10 sm:p-8">
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(30rem_20rem_at_100%_0%,rgb(0_118_206/0.5),transparent_60%)]" />
+              <p className="mono-label text-sky-200/85">With Blue Skye</p>
+              <h3 className="mt-3 text-[1.375rem] font-semibold tracking-[-0.02em] text-white">One partner</h3>
+              <ul className="mt-6 space-y-3.5 text-[0.9375rem]">
                 {after.map((a) => (
                   <li key={a} className="flex items-start gap-3 text-white/85">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-sky-brand/20 text-sky-brand">
@@ -244,50 +237,51 @@ export default function About() {
                 ))}
               </ul>
             </div>
-            <div className="overflow-hidden rounded-(--radius-card) sm:col-span-2">
-              <StockImage image={stock.consultationWide} aspect={16 / 7} sizes="(min-width: 1024px) 44rem, 100vw" maxWidth={1080} />
+            <div className="reveal overflow-hidden rounded-(--radius-card) ring-1 ring-line sm:col-span-2">
+              <StockImage image={stock.consultationWide} aspect={16 / 7} sizes="(min-width: 1024px) 40rem, 100vw" maxWidth={1080} />
             </div>
           </div>
         </div>
       </section>
 
       {/* What we do */}
-      <section aria-labelledby="what-heading" className="py-24 sm:py-32">
+      <section aria-labelledby="what-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="what-heading"
             eyebrow="What we do"
             title={
               <>
-                Everything your business runs on, <em className="text-blue-brand">under one roof</em>
+                Everything your business runs on, <em>under one roof</em>
               </>
             }
             intro="Seven services, one point of contact — choose only the ones you need, and add more whenever you like."
             action={
-              <Link to="/services" className="link inline-flex items-center gap-2">
+              <Link to="/services" className="link-arrow">
                 View all services <Arrow />
               </Link>
             }
           />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-(--radius-card) bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="reveal mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:-mx-6 lg:grid-cols-4">
             {services.map((s) => (
-              <li key={s.slug} className="bg-card">
-                <Link to={servicePath(s.slug)} className="group flex h-full flex-col p-7 transition-colors hover:bg-surface">
-                  <span className="grid size-11 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:bg-navy group-hover:text-white group-hover:ring-heading">
-                    <Icon name={s.icon} className="size-5" />
+              <li key={s.slug} className="bg-page">
+                <Link to={servicePath(s.slug)} className="group flex h-full flex-col p-6 transition-colors hover:bg-surface sm:p-7">
+                  <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:bg-sky-brand group-hover:text-navy-900 group-hover:ring-sky-brand">
+                    <Icon name={s.icon} className="size-4.5" />
                   </span>
-                  <span className="mt-6 text-lg font-semibold text-heading">{s.shortName}</span>
-                  <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.summary}</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-heading group-hover:text-blue-brand">
-                    Learn more <Icon name="arrow" className="size-4" />
+                  <span className="mt-6 text-[1rem] font-semibold text-heading">{s.shortName}</span>
+                  <span className="mt-2 flex-1 text-[0.875rem] leading-relaxed text-muted">{s.summary}</span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-muted transition-colors group-hover:text-heading">
+                    Learn more <Icon name="arrow" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </li>
             ))}
-            <li className="flex flex-col justify-between bg-navy p-7 text-white">
-              <p className="font-display text-3xl leading-tight">Not sure where to start?</p>
-              <Link to="/contact/book-an-appointment" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-200 hover:text-white">
-                Book a free consultation <Icon name="arrow" className="size-4" />
+            <li className="relative isolate flex flex-col justify-between overflow-clip bg-navy p-6 sm:p-7">
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(20rem_14rem_at_100%_0%,rgb(0_118_206/0.45),transparent_65%)]" />
+              <p className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] text-white">Not sure where to start?</p>
+              <Link to="/contact/book-an-appointment" className="mt-6 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-sky-200 hover:text-white">
+                Book a free consultation <Icon name="arrow" className="size-3.5" />
               </Link>
             </li>
           </ul>
@@ -295,33 +289,33 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section aria-labelledby="values-heading" className="bg-section py-24 sm:py-32">
+      <section aria-labelledby="values-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="values-heading"
             eyebrow="Our values"
             title={
               <>
-                Friendly. Trustworthy. <em className="text-blue-brand">Honest.</em>
+                Friendly. Trustworthy. <em>Honest.</em>
               </>
             }
             intro="Three words that shape every conversation we have — and what each one means for you."
           />
-          <ol className="mt-16 grid gap-5 md:grid-cols-3">
+          <ol className="mt-14 grid gap-3 md:grid-cols-3">
             {values.map((v, i) => (
-              <li key={v.title} className="reveal flex flex-col rounded-(--radius-card) bg-card p-8 ring-1 ring-line sm:p-10">
+              <li key={v.title} className="reveal card flex flex-col p-7 sm:p-8">
                 <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-full bg-surface text-blue-brand ring-1 ring-line">
-                    <Icon name={v.icon} className="size-5" />
+                  <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+                    <Icon name={v.icon} className="size-4.5" />
                   </span>
-                  <span className="font-display text-4xl text-blue-brand/30 italic" aria-hidden="true">
-                    0{i + 1}
+                  <span className="mono-label" aria-hidden="true">
+                    0.{i + 1}
                   </span>
                 </div>
-                <h3 className="mt-8 font-display text-4xl font-normal">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{v.text}</p>
-                <p className="mt-8 border-t border-line pt-6 text-xs font-semibold tracking-[0.16em] text-muted uppercase">What this means for you</p>
-                <ul className="mt-4 space-y-2.5 text-sm">
+                <h3 className="mt-8 text-[1.5rem] font-semibold tracking-[-0.025em]">{v.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{v.text}</p>
+                <p className="mono-label mt-8 border-t border-line pt-6">What this means for you</p>
+                <ul className="mt-4 space-y-2.5 text-[0.875rem]">
                   {v.promise.map((p) => (
                     <li key={p} className="flex items-start gap-2.5">
                       <Icon name="check" className="mt-0.5 size-4 shrink-0 text-blue-brand" strokeWidth={2.2} />
@@ -336,32 +330,30 @@ export default function About() {
       </section>
 
       {/* How we work */}
-      <section aria-labelledby="approach-heading" className="relative isolate overflow-hidden bg-navy py-24 text-white sm:py-32">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_0%_100%,rgb(31_94_168/0.4),transparent_60%)]" />
+      <section aria-labelledby="approach-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="approach-heading"
-            tone="dark"
             eyebrow="How we work"
             title={
               <>
-                Straightforward help, <em className="text-sky-brand">from first call to renewal</em>
+                Straightforward help, <em>from first call to renewal</em>
               </>
             }
           />
-          <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
             {approach.map((a, i) => (
-              <li key={a.title} className="reveal border-t border-white/15 pt-8">
-                <div className="flex items-center gap-4">
-                  <span className="grid size-12 place-items-center rounded-full bg-white/5 text-sky-brand ring-1 ring-white/15">
-                    <Icon name={a.icon} className="size-5" />
+              <li key={a.title} className="reveal lg:px-6 lg:first:pl-0 lg:last:pr-0">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+                    <Icon name={a.icon} className="size-4.5" />
                   </span>
-                  <span className="font-display text-2xl text-white/40 italic" aria-hidden="true">
-                    0{i + 1}
+                  <span className="mono-label" aria-hidden="true">
+                    0.{i + 1}
                   </span>
                 </div>
-                <h3 className="mt-6 text-xl font-semibold text-white">{a.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/70">{a.text}</p>
+                <h3 className="mt-6 text-[1rem] font-semibold">{a.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{a.text}</p>
               </li>
             ))}
           </ol>
@@ -369,43 +361,40 @@ export default function About() {
       </section>
 
       {/* Leadership */}
-      <section id="leadership" aria-labelledby="team-heading" className="scroll-mt-28 py-24 sm:py-32">
+      <section id="leadership" aria-labelledby="team-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page">
           <SectionHeading
             id="team-heading"
             eyebrow="Our leadership"
             title={
               <>
-                The people <em className="text-blue-brand">behind Blue Skye</em>
+                The people <em>behind Blue Skye</em>
               </>
             }
             intro={`${site.name} is led by a ${NUMBER_WORDS[team.length] ?? team.length}-person leadership team, responsible for the service and standards you can expect from us.`}
           />
-          <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m) => (
               <li key={m.name} className="reveal group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-gradient-to-b from-surface to-section ring-1 ring-line">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line">
                   {m.photo ? (
                     <LocalImage
                       picture={m.photo}
                       alt={`Portrait of ${m.name}, ${m.role} at Blue Skye International`}
-                      sizes="(min-width: 1024px) 18rem, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 16rem, (min-width: 640px) 50vw, 100vw"
                       className="h-full w-full object-cover object-top transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-5 p-6" data-placeholder="client-content">
-                      <span aria-hidden="true" className="grid size-28 place-items-center rounded-full bg-card font-display text-5xl text-blue-brand ring-1 ring-line">
+                      <span aria-hidden="true" className="grid size-24 place-items-center rounded-full bg-surface text-3xl font-semibold text-blue-brand ring-1 ring-line">
                         {m.name.replace(/[^A-Z]/g, '').slice(0, 2)}
                       </span>
                       <Placeholder>Photo to be supplied</Placeholder>
                     </div>
                   )}
-                  {m.photo && <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/25 to-transparent" />}
                 </div>
-                <div className="mt-5 border-l-2 border-blue-brand pl-4">
-                  <h3 className="font-display text-[1.75rem] leading-tight font-normal">{m.name}</h3>
-                  <p className="mt-1 text-sm font-medium text-muted">{m.role}</p>
-                </div>
+                <h3 className="mt-4 text-[1.0625rem] font-semibold">{m.name}</h3>
+                <p className="mt-1 text-[0.875rem] text-muted">{m.role}</p>
               </li>
             ))}
           </ul>
@@ -414,30 +403,30 @@ export default function About() {
 
       {/* Who we work with + company information */}
       <section aria-labelledby="sectors-heading" className="border-t border-line py-24 sm:py-32">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal">
             <p className="eyebrow">Who we work with</p>
-            <h2 id="sectors-heading" className="display-md mt-5">
-              Built for hospitality, <em className="text-blue-brand">open to every business</em>
+            <h2 id="sectors-heading" className="display-md mt-6">
+              Built for hospitality, <em>open to every business</em>
             </h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink">
               We specialise in food and retail — and we help businesses of every kind across the United Kingdom.
             </p>
-            <ul className="mt-10 flex flex-wrap gap-2.5">
+            <ul className="mt-8 flex flex-wrap gap-2">
               {sectors.map((s) => (
-                <li key={s} className="rounded-full bg-surface px-4 py-2 text-sm font-medium text-heading ring-1 ring-line">
+                <li key={s} className="rounded-full bg-surface px-3.5 py-1.5 text-[0.8125rem] font-medium text-heading ring-1 ring-line">
                   {s}
                 </li>
               ))}
             </ul>
           </div>
 
-          <aside aria-labelledby="company-heading" className="lg:col-span-5">
-            <div className="rounded-(--radius-card) bg-surface p-8 sm:p-10">
-              <h2 id="company-heading" className="font-display text-3xl">
+          <aside aria-labelledby="company-heading" className="reveal">
+            <div className="card p-7 sm:p-8">
+              <h2 id="company-heading" className="text-[1.25rem] font-semibold tracking-[-0.02em]">
                 Company information
               </h2>
-              <dl className="mt-6 divide-y divide-line text-sm">
+              <dl className="mt-5 divide-y divide-line text-[0.875rem]">
                 {(
                   [
                     ['Company', site.name],
@@ -462,14 +451,14 @@ export default function About() {
                       {site.email}
                     </a>
                     <a href={whatsappUrl()} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:text-blue-brand">
-                      <WhatsAppIcon className="size-4 text-whatsapp" /> WhatsApp {site.whatsapp.display}
+                      <WhatsAppIcon className="size-4 text-whatsapp-bright" /> WhatsApp {site.whatsapp.display}
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </dd>
                 </div>
               </dl>
-              <Link to="/contact" className="link mt-6 inline-flex items-center gap-2 text-sm">
-                All contact options <Icon name="arrow" className="size-4" />
+              <Link to="/contact" className="link-arrow mt-6 text-[0.875rem]">
+                All contact options <Icon name="arrow" className="size-3.5" />
               </Link>
             </div>
           </aside>
