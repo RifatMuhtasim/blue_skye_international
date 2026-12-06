@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import { GridBackdrop } from '../components/GridBackdrop'
 import { Icon } from '../components/Icon'
 import { primaryServices, servicePath } from '../content/services'
 import { buildMeta } from '../lib/seo'
@@ -16,7 +15,6 @@ export const meta: Route.MetaFunction = () =>
 export default function NotFound() {
   return (
     <section className="relative isolate container-page py-20 text-center sm:py-28">
-      <GridBackdrop variant="center" />
       <p className="enter text-[5rem] leading-none font-[560] tracking-[-0.05em] text-blue-brand sm:text-[7rem]" aria-hidden="true">
         404
       </p>
@@ -27,8 +25,8 @@ export default function NotFound() {
       <ul className="enter mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2 [--enter:3]">
         {primaryServices.map((s) => (
           <li key={s.slug}>
-            <Link to={servicePath(s.slug)} className="flex items-center gap-3 rounded-2xl p-4 text-left font-semibold text-heading ring-1 ring-line hover:bg-surface hover:ring-sky-brand/50">
-              <Icon name={s.icon} className="size-6 text-blue-brand" /> {s.shortName}
+            <Link to={servicePath(s.slug)} className="group card-glow lift flex items-center gap-3 rounded-2xl p-4 text-left font-semibold text-heading ring-1 ring-line hover:bg-surface hover:ring-sky-brand/50">
+              <Icon name={s.icon} className="icon-nudge size-6 text-blue-brand" /> {s.shortName}
             </Link>
           </li>
         ))}

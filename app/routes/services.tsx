@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
 import { QuoteSection } from '../components/QuickQuote'
+import { QuoteLabel } from '../components/QuoteLabel'
 import { Arrow, HowItWorks, PageHero, SectionHeading, ServiceCard } from '../components/Sections'
 import { primaryServices, secondaryServices, servicePath, services } from '../content/services'
 import { stock } from '../content/stockImages'
@@ -32,8 +33,9 @@ export default function Services() {
         image={stock.cardMachines}
         label="Seven services, one team"
       >
-        <Link to="/contact/request-a-quote" className="btn-primary">
-          Get a quote <Arrow />
+        <Link to="/contact/request-a-quote" className="btn-quote">
+          <QuoteLabel />
+          <Arrow />
         </Link>
         <Link to="/contact/book-an-appointment" className="btn-outline">
           Book a free call
@@ -78,10 +80,10 @@ export default function Services() {
           {/* Index list: one hairline row per service. */}
           <ul className="mt-14 border-t border-line">
             {services.map((s) => (
-              <li key={s.slug} className="reveal border-b border-line">
+              <li key={s.slug} className="reveal-right border-b border-line">
                 <Link to={servicePath(s.slug)} className="group grid items-center gap-x-6 gap-y-1 py-5 sm:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1.3fr)_1rem]">
                   <span className="hidden size-9 place-items-center rounded-lg bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:text-sky-brand sm:grid">
-                    <Icon name={s.icon} className="size-4.5" />
+                    <Icon name={s.icon} className="icon-nudge size-4.5" />
                   </span>
                   <span className="text-[1rem] font-semibold text-heading transition-colors group-hover:text-blue-brand">{s.name}</span>
                   <span className="text-[0.9375rem] text-muted">{s.summary}</span>

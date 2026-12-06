@@ -7,7 +7,6 @@ import { stock, type SiteImage } from '../content/stockImages'
 import { testimonials } from '../content/testimonials'
 import type { Crumb } from '../lib/schema'
 import { Breadcrumbs } from './Breadcrumbs'
-import { GridBackdrop } from './GridBackdrop'
 import { Icon } from './Icon'
 import { StockImage } from './Images'
 import { Placeholder } from './Placeholder'
@@ -40,7 +39,7 @@ export function SectionHeading({
     return (
       <div className="reveal mx-auto max-w-3xl text-center">
         {eyebrow && <p className={dark ? 'eyebrow-light' : 'eyebrow'}>{eyebrow}</p>}
-        <h2 id={id} className={`display-md ${eyebrow ? 'mt-6' : ''} ${dark ? 'text-white' : ''}`}>
+        <h2 id={id} className={`display-md reveal-blur ${eyebrow ? 'mt-6' : ''} ${dark ? 'text-white' : ''}`}>
           {title}
         </h2>
         {intro && <p className={`mx-auto mt-5 max-w-2xl text-[1.0625rem] leading-relaxed ${dark ? 'text-white/75' : 'text-ink'}`}>{intro}</p>}
@@ -52,11 +51,11 @@ export function SectionHeading({
     <div className="reveal">
       {eyebrow && <p className={dark ? 'eyebrow-light' : 'eyebrow'}>{eyebrow}</p>}
       <div className={`grid gap-6 lg:grid-cols-2 lg:gap-16 ${eyebrow ? 'mt-6' : ''}`}>
-        <h2 id={id} className={`display-md ${dark ? 'text-white' : ''}`}>
+        <h2 id={id} className={`display-md reveal-blur ${dark ? 'text-white' : ''}`}>
           {title}
         </h2>
         {(intro || action) && (
-          <div className="lg:pt-1.5">
+          <div className="reveal lg:pt-1.5">
             {intro && <p className={`max-w-xl text-[1.0625rem] leading-relaxed ${dark ? 'text-white/75' : 'text-ink'}`}>{intro}</p>}
             {action && <div className={intro ? 'mt-6' : ''}>{action}</div>}
           </div>
@@ -96,8 +95,8 @@ export function PageHero({
   const right =
     aside ??
     (image && (
-      <div className="relative overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-        <StockImage image={image} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} className="enter-zoom" />
+      <div className="enter relative overflow-hidden rounded-(--radius-card) ring-1 ring-white/10 [--enter:2]">
+        <StockImage image={image} aspect={4 / 3} sizes="(min-width: 1024px) 47rem, 100vw" priority maxWidth={1080} className="enter-zoom" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-tr from-navy/40 via-transparent to-transparent" />
       </div>
     ))
@@ -107,7 +106,6 @@ export function PageHero({
         aria-hidden="true"
         className="glow-drift absolute inset-0 -z-20 bg-[radial-gradient(60rem_32rem_at_82%_-6%,rgb(0_118_206/0.26),transparent_65%),radial-gradient(90rem_46rem_at_70%_-20%,rgb(11_34_64/0.9),transparent_70%)]"
       />
-      <GridBackdrop variant="hero" />
       <div className={`container-page grid items-center gap-12 pt-14 sm:pt-20 lg:pt-24 ${footer ? 'pb-12' : 'pb-14 sm:pb-20 lg:pb-24'} ${right ? 'lg:grid-cols-12' : ''}`}>
         <div className={right ? 'lg:col-span-6' : 'max-w-3xl'}>
           <Breadcrumbs crumbs={crumbs} tone="dark" className="enter" />
@@ -142,17 +140,16 @@ export function NextLinks({ items }: { items: { title: string; to: string; link:
 export function ServiceCard({ service, index, headingLevel = 'h3' }: { service: Service; index?: number; headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel
   return (
-    <article className="reveal group relative flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line">
+    <article className="reveal-scale group relative flex flex-col">
+      <div className="card-glow img-zoom relative aspect-[4/3] overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line">
         <StockImage
           image={service.image}
           aspect={4 / 3}
-          sizes="(min-width: 1280px) 20rem, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1280px) 27rem, (min-width: 640px) 50vw, 100vw"
           maxWidth={768}
-          className="transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.04]"
         />
         <span className="absolute top-4 left-4 grid size-10 place-items-center rounded-full bg-navy-900/75 text-sky-brand ring-1 ring-white/15 backdrop-blur">
-          <Icon name={service.icon} className="size-4.5" />
+          <Icon name={service.icon} className="icon-nudge size-4.5" />
         </span>
       </div>
       <div className="flex flex-1 flex-col pt-5">
@@ -194,26 +191,26 @@ export function WhyChooseUs() {
   return (
     <section aria-labelledby="why-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-        <div className="reveal relative lg:col-span-5">
-          <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-line">
-            <StockImage image={stock.consultation} aspect={4 / 5} sizes="(min-width: 1024px) 28rem, 100vw" maxWidth={1080} />
+        <div className="reveal-left relative lg:col-span-5">
+          <div className="reveal-wipe img-zoom overflow-hidden rounded-(--radius-card) ring-1 ring-line">
+            <StockImage image={stock.consultation} aspect={4 / 5} sizes="(min-width: 1024px) 35rem, 100vw" maxWidth={1080} />
           </div>
-          <div className="absolute -right-4 -bottom-8 max-w-[16rem] rounded-(--radius-card) bg-navy p-5 text-white shadow-(--shadow-lift) ring-1 ring-white/10 sm:-right-10">
+          <div className="reveal-scale absolute right-3 -bottom-8 max-w-[16rem] rounded-(--radius-card) bg-navy p-5 text-white shadow-(--shadow-lift) ring-1 ring-white/10 sm:-right-6 lg:-right-10">
             <p className="text-[1.125rem] leading-snug font-semibold tracking-[-0.02em]">“Speak to a real person, every time.”</p>
             <p className="mono-label mt-3 text-white/60">Our UK team · {site.hours.short}</p>
           </div>
         </div>
-        <div className="reveal lg:col-span-7">
-          <p className="eyebrow">Why Blue Skye</p>
-          <h2 id="why-heading" className="display-md mt-6">
+        <div className="lg:col-span-7">
+          <p className="eyebrow reveal">Why Blue Skye</p>
+          <h2 id="why-heading" className="display-md reveal-blur mt-6">
             Friendly, honest and <em>refreshingly simple</em>
           </h2>
-          <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink">
+          <p className="reveal mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink">
             We keep things clear and personal, so you can spend less time on contracts and more time running your business.
           </p>
           <ol className="mt-10 border-t border-line">
             {reasons.map((r, i) => (
-              <li key={r.title} className="reveal grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-6 sm:grid-cols-[4.5rem_1fr]">
+              <li key={r.title} className="reveal-right grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-6 sm:grid-cols-[4.5rem_1fr]">
                 <span className="mono-label pt-1" aria-hidden="true">
                   0.{i + 1}
                 </span>
@@ -256,14 +253,13 @@ export function WhoWeHelp() {
           {audiences.map((a, i) => {
             const last = i === audiences.length - 1
             return (
-              <li key={a.title} className={`reveal group ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
-                <div className={`overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line ${last ? 'aspect-[16/9] lg:aspect-[3/4.4]' : 'aspect-[3/4.4]'}`}>
+              <li key={a.title} className={`reveal-scale group ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
+                <div className={`card-glow img-zoom relative overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line ${last ? 'aspect-[16/9] lg:aspect-[3/4.4]' : 'aspect-[3/4.4]'}`}>
                   <StockImage
                     image={a.image}
                     aspect={3 / 4.4}
-                    sizes="(min-width: 1024px) 13rem, 50vw"
+                    sizes="(min-width: 1024px) 16rem, 50vw"
                     maxWidth={768}
-                    className="transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.03]"
                   />
                 </div>
                 <h3 className="mt-4 text-[0.9375rem] font-semibold">{a.title}</h3>
@@ -288,7 +284,7 @@ export function StepTimeline({ steps, headingLevel = 'h3' }: { steps: { title: s
     >
       {steps.map((s, i) => (
         <li key={s.title} className="reveal step-line max-md:before:hidden">
-          <span aria-hidden="true" className={`relative block size-[11px] rounded-full ring-4 ring-page ${i === 0 ? 'bg-sky-brand' : 'bg-line-strong'}`} />
+          <span aria-hidden="true" className={`step-dot relative block size-[11px] rounded-full ring-4 ring-page ${i === 0 ? 'bg-sky-brand' : 'bg-line-strong'}`} />
           <p className="mono-label mt-6">Step {String(i + 1).padStart(2, '0')}</p>
           <H className="mt-2 text-[1.0625rem] font-semibold">{s.title}</H>
           <p className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
@@ -328,7 +324,7 @@ export function HowItWorks() {
 const quoteCards = [
   { card: 'bg-heading text-navy-900', meta: 'text-navy-900/70', tone: 'light' as const },
   { card: 'bg-sky-brand text-navy-900', meta: 'text-navy-900/80', tone: 'light' as const },
-  { card: 'bg-card text-heading ring-1 ring-line', meta: 'text-muted', tone: 'dark' as const },
+  { card: 'card-glow bg-card text-heading ring-1 ring-line', meta: 'text-muted', tone: 'dark' as const },
 ]
 
 export function Testimonials() {
@@ -350,7 +346,7 @@ export function Testimonials() {
             return (
               <li
                 key={i}
-                className={`reveal flex min-h-[19rem] flex-col justify-between rounded-(--radius-card) p-7 sm:p-8 ${style.card}`}
+                className={`reveal-scale lift flex min-h-[19rem] flex-col justify-between rounded-(--radius-card) p-7 sm:p-8 ${style.card}`}
                 data-placeholder={t.placeholder ? 'client-content' : undefined}
               >
                 <blockquote className="text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
@@ -387,14 +383,13 @@ export function CtaBand({
   return (
     <section aria-label={title} className="py-20 sm:py-28">
       <div className="container-page">
-        <div className="relative isolate grid overflow-clip rounded-(--radius-panel) bg-navy text-white ring-1 ring-white/10 lg:grid-cols-12">
+        <div className="reveal-scale relative isolate grid overflow-clip rounded-(--radius-panel) bg-navy text-white ring-1 ring-white/10 lg:grid-cols-12">
           <div aria-hidden="true" className="glow-drift absolute inset-0 -z-10 bg-[radial-gradient(50rem_30rem_at_0%_0%,rgb(0_118_206/0.45),transparent_60%)]" />
-          <GridBackdrop variant="panel" />
-          <div className="reveal p-8 sm:p-12 lg:col-span-7 lg:p-16">
-            <p className="eyebrow-light">Free consultation</p>
-            <h2 className="display-md mt-6 text-white">{title}</h2>
-            <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">{text}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+          <div className="p-8 sm:p-12 lg:col-span-7 lg:p-16">
+            <p className="eyebrow-light reveal">Free consultation</p>
+            <h2 className="display-md reveal-blur mt-6 text-white">{title}</h2>
+            <p className="reveal mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">{text}</p>
+            <div className="reveal mt-9 flex flex-wrap gap-3">
               <Link to={primary.to} className="btn-light">
                 {primary.label} <Arrow />
               </Link>
@@ -404,7 +399,7 @@ export function CtaBand({
             </div>
           </div>
           <div className="relative hidden lg:col-span-5 lg:block">
-            <StockImage image={image} aspect={4 / 5} sizes="30rem" maxWidth={768} className="absolute inset-0" />
+            <StockImage image={image} aspect={4 / 5} sizes="37rem" maxWidth={768} className="absolute inset-0" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/20 to-transparent" />
           </div>
         </div>
@@ -437,7 +432,7 @@ export function CheckList({ items, className = '', tone = 'light' }: { items: st
   return (
     <ul className={`space-y-3 ${className}`}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-[0.9375rem]">
+        <li key={item} className="reveal flex items-start gap-3 text-[0.9375rem]">
           <Icon name="check" className={`mt-0.5 size-4.5 shrink-0 ${tone === 'dark' ? 'text-sky-brand' : 'text-blue-brand'}`} strokeWidth={2} />
           <span className="leading-relaxed">{item}</span>
         </li>

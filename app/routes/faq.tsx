@@ -32,21 +32,21 @@ export default function Faq() {
         <div className="container-page">
           {/* Topic chips: general questions here, service questions on each service page. */}
           <nav aria-label="FAQs by service" className="reveal flex flex-wrap items-center gap-2">
-            <span aria-current="page" className="rounded-full bg-white/10 px-3.5 py-1.5 text-[0.8125rem] font-medium text-heading ring-1 ring-white/15">
+            <span aria-current="page" className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-3.5 py-1.5 sm:min-h-0 text-[0.8125rem] font-medium text-heading ring-1 ring-white/15">
               General
             </span>
             {services.map((s) => (
               <Link
                 key={s.slug}
                 to={`${servicePath(s.slug)}#service-faq-heading`}
-                className="rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium text-muted ring-1 ring-line transition-colors hover:text-heading hover:ring-sky-brand/40"
+                className="inline-flex min-h-11 items-center rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium text-muted ring-1 ring-line transition-colors hover:text-heading hover:ring-sky-brand/40 sm:min-h-0"
               >
                 {s.shortName}
               </Link>
             ))}
           </nav>
           <div className="mt-14 grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-16">
-            <div className="reveal">
+            <div className="reveal-left">
               <h2 id="faq-heading" className="text-[1.25rem] font-semibold tracking-[-0.02em]">
                 Getting started
               </h2>

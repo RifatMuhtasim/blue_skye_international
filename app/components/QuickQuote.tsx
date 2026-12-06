@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { site, whatsappUrl } from '../content/site'
 import { ServiceSelect } from './forms/ServiceSelect'
-import { GridBackdrop } from './GridBackdrop'
 import { Icon, WhatsAppIcon, type IconKey } from './Icon'
 
 const fieldBox =
@@ -39,7 +38,7 @@ export function QuickQuote({ service, idPrefix = 'qq', title = 'Start your free 
       action="/contact/request-a-quote"
       method="get"
       aria-labelledby={titleId}
-      className="rounded-2xl bg-card p-5 text-ink shadow-(--shadow-lift) ring-1 ring-white/10 sm:p-7"
+      className="card-grid rounded-2xl bg-card p-5 text-ink shadow-(--shadow-lift) ring-1 ring-white/10 sm:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -126,19 +125,18 @@ export function QuoteSection({
         <div className="relative isolate grid gap-10 overflow-clip rounded-(--radius-panel) bg-navy ring-1 ring-white/10 px-5 py-10 text-white sm:px-12 sm:py-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:px-16">
           <div aria-hidden="true" className="glow-drift absolute inset-0 -z-10 bg-[radial-gradient(55rem_30rem_at_0%_0%,rgb(0_118_206/0.5),transparent_60%)]" />
           <div aria-hidden="true" className="absolute -right-24 -bottom-24 -z-10 size-96 rounded-full bg-sky-brand/15 blur-3xl" />
-          <GridBackdrop variant="panel" />
 
           {/* Heading — first on every screen size */}
           <div className="reveal lg:col-span-6 lg:row-start-1">
             <p className="eyebrow-light">Free, no-obligation quote</p>
-            <h2 id={headingId} className="display-md mt-5 text-white">
+            <h2 id={headingId} className="display-md reveal-blur mt-5 text-white">
               {title}
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{intro}</p>
           </div>
 
           {/* Form — straight after the heading on phones, beside it on desktop */}
-          <div className="reveal lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center lg:pl-4">
+          <div className="reveal-scale lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center lg:pl-4">
             <div className="mx-auto max-w-md lg:mr-0">
               <QuickQuote service={service} idPrefix={`${headingId}-qq`} title={formTitle} />
             </div>
@@ -148,7 +146,7 @@ export function QuoteSection({
           <div className="lg:col-span-6 lg:row-start-2 lg:pt-9">
             <ol className="space-y-4" aria-label="What happens next">
               {nextSteps.map((s, i) => (
-                <li key={s} className="reveal flex items-center gap-4">
+                <li key={s} className="reveal-left flex items-center gap-4">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-semibold text-sky-brand ring-1 ring-white/15">
                     {i + 1}
                   </span>

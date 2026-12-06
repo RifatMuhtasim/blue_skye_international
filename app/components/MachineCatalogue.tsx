@@ -203,7 +203,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
           {terminal.plans.map((p) => {
             const total = steppedTotal(p)
             return (
-              <section key={p.id} aria-labelledby={`p-${p.id}`} className="flex flex-col bg-card p-6 sm:p-8">
+              <section key={p.id} aria-labelledby={`p-${p.id}`} className="group flex flex-col bg-card p-6 sm:p-8">
                 <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
                   <h5 id={`p-${p.id}`} className="text-lg font-semibold text-heading">
                     {p.name}
@@ -248,9 +248,9 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
                 </div>
                 <Link
                   to={quoteHref(service, p.id)}
-                  className="mt-8 inline-flex items-center gap-2 self-start border-b border-heading/30 pb-0.5 text-sm font-semibold text-heading transition-colors hover:border-blue-brand hover:text-blue-brand"
+                  className="mt-8 tap-expand inline-flex items-center gap-2 self-start border-b border-heading/30 pb-0.5 text-sm font-semibold text-heading transition-colors hover:border-blue-brand hover:text-blue-brand"
                 >
-                  Ask about this plan <Icon name="arrow" className="size-4" />
+                  Ask about this plan <Icon name="arrow" className="icon-nudge size-4" />
                   <span className="sr-only">: {terminal.model}, {p.name}</span>
                 </Link>
               </section>
@@ -265,7 +265,7 @@ function TerminalCard({ terminal, service }: { terminal: Terminal; service: stri
 function OfferCard({ offer, service }: { offer: Offer; service: string }) {
   const hasOptions = !!(offer.priceOptions || offer.tiers)
   return (
-    <article aria-labelledby={`o-${offer.id}`} className="reveal flex flex-col rounded-(--radius-panel) bg-card p-3 ring-1 ring-line">
+    <article aria-labelledby={`o-${offer.id}`} className="reveal-scale card-glow flex flex-col rounded-(--radius-panel) bg-card p-3 ring-1 ring-line">
       <div className="relative">
         <ArtPanel variant={offer.art} size="md" />
         {offer.badge && (
@@ -353,9 +353,9 @@ function OfferCard({ offer, service }: { offer: Offer; service: string }) {
         </div>
         <Link
           to={quoteHref(service, offer.id)}
-          className="mt-7 inline-flex items-center gap-2 self-start border-b border-heading/30 pb-0.5 text-sm font-semibold text-heading transition-colors hover:border-blue-brand hover:text-blue-brand"
+          className="mt-7 tap-expand inline-flex items-center gap-2 self-start border-b border-heading/30 pb-0.5 text-sm font-semibold text-heading transition-colors hover:border-blue-brand hover:text-blue-brand"
         >
-          Ask about this package <Icon name="arrow" className="size-4" />
+          Ask about this package <Icon name="arrow" className="icon-nudge size-4" />
           <span className="sr-only">: {offer.name}</span>
         </Link>
       </div>
@@ -380,11 +380,11 @@ function CompareTerminals() {
   )
   return (
     <div className="mt-16">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div className="reveal flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <h4 className="text-2xl font-semibold tracking-[-0.02em]">Compare card terminals</h4>
         <p className="text-sm text-muted lg:hidden">Scroll sideways to see every column.</p>
       </div>
-      <div className="mt-6 overflow-x-auto rounded-(--radius-card) ring-1 ring-line" tabIndex={0} role="region" aria-label="Compare card terminals (scrolls sideways)">
+      <div className="reveal-scale mt-6 overflow-x-auto overscroll-x-contain rounded-(--radius-card) ring-1 ring-line" tabIndex={0} role="region" aria-label="Compare card terminals (scrolls sideways)">
         <table className="w-full min-w-[60rem] text-sm">
           <caption className="sr-only">Card terminal plans compared</caption>
           <thead className="bg-navy text-left text-xs tracking-[0.1em] text-white/80 uppercase">
@@ -540,7 +540,7 @@ export function MachineCatalogue({
           <h3 className="sr-only">Smart POS and EPOS packages</h3>
           {eposGroups.map((g) => (
             <div key={g.id}>
-              <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="reveal flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <h4 className="text-2xl font-semibold tracking-[-0.02em]">{g.title}</h4>
                 <p className="max-w-md text-sm text-muted">{g.intro}</p>
               </div>
@@ -558,7 +558,7 @@ export function MachineCatalogue({
         <div {...panelProps('online')} className="mt-10 focus:outline-none">
           <h3 className="sr-only">Online payments</h3>
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <div className="reveal-left lg:col-span-4">
               <h4 className="text-2xl font-semibold tracking-[-0.02em]">Take payments online</h4>
               <p className="mt-4 leading-relaxed text-muted">
                 Accept card payments on your website, in mobile apps, or by sending a secure payment link by text, email or WhatsApp — ideal for phone and
@@ -582,7 +582,7 @@ export function MachineCatalogue({
         </div>
       )}
 
-      <p className="mt-12 flex items-start gap-3 rounded-xl border border-line p-5 text-xs leading-relaxed text-muted">
+      <p className="reveal mt-12 flex items-start gap-3 rounded-xl border border-line p-5 text-xs leading-relaxed text-muted">
         <Icon name="file" className="mt-0.5 size-4 shrink-0 text-blue-brand" />
         <span>
           {RATES_FOOTNOTE} <span className="sr-only">Rates last updated {RATES_UPDATED}.</span>

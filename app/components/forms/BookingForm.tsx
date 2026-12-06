@@ -58,7 +58,7 @@ export function BookingForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative space-y-6" aria-labelledby="booking-form-title">
+    <form noValidate onSubmit={onSubmit} className="form-reveal relative space-y-6" aria-labelledby="booking-form-title">
       <h2 id="booking-form-title" className="text-[1.5rem] tracking-[-0.025em]">
         Request an appointment
       </h2>

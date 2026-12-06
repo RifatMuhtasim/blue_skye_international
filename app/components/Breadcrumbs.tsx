@@ -4,7 +4,8 @@ import type { Crumb } from '../lib/schema'
 /** Visible breadcrumb trail; pair with breadcrumbSchema() in the route's meta. */
 export function Breadcrumbs({ crumbs, tone = 'light', className = '' }: { crumbs: Crumb[]; tone?: 'light' | 'dark'; className?: string }) {
   const base = tone === 'dark' ? 'text-white/60' : 'text-muted'
-  const link = tone === 'dark' ? 'transition-colors hover:text-white' : 'transition-colors hover:text-heading'
+  // Padding with a matching negative margin gives each crumb a 44px tap target without moving the layout.
+  const link = `-my-3 inline-block py-3 transition-colors ${tone === 'dark' ? 'hover:text-white' : 'hover:text-heading'}`
   return (
     <nav aria-label="Breadcrumb" className={`text-[0.8125rem] font-medium ${base} ${className}`}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">

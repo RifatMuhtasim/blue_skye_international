@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon'
 import { StockImage } from '../components/Images'
 import { ArtPanel, MachineCatalogue, type CatalogueTab } from '../components/MachineCatalogue'
 import { QuoteSection } from '../components/QuickQuote'
+import { QuoteLabel } from '../components/QuoteLabel'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { Arrow, CheckList, FaqAccordion, PageHero, SectionHeading, ServiceCard, StepTimeline } from '../components/Sections'
 import { getService, serviceNoun, services } from '../content/services'
@@ -103,7 +104,7 @@ function HighlightsRow({ items }: { items: string[] }) {
   return (
     <ul className="grid gap-3 border-t border-line pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
       {items.map((h) => (
-        <li key={h} className="flex items-start gap-2.5 text-[0.9375rem] text-ink sm:px-6 sm:first:pl-0">
+        <li key={h} className="enter flex items-start gap-2.5 text-[0.9375rem] text-ink [--enter:5] sm:px-6 sm:first:pl-0">
           <Icon name="check" className="mt-0.5 size-4.5 shrink-0 text-sky-brand" strokeWidth={2} />
           {h}
         </li>
@@ -128,7 +129,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   ) : (
     <>
       <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-        <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
+        <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 47rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
       </div>
       <div className="enter absolute bottom-4 left-4 flex items-center gap-3.5 rounded-(--radius-card) bg-card p-4 pr-6 text-heading shadow-(--shadow-lift) ring-1 ring-line [--enter:5] sm:left-0 lg:-left-2">
         <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
@@ -149,7 +150,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         <div className="reveal">
           <p className="eyebrow">Overview</p>
           <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-16">
-            <h2 id="overview-heading" className="display-md">
+            <h2 id="overview-heading" className="display-md reveal-blur">
               {service.name.split(' — ')[0]}, <em>made simple</em>
             </h2>
             <div className="max-w-xl lg:pt-1.5">
@@ -164,15 +165,15 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           </div>
         </div>
         <div className="mt-14 grid gap-10 border-t border-line pt-12 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-line">
-          <div className="reveal lg:pr-12">
+          <div className="reveal-left lg:pr-12">
             <h3 className="text-[0.875rem] font-medium text-muted">Who it’s for</h3>
             <CheckList items={service.whoFor} className="mt-5 text-ink" />
           </div>
-          <div className="reveal lg:pl-12">
+          <div className="reveal-right lg:pl-12">
             <h3 className="text-[0.875rem] font-medium text-muted">What’s included</h3>
             <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {service.includes.map((i) => (
-                <li key={i} className="flex items-center gap-2.5 text-[0.875rem] text-ink">
+                <li key={i} className="reveal flex items-center gap-2.5 text-[0.875rem] text-ink">
                   <Icon name="plus" className="size-3.5 shrink-0 text-blue-brand" strokeWidth={2} />
                   {i}
                 </li>
@@ -198,15 +199,15 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           intro="Every business is different, so we recommend the options that fit how you work — never a one-size-fits-all package."
         />
         {/* Bento: each option as a cell with a small product-style card. */}
-        <ul className="reveal mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:-mx-6">
+        <ul className="mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:-mx-6">
           {service.options.map((o) => (
-            <li key={o.title} className="flex min-h-[19rem] flex-col bg-page p-6 sm:p-8">
+            <li key={o.title} className="reveal-scale group flex min-h-[19rem] flex-col bg-page p-6 sm:p-8">
               <div aria-hidden="true" className="relative flex flex-1 items-center justify-center pb-8">
                 <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_45%,rgb(0_118_206/0.14),transparent_70%)]" />
-                <div className="relative w-full max-w-[16rem] rounded-xl bg-card p-3 shadow-(--shadow-lift) ring-1 ring-white/10">
+                <div className="lift relative w-full max-w-[16rem] rounded-xl bg-card p-3 shadow-(--shadow-lift) ring-1 ring-white/10">
                   <div className="flex items-center gap-2.5">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sky-brand/15 text-sky-brand ring-1 ring-sky-brand/30">
-                      <Icon name={o.icon} className="size-4" />
+                      <Icon name={o.icon} className="icon-nudge size-4" />
                     </span>
                     <span className="truncate text-[0.8125rem] font-medium text-heading">{o.title}</span>
                     <span className="ml-auto size-1.5 shrink-0 rounded-full bg-sky-brand" />
@@ -284,8 +285,9 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         aside={heroAside}
         footer={catalogue ? <HeroStats tabs={catalogue.tabs} /> : <HighlightsRow items={service.highlights} />}
       >
-        <Link to={quoteUrl} className="btn-primary">
-          Get a quote <Arrow />
+        <Link to={quoteUrl} className="btn-quote">
+          <QuoteLabel />
+          <Arrow />
         </Link>
         <a href={`tel:${site.phone.tel}`} className="btn-outline">
           <Icon name="phone" className="size-4" /> {site.phone.display}
@@ -311,25 +313,25 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       {/* Benefits: photo (or device art) on the left, benefits on the right — as before */}
       <section id="benefits" aria-labelledby="benefits-heading" className={section()}>
         <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="reveal lg:col-span-5">
-            <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-line">
+          <div className="reveal-left lg:col-span-5">
+            <div className="reveal-wipe img-zoom overflow-hidden rounded-(--radius-card) ring-1 ring-line">
               {catalogue ? (
                 <ArtPanel variant={service.slug === 'card-machines' ? 'portable' : 'dual-screen'} className="aspect-[4/5] content-center bg-card" />
               ) : (
-                <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 28rem, 100vw" maxWidth={1080} />
+                <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 35rem, 100vw" maxWidth={1080} />
               )}
             </div>
           </div>
           <div className="lg:col-span-7 lg:pl-4">
             <div className="reveal">
               <p className="eyebrow">Benefits</p>
-              <h2 id="benefits-heading" className="display-md mt-6">
+              <h2 id="benefits-heading" className="display-md reveal-blur mt-6">
                 Why choose Blue Skye for <em>{name}</em>
               </h2>
             </div>
             <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
               {service.benefits.map((b, i) => (
-                <li key={b.title} className="reveal border-t border-line py-6">
+                <li key={b.title} className="reveal-scale border-t border-line py-6">
                   <p className="mono-label">0.{i + 1}</p>
                   <h3 className="mt-3 text-[1rem] font-semibold">{b.title}</h3>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{b.text}</p>
@@ -361,7 +363,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <p className="eyebrow">Buying guide</p>
-            <h2 id="guide-heading" className="display-md mt-6">
+            <h2 id="guide-heading" className="display-md reveal-blur mt-6">
               What to consider when <em>choosing</em>
             </h2>
             <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
@@ -390,7 +392,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <p className="eyebrow">FAQs</p>
-            <h2 id="service-faq-heading" className="display-md mt-6">
+            <h2 id="service-faq-heading" className="display-md reveal-blur mt-6">
               Questions, <em>answered</em>
             </h2>
             <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
