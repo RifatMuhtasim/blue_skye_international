@@ -241,7 +241,7 @@ export default function Home() {
               <article key={s.slug} aria-labelledby={`feature-${s.slug}`} className="group grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-2 reveal-right' : 'reveal-left'}`}>
                   <div className="reveal-wipe img-zoom relative overflow-hidden rounded-(--radius-panel) ring-1 ring-line">
-                    <StockImage image={s.image} aspect={4 / 3} sizes="(min-width: 1024px) 34rem, 100vw" maxWidth={1080} />
+                    <StockImage image={s.image} aspect={4 / 3} sizes="(min-width: 1024px) 42rem, 100vw" maxWidth={1080} />
                     <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy-900/75 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur">
                       <Icon name={s.icon} className="size-3.5 text-sky-brand" /> {s.shortName}
                     </span>

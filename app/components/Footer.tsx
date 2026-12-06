@@ -92,44 +92,47 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="container-page flex flex-col gap-4 border-t border-line pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] text-[0.8125rem] text-muted sm:pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span>
-            © {year} {site.name}
-          </span>
-          {site.companyNumber ? (
-            <span>Registered in England and Wales, company number {site.companyNumber}.</span>
-          ) : (
-            <Placeholder>Company registration number to be supplied</Placeholder>
-          )}
-          {site.socials.length > 0 ? (
-            site.socials.map((s) => (
-              <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
-                {s.name}
+      {/* The divider sits inside the container, so it lines up with the content above it. */}
+      <div className="container-page pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6">
+        <div className="flex flex-col gap-4 border-t border-line pt-6 text-[0.8125rem] text-muted lg:flex-row lg:items-center lg:justify-between">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span>
+              © {year} {site.name}
+            </span>
+            {site.companyNumber ? (
+              <span>Registered in England and Wales, company number {site.companyNumber}.</span>
+            ) : (
+              <Placeholder>Company registration number to be supplied</Placeholder>
+            )}
+            {site.socials.length > 0 ? (
+              site.socials.map((s) => (
+                <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
+                  {s.name}
+                </a>
+              ))
+            ) : (
+              <Placeholder>Social media links to be supplied</Placeholder>
+            )}
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {[
+              ['/privacy-policy', 'Privacy'],
+              ['/cookie-policy', 'Cookies'],
+              ['/terms-and-conditions', 'Terms'],
+            ].map(([to, label]) => (
+              <li key={to}>
+                <Link to={to} className="-my-3 inline-block py-3 transition-colors hover:text-heading">
+                  {label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href="/sitemap.xml" className="-my-3 inline-block py-3 transition-colors hover:text-heading">
+                Sitemap
               </a>
-            ))
-          ) : (
-            <Placeholder>Social media links to be supplied</Placeholder>
-          )}
-        </p>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
-          {[
-            ['/privacy-policy', 'Privacy'],
-            ['/cookie-policy', 'Cookies'],
-            ['/terms-and-conditions', 'Terms'],
-          ].map(([to, label]) => (
-            <li key={to}>
-              <Link to={to} className="-my-3 inline-block py-3 transition-colors hover:text-heading">
-                {label}
-              </Link>
             </li>
-          ))}
-          <li>
-            <a href="/sitemap.xml" className="-my-3 inline-block py-3 transition-colors hover:text-heading">
-              Sitemap
-            </a>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </footer>
   )

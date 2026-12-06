@@ -128,7 +128,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   ) : (
     <>
       <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-        <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
+        <StockImage image={service.image} aspect={5 / 4} sizes="(min-width: 1024px) 47rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
       </div>
       <div className="enter absolute bottom-4 left-4 flex items-center gap-3.5 rounded-(--radius-card) bg-card p-4 pr-6 text-heading shadow-(--shadow-lift) ring-1 ring-line [--enter:5] sm:left-0 lg:-left-2">
         <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
@@ -316,7 +316,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
               {catalogue ? (
                 <ArtPanel variant={service.slug === 'card-machines' ? 'portable' : 'dual-screen'} className="aspect-[4/5] content-center bg-card" />
               ) : (
-                <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 28rem, 100vw" maxWidth={1080} />
+                <StockImage image={service.image} aspect={4 / 5} sizes="(min-width: 1024px) 35rem, 100vw" maxWidth={1080} />
               )}
             </div>
           </div>

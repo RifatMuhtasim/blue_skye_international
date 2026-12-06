@@ -71,6 +71,11 @@
 
 @layer base {
   html {
+    /* Wide monitors: above 1440px the whole layout (type, spacing, container) scales up smoothly,
+     * from 100% at 1440px to 137.5% at 2560px and wider, so big screens get the same composition
+     * instead of a small island of content. In rem, so the visitor's own font-size setting still
+     * applies; media queries are unaffected (they always use the browser's default rem). */
+    font-size: clamp(100%, 0.518rem + 0.5357vw, 137.5%);
     color-scheme: dark;
     background-color: var(--color-page);
     scroll-padding-top: 5.5rem; /* sticky header (4rem) + breathing room, so anchors and focused fields stay clear */
@@ -169,8 +174,10 @@ html[data-consent] #cookie-banner {
   }
 }
 
+/* Page container: 88rem (1408px at 1440) wide, 96rem from 1920px, with fluid side padding; with the
+ * root scaling above, wide screens are filled instead of leaving large empty margins; text blocks keep their own max-widths for line length. */
 @utility container-page {
-  @apply mx-auto w-full max-w-[70rem] px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12 min-[120rem]:max-w-[96rem];
 }
 
 /* Buttons: compact pills. Primary is the brand sky with deep-navy text (7.5:1). */
@@ -284,13 +291,13 @@ html[data-consent] #cookie-banner {
   }
 }
 @utility display-xl {
-  @apply font-display text-[2.5rem] leading-[1.04] tracking-[-0.035em] sm:text-[3.5rem] lg:text-[4rem];
+  @apply font-display text-[2.5rem] leading-[1.04] tracking-[-0.035em] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem];
 }
 @utility display-lg {
-  @apply font-display text-[2.25rem] leading-[1.06] tracking-[-0.032em] sm:text-[3rem] lg:text-[3.5rem];
+  @apply font-display text-[2.25rem] leading-[1.06] tracking-[-0.032em] sm:text-[3rem] lg:text-[3.5rem] xl:text-[3.75rem];
 }
 @utility display-md {
-  @apply font-display text-[1.875rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.375rem] lg:text-[2.75rem];
+  @apply font-display text-[1.875rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.375rem] lg:text-[2.75rem] xl:text-[3rem];
 }
 /* Large two-tone statement paragraph: lead phrase in white, the rest muted. */
 @utility statement {
@@ -493,9 +500,10 @@ html[data-consent] #cookie-banner {
     .reveal-blur {
       animation-name: reveal-blur;
     }
+    /* Photos finish opening while still low on screen, so they never sit half-revealed mid-page. */
     .reveal-wipe {
       animation-name: reveal-wipe;
-      animation-range: entry 10% cover 40%;
+      animation-range: entry 0% entry 70%;
     }
     .step-dot {
       animation: dot-in linear both;

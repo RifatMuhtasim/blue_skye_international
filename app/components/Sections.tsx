@@ -96,7 +96,7 @@ export function PageHero({
     aside ??
     (image && (
       <div className="enter relative overflow-hidden rounded-(--radius-card) ring-1 ring-white/10 [--enter:2]">
-        <StockImage image={image} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} className="enter-zoom" />
+        <StockImage image={image} aspect={4 / 3} sizes="(min-width: 1024px) 47rem, 100vw" priority maxWidth={1080} className="enter-zoom" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-tr from-navy/40 via-transparent to-transparent" />
       </div>
     ))
@@ -145,7 +145,7 @@ export function ServiceCard({ service, index, headingLevel = 'h3' }: { service: 
         <StockImage
           image={service.image}
           aspect={4 / 3}
-          sizes="(min-width: 1280px) 20rem, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1280px) 27rem, (min-width: 640px) 50vw, 100vw"
           maxWidth={768}
         />
         <span className="absolute top-4 left-4 grid size-10 place-items-center rounded-full bg-navy-900/75 text-sky-brand ring-1 ring-white/15 backdrop-blur">
@@ -191,11 +191,11 @@ export function WhyChooseUs() {
   return (
     <section aria-labelledby="why-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-        <div className="reveal-left relative mr-4 sm:mr-10 lg:col-span-5 lg:mr-0">
+        <div className="reveal-left relative lg:col-span-5">
           <div className="reveal-wipe img-zoom overflow-hidden rounded-(--radius-card) ring-1 ring-line">
-            <StockImage image={stock.consultation} aspect={4 / 5} sizes="(min-width: 1024px) 28rem, 100vw" maxWidth={1080} />
+            <StockImage image={stock.consultation} aspect={4 / 5} sizes="(min-width: 1024px) 35rem, 100vw" maxWidth={1080} />
           </div>
-          <div className="reveal-scale absolute -right-4 -bottom-8 max-w-[16rem] rounded-(--radius-card) bg-navy p-5 text-white shadow-(--shadow-lift) ring-1 ring-white/10 sm:-right-10">
+          <div className="reveal-scale absolute right-3 -bottom-8 max-w-[16rem] rounded-(--radius-card) bg-navy p-5 text-white shadow-(--shadow-lift) ring-1 ring-white/10 sm:-right-6 lg:-right-10">
             <p className="text-[1.125rem] leading-snug font-semibold tracking-[-0.02em]">“Speak to a real person, every time.”</p>
             <p className="mono-label mt-3 text-white/60">Our UK team · {site.hours.short}</p>
           </div>
@@ -258,7 +258,7 @@ export function WhoWeHelp() {
                   <StockImage
                     image={a.image}
                     aspect={3 / 4.4}
-                    sizes="(min-width: 1024px) 13rem, 50vw"
+                    sizes="(min-width: 1024px) 16rem, 50vw"
                     maxWidth={768}
                   />
                 </div>
@@ -399,7 +399,7 @@ export function CtaBand({
             </div>
           </div>
           <div className="relative hidden lg:col-span-5 lg:block">
-            <StockImage image={image} aspect={4 / 5} sizes="30rem" maxWidth={768} className="absolute inset-0" />
+            <StockImage image={image} aspect={4 / 5} sizes="37rem" maxWidth={768} className="absolute inset-0" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/20 to-transparent" />
           </div>
         </div>

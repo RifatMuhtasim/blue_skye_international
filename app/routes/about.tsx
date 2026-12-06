@@ -49,7 +49,7 @@ export const links: Route.LinksFunction = () => [
     as: 'image',
     type: 'image/avif',
     imageSrcSet: [480, 768, 1080].map((w) => `${stockUrl(stock.about.id, w, 'avif', 4 / 3, 60)} ${w}w`).join(', '),
-    imageSizes: '(min-width: 1024px) 38rem, 100vw',
+    imageSizes: '(min-width: 1024px) 47rem, 100vw',
     fetchPriority: 'high',
   },
 ]
@@ -161,7 +161,7 @@ export default function About() {
         aside={
           <>
             <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-              <StockImage image={stock.about} aspect={4 / 3} sizes="(min-width: 1024px) 38rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
+              <StockImage image={stock.about} aspect={4 / 3} sizes="(min-width: 1024px) 47rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
             </div>
             <div className="enter absolute bottom-4 left-4 max-w-[16rem] rounded-(--radius-card) bg-card p-5 text-heading shadow-(--shadow-lift) ring-1 ring-line [--enter:5] sm:-left-2 lg:-left-6">
               <p className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.02em]">“One team for everything your business runs on.”</p>
@@ -243,7 +243,7 @@ export default function About() {
               </ul>
             </div>
             <div className="reveal-wipe img-zoom overflow-hidden rounded-(--radius-card) ring-1 ring-line sm:col-span-2">
-              <StockImage image={stock.consultationWide} aspect={16 / 7} sizes="(min-width: 1024px) 40rem, 100vw" maxWidth={1080} />
+              <StockImage image={stock.consultationWide} aspect={16 / 7} sizes="(min-width: 1024px) 50rem, 100vw" maxWidth={1080} />
             </div>
           </div>
         </div>
@@ -386,7 +386,7 @@ export default function About() {
                     <LocalImage
                       picture={m.photo}
                       alt={`Portrait of ${m.name}, ${m.role} at Blue Skye International`}
-                      sizes="(min-width: 1024px) 16rem, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 20rem, (min-width: 640px) 50vw, 100vw"
                       className="h-full w-full object-cover object-top"
                     />
                   ) : (
