@@ -60,7 +60,7 @@ const NUMBER_WORDS: Record<number, string> = { 2: 'two', 3: 'three', 4: 'four', 
 
 const facts = [
   { value: String(site.foundingYear), label: 'Founded' },
-  { value: String(services.length), label: 'Business services' },
+  { value: String(services.length), label: 'Business services', count: true },
   { value: 'UK-wide', label: 'Businesses we support' },
   { value: site.hours.short.replace('Mon–Fri ', ''), label: 'Open Monday to Friday' },
 ]
@@ -134,7 +134,12 @@ function FactsRow() {
           className={`pt-6 ${i % 2 ? 'border-l border-line pl-5 sm:pl-8' : 'pr-5'} ${i > 1 ? 'mt-6 border-t border-line lg:mt-0 lg:border-t-0' : ''} lg:px-8 lg:first:pl-0 ${i > 0 ? 'lg:border-l lg:border-line' : ''}`}
         >
           <dt className="text-[0.8125rem] text-muted">{f.label}</dt>
-          <dd className="mt-2 text-[1.75rem] leading-none font-[560] tracking-[-0.03em] text-heading sm:text-[2.25rem]">{f.value}</dd>
+          <dd
+            data-count={'count' in f ? '' : undefined}
+            className="mt-2 text-[1.75rem] leading-none font-[560] tracking-[-0.03em] text-heading tabular-nums sm:text-[2.25rem]"
+          >
+            {f.value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -178,7 +183,7 @@ export default function About() {
       <section aria-labelledby="mission-heading" className="py-24 sm:py-32">
         <div className="container-page">
           <p className="eyebrow reveal">Our mission</p>
-          <h2 id="mission-heading" className="statement reveal mt-8 max-w-4xl">
+          <h2 id="mission-heading" className="statement reveal-blur mt-8 max-w-4xl">
             Help UK businesses spend less time on admin — and more time with their customers.{' '}
             <span className="text-muted">
               Blue Skye International was founded in {site.foundingYear} to make business services simpler for owners across the United Kingdom —
@@ -191,7 +196,7 @@ export default function About() {
       {/* Story: before / after */}
       <section aria-labelledby="story-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="reveal lg:col-span-5">
+          <div className="reveal-left lg:col-span-5">
             <p className="eyebrow">Our story</p>
             <h2 id="story-heading" className="display-md mt-6">
               All your business solutions, <em>in one place</em>
@@ -208,7 +213,7 @@ export default function About() {
             </div>
           </div>
           <div className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7 lg:pl-6">
-            <div className="reveal card p-7 sm:p-8">
+            <div className="reveal-scale card p-7 sm:p-8">
               <p className="mono-label">Without Blue Skye</p>
               <h3 className="mt-3 text-[1.375rem] font-semibold tracking-[-0.02em]">Too many suppliers</h3>
               <ul className="mt-6 space-y-3.5 text-[0.9375rem]">
@@ -222,7 +227,7 @@ export default function About() {
                 ))}
               </ul>
             </div>
-            <div className="reveal relative isolate overflow-clip rounded-(--radius-card) bg-navy p-7 ring-1 ring-white/10 sm:p-8">
+            <div className="reveal-scale card-grid card-glow relative isolate overflow-clip rounded-(--radius-card) bg-navy p-7 ring-1 ring-white/10 sm:p-8">
               <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(30rem_20rem_at_100%_0%,rgb(0_118_206/0.5),transparent_60%)]" />
               <p className="mono-label text-sky-200/85">With Blue Skye</p>
               <h3 className="mt-3 text-[1.375rem] font-semibold tracking-[-0.02em] text-white">One partner</h3>
@@ -237,7 +242,7 @@ export default function About() {
                 ))}
               </ul>
             </div>
-            <div className="reveal overflow-hidden rounded-(--radius-card) ring-1 ring-line sm:col-span-2">
+            <div className="reveal-wipe img-zoom overflow-hidden rounded-(--radius-card) ring-1 ring-line sm:col-span-2">
               <StockImage image={stock.consultationWide} aspect={16 / 7} sizes="(min-width: 1024px) 40rem, 100vw" maxWidth={1080} />
             </div>
           </div>
@@ -262,12 +267,12 @@ export default function About() {
               </Link>
             }
           />
-          <ul className="reveal mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:-mx-6 lg:grid-cols-4">
+          <ul className="reveal-scale mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:-mx-6 lg:grid-cols-4">
             {services.map((s) => (
               <li key={s.slug} className="bg-page">
                 <Link to={servicePath(s.slug)} className="group flex h-full flex-col p-6 transition-colors hover:bg-surface sm:p-7">
                   <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:bg-sky-brand group-hover:text-navy-900 group-hover:ring-sky-brand">
-                    <Icon name={s.icon} className="size-4.5" />
+                    <Icon name={s.icon} className="icon-nudge size-4.5" />
                   </span>
                   <span className="mt-6 text-[1rem] font-semibold text-heading">{s.shortName}</span>
                   <span className="mt-2 flex-1 text-[0.875rem] leading-relaxed text-muted">{s.summary}</span>
@@ -303,10 +308,10 @@ export default function About() {
           />
           <ol className="mt-14 grid gap-3 md:grid-cols-3">
             {values.map((v, i) => (
-              <li key={v.title} className="reveal card flex flex-col p-7 sm:p-8">
+              <li key={v.title} className="reveal-scale card card-glow group lift flex flex-col p-7 sm:p-8">
                 <div className="flex items-center justify-between">
                   <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
-                    <Icon name={v.icon} className="size-4.5" />
+                    <Icon name={v.icon} className="icon-nudge size-4.5" />
                   </span>
                   <span className="mono-label" aria-hidden="true">
                     0.{i + 1}
@@ -343,10 +348,10 @@ export default function About() {
           />
           <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
             {approach.map((a, i) => (
-              <li key={a.title} className="reveal lg:px-6 lg:first:pl-0 lg:last:pr-0">
+              <li key={a.title} className="reveal-scale group lg:px-6 lg:first:pl-0 lg:last:pr-0">
                 <div className="flex items-center justify-between">
                   <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
-                    <Icon name={a.icon} className="size-4.5" />
+                    <Icon name={a.icon} className="icon-nudge size-4.5" />
                   </span>
                   <span className="mono-label" aria-hidden="true">
                     0.{i + 1}
@@ -375,14 +380,14 @@ export default function About() {
           />
           <ul className="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m) => (
-              <li key={m.name} className="reveal group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line">
+              <li key={m.name} className="reveal-scale group">
+                <div className="card-glow img-zoom relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line">
                   {m.photo ? (
                     <LocalImage
                       picture={m.photo}
                       alt={`Portrait of ${m.name}, ${m.role} at Blue Skye International`}
                       sizes="(min-width: 1024px) 16rem, (min-width: 640px) 50vw, 100vw"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-top"
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-5 p-6" data-placeholder="client-content">
@@ -404,7 +409,7 @@ export default function About() {
       {/* Who we work with + company information */}
       <section aria-labelledby="sectors-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-16">
-          <div className="reveal">
+          <div className="reveal-left">
             <p className="eyebrow">Who we work with</p>
             <h2 id="sectors-heading" className="display-md mt-6">
               Built for hospitality, <em>open to every business</em>
@@ -414,14 +419,14 @@ export default function About() {
             </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {sectors.map((s) => (
-                <li key={s} className="rounded-full bg-surface px-3.5 py-1.5 text-[0.8125rem] font-medium text-heading ring-1 ring-line">
+                <li key={s} className="reveal-scale rounded-full bg-surface px-3.5 py-1.5 text-[0.8125rem] font-medium text-heading ring-1 ring-line">
                   {s}
                 </li>
               ))}
             </ul>
           </div>
 
-          <aside aria-labelledby="company-heading" className="reveal">
+          <aside aria-labelledby="company-heading" className="reveal-right">
             <div className="card p-7 sm:p-8">
               <h2 id="company-heading" className="text-[1.25rem] font-semibold tracking-[-0.02em]">
                 Company information

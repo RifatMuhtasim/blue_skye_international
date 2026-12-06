@@ -13,7 +13,7 @@ export function SuccessMessage({
   successRef: RefObject<HTMLDivElement | null>
 }) {
   return (
-    <div ref={successRef} tabIndex={-1} role="status" className="rounded-(--radius-card) bg-surface p-8 sm:p-10">
+    <div ref={successRef} tabIndex={-1} role="status" className="enter rounded-(--radius-card) bg-surface p-8 sm:p-10">
       <span className="grid size-14 place-items-center rounded-full bg-sky-brand text-navy-900">
         <Icon name="check" className="size-7" strokeWidth={2.5} />
       </span>

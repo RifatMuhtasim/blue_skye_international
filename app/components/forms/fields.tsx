@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, RefObject, SelectHTMLAttributes, T
 export type Errors = Record<string, string>
 
 const control =
-  'mt-2 block min-h-11 w-full rounded-lg border bg-field px-3.5 py-2.5 text-[0.9375rem] text-heading transition-shadow placeholder:text-muted/80 focus:border-blue-brand focus:shadow-[0_0_0_4px_rgb(0_173_241/0.22)] focus:outline-none'
+  'mt-2 block min-h-11 w-full rounded-lg border bg-field px-3.5 py-2.5 text-base text-heading sm:text-[0.9375rem] transition-shadow placeholder:text-muted/80 focus:border-blue-brand focus:shadow-[0_0_0_4px_rgb(0_173_241/0.22)] focus:outline-none'
 const border = (error?: string) => (error ? 'border-danger' : 'border-line-strong')
 
 function Label({ id, label, required }: { id: string; label: string; required?: boolean }) {

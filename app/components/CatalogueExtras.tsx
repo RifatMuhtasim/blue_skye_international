@@ -56,7 +56,12 @@ export function HeroStats({ tabs }: { tabs: CatalogueTab[] }) {
           className={`py-6 sm:py-8 ${idx % 2 ? 'pl-5 sm:pl-8' : 'pr-5'} lg:px-8 lg:first:pl-0 ${idx > 0 ? 'lg:border-l lg:border-line' : ''} ${idx % 2 ? 'border-l border-line' : ''} ${idx > 1 ? 'border-t border-line lg:border-t-0' : ''}`}
         >
           <dt className="text-[0.8125rem] text-muted">{i.label}</dt>
-          <dd className="mt-2 text-[1.75rem] leading-none font-[560] tracking-[-0.03em] text-heading sm:text-[2.25rem]">{i.value}</dd>
+          <dd
+            data-count={/^\d+ months$/.test(i.value) ? '' : undefined}
+            className="mt-2 text-[1.75rem] leading-none font-[560] tracking-[-0.03em] text-heading tabular-nums sm:text-[2.25rem]"
+          >
+            {i.value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -70,14 +75,14 @@ export function MachineChooser() {
       {machineChooser.map((c) => {
         const from = fromPriceFor(c.target.terminal ? { terminal: c.target.terminal } : { tab: c.target.tab })
         return (
-          <li key={c.id} className="reveal">
+          <li key={c.id} className="reveal-scale">
             <a
               href="#machines"
               onClick={(e) => {
                 e.preventDefault()
                 showInCatalogue(c.target)
               }}
-              className="group flex h-full flex-col rounded-(--radius-panel) bg-card p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-(--shadow-lift) hover:ring-sky-brand/40"
+              className="group card-glow lift flex h-full flex-col rounded-(--radius-panel) bg-card p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-(--shadow-lift) hover:ring-sky-brand/40"
             >
               <ArtPanel variant={c.art} size="sm" />
               <span className="flex flex-1 flex-col px-3 pt-5 pb-3">
@@ -95,7 +100,7 @@ export function MachineChooser() {
                     )}
                   </span>
                   <span className="grid size-8 place-items-center rounded-full bg-surface text-heading transition-colors group-hover:bg-sky-brand group-hover:text-navy-900">
-                    <Icon name="arrow" className="size-4" />
+                    <Icon name="arrow" className="icon-nudge size-4" />
                   </span>
                 </span>
               </span>

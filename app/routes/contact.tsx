@@ -81,7 +81,7 @@ export default function Contact() {
           </h2>
           <ul className="grid gap-3 md:grid-cols-3">
             {options.map((o) => (
-              <li key={o.title} className="reveal card flex min-h-[13rem] flex-col p-6 sm:p-7">
+              <li key={o.title} className="reveal-scale card card-glow lift flex min-h-[13rem] flex-col p-6 sm:p-7">
                 <h3 className="text-[1.0625rem] font-semibold">{o.title}</h3>
                 <p className="mt-auto pt-8 text-[0.9375rem] leading-relaxed text-muted">{o.text}</p>
                 {o.external ? (
@@ -106,7 +106,7 @@ export default function Contact() {
           <h2 id="details-heading" className="reveal text-[0.9375rem] font-semibold tracking-normal text-heading">
             Contact details
           </h2>
-          <address className="reveal grid gap-px overflow-clip rounded-(--radius-panel) bg-line not-italic ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+          <address className="reveal-scale grid gap-px overflow-clip rounded-(--radius-panel) bg-line not-italic ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
             <Detail
               title="Telephone"
               action={
@@ -163,7 +163,7 @@ export default function Contact() {
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div className="reveal">
             <p className="eyebrow">Send a message</p>
-            <h2 id="message-heading" className="display-md mt-6">
+            <h2 id="message-heading" className="display-md reveal-blur mt-6">
               How can we <em>help?</em>
             </h2>
             <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
@@ -173,7 +173,7 @@ export default function Contact() {
               <Icon name="clock" className="size-4 text-blue-brand" /> {site.hours.display}
             </p>
           </div>
-          <div className="reveal card p-6 sm:p-8">
+          <div className="reveal-scale card p-6 sm:p-8">
             <ContactForm />
           </div>
         </div>

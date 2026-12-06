@@ -73,7 +73,7 @@
   html {
     color-scheme: dark;
     background-color: var(--color-page);
-    scroll-padding-top: 6rem; /* keep anchor targets & focused fields clear of the sticky header */
+    scroll-padding-top: 5.5rem; /* sticky header (4rem) + breathing room, so anchors and focused fields stay clear */
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scrollbar-color: rgb(140 170 210 / 0.35) var(--color-navy-900);
@@ -82,6 +82,13 @@
     @apply font-sans text-ink antialiased;
     overflow-x: clip; /* decorative offsets never cause sideways scroll */
     font-feature-settings: 'ss01', 'cv11';
+  }
+  /* Side-entering reveals wait off to the side before they scroll in. Clipping here (not only on
+   * body) stops mobile browsers widening the layout viewport for them, which would shift fixed
+   * elements (cookie banner, WhatsApp button). `clip` keeps position: sticky working. */
+  main,
+  footer {
+    overflow-x: clip;
   }
   h1,
   h2 {
@@ -154,6 +161,13 @@
 html[data-consent] #cookie-banner {
   display: none;
 }
+/* Phones: until the visitor has answered the cookie banner, the WhatsApp pill would sit on top
+ * of it (and of the banner's buttons), so it waits for the banner to go. */
+@media (max-width: 639px) {
+  html:not([data-consent]) .whatsapp-fab {
+    display: none;
+  }
+}
 
 @utility container-page {
   @apply mx-auto w-full max-w-[70rem] px-5 sm:px-8;
@@ -161,7 +175,23 @@ html[data-consent] #cookie-banner {
 
 /* Buttons: compact pills. Primary is the brand sky with deep-navy text (7.5:1). */
 @utility btn {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4.5 py-2 text-[0.875rem] font-medium tracking-[-0.005em] whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-200 ease-(--ease-out-soft);
+  @apply relative isolate inline-flex min-h-11 items-center justify-center gap-2 overflow-clip rounded-full px-4.5 py-2 text-[0.875rem] font-medium tracking-[-0.005em] whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-200 ease-(--ease-out-soft) sm:min-h-10;
+  /* Sheen: a soft diagonal highlight sweeps across on hover (transform only). */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, var(--sheen) 50%, transparent 70%);
+    transform: translateX(-130%);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled)::after {
+      transform: translateX(130%);
+      transition: transform 0.8s var(--ease-out-soft);
+    }
+  }
   & svg {
     @apply transition-transform duration-200 ease-(--ease-out-soft);
   }
@@ -220,12 +250,21 @@ html[data-consent] #cookie-banner {
 }
 /* "Learn more →" style link. */
 @utility link-arrow {
-  @apply inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-muted transition-colors hover:text-heading;
+  @apply tap-expand inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-muted transition-colors hover:text-heading;
   & svg {
     @apply transition-transform duration-200 ease-(--ease-out-soft);
   }
   &:hover svg {
     transform: translateX(2px);
+  }
+}
+/* Invisible hit area around small links, so they meet the 44px tap-target size without moving layout. */
+@utility tap-expand {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
   }
 }
 @utility card {
@@ -283,7 +322,11 @@ html[data-consent] #cookie-banner {
  *  .enter        page-load entrance (fade + rise); stagger with [--enter:n] in 90ms steps
  *  .enter-zoom   hero photography settles from a slight zoom (transform only, so LCP is unaffected)
  *  .reveal       fade + rise as an element scrolls into view; siblings cascade left to right
- *  .step-line    a sky line draws along a process timeline as it scrolls into view
+ *  .reveal-left / .reveal-right   slide in from the side (alternating feature rows)
+ *  .reveal-scale settle from 96% (cards)
+ *  .reveal-blur  sharpen from a soft blur (headings)
+ *  .reveal-wipe  a clip-path wipe opens the frame (photography)
+ *  .step-line    a sky line draws along a process timeline as it scrolls into view; .step-dot pops in
  */
 @keyframes reveal-up {
   from {
@@ -313,6 +356,64 @@ html[data-consent] #cookie-banner {
     transform: none;
   }
 }
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius-card));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+}
+@keyframes dot-in {
+  from {
+    transform: scale(0.2);
+  }
+  to {
+    transform: none;
+  }
+}
 @keyframes draw-x {
   from {
     transform: scaleX(0);
@@ -337,25 +438,25 @@ html[data-consent] #cookie-banner {
 }
 
 /* Siblings that scroll into view together cascade from left to right. */
-:is(.reveal, .step-line):nth-child(8n + 2) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 2) {
   --stagger: 1;
 }
-:is(.reveal, .step-line):nth-child(8n + 3) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 3) {
   --stagger: 2;
 }
-:is(.reveal, .step-line):nth-child(8n + 4) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 4) {
   --stagger: 3;
 }
-:is(.reveal, .step-line):nth-child(8n + 5) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 5) {
   --stagger: 4;
 }
-:is(.reveal, .step-line):nth-child(8n + 6) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 6) {
   --stagger: 5;
 }
-:is(.reveal, .step-line):nth-child(8n + 7) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 7) {
   --stagger: 6;
 }
-:is(.reveal, .step-line):nth-child(8n + 8) {
+:is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .step-line):nth-child(8n + 8) {
   --stagger: 7;
 }
 
@@ -375,10 +476,31 @@ html[data-consent] #cookie-banner {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
+    :is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-wipe, .prose-legal > *, .form-reveal > *) {
       animation: reveal-up linear both;
       animation-timeline: view();
       animation-range: entry calc(var(--stagger, 0) * 4%) entry calc(36% + var(--stagger, 0) * 4%);
+    }
+    .reveal-left {
+      animation-name: reveal-left;
+    }
+    .reveal-right {
+      animation-name: reveal-right;
+    }
+    .reveal-scale {
+      animation-name: reveal-scale;
+    }
+    .reveal-blur {
+      animation-name: reveal-blur;
+    }
+    .reveal-wipe {
+      animation-name: reveal-wipe;
+      animation-range: entry 10% cover 40%;
+    }
+    .step-dot {
+      animation: dot-in linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
     }
     .step-line {
       view-timeline: --step;
@@ -414,8 +536,79 @@ html[data-consent] #cookie-banner {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.bg-card:hover,
   .group.bg-card:hover,
-  .group.card:hover {
-    transform: translateY(-2px);
+  .group.card:hover,
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .lift {
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+}
+
+/* Header: nav links draw a sky underline; menus fade, scale and slide instead of popping. */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.25rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--color-sky-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.nav-underline:hover::after,
+.nav-underline[aria-current='page']::after,
+.nav-underline[aria-expanded='true']::after {
+  transform: scaleX(1);
+}
+.menu-pop,
+.menu-slide {
+  transition:
+    opacity 0.22s var(--ease-out-soft),
+    transform 0.28s var(--ease-out-soft),
+    visibility 0s linear 0.28s;
+}
+.menu-pop:not([data-open]),
+.menu-slide:not([data-open]) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.menu-pop[data-open],
+.menu-slide[data-open] {
+  transition-delay: 0s;
+}
+/* Tailwind's -translate-x-1/2 uses the separate `translate` property, so transform composes with it. */
+.menu-pop {
+  transform-origin: top center;
+}
+.menu-pop:not([data-open]) {
+  transform: translateY(-6px) scale(0.97);
+}
+.menu-slide:not([data-open]) {
+  transform: translateY(-10px);
+}
+.menu-slide .menu-item {
+  transition:
+    opacity 0.3s var(--ease-out-soft),
+    transform 0.4s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 28ms + 60ms);
+}
+.menu-slide:not([data-open]) .menu-item {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-pop,
+  .menu-slide,
+  .menu-slide .menu-item {
+    transform: none !important;
   }
 }
 
@@ -426,28 +619,89 @@ main img {
 }
 
 /* ------------------------------------------------------------------------------------------------
- * Blueprint grid (<GridBackdrop>). Brand surfaces (heroes, call-to-action panels) carry a fine
- * sky-blue grid that fades out from a focal point; content surfaces stay clean for reading.
- * Light pulses travel along the grid lines and a few intersections glow: a quiet nod to the
- * networks behind energy, payments and connectivity.
+ * Blueprint grid. One faint fixed grid sits behind every page (<PageGrid>); it is the only grid on
+ * the site. Light pulses travel along its lines (some in reverse), intersections flash with a ripple
+ * as a pulse passes, and the grid drifts and follows scroll. Decorative layers animate transform and
+ * opacity only; they pause while the tab is hidden (MotionController) and stop for reduced motion.
  * --------------------------------------------------------------------------------------------- */
+:root {
+  --grid-line-page: rgb(125 200 250 / 0.04);
+  --grid-line-spot: rgb(125 200 250 / 0.06); /* keeps muted text ≥ 4.5:1 where page and spot lines stack */
+  --grid-beam: rgb(76 195 245 / 0.95);
+  --grid-node: #8fdcfb;
+  --grid-node-glow: rgb(0 173 241 / 0.5);
+  --grid-card-line: rgb(160 205 245 / 0.035);
+  --glow-ring: rgb(0 173 241 / 0.85);
+  --sheen: rgb(255 255 255 / 0.28);
+}
+@media (max-width: 639px) {
+  :root {
+    --grid-line-page: rgb(125 200 250 / 0.035);
+  }
+}
+
+/* Page-level grid: fixed behind everything, taller than the viewport for the parallax. */
+.page-grid {
+  --page-cell: 72px;
+  position: fixed;
+  inset: -12vh 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+@media (max-width: 639px) {
+  .page-grid {
+    --page-cell: 96px;
+  }
+}
+.page-grid__pan,
+.page-grid__spot {
+  position: absolute;
+  background-image:
+    linear-gradient(to bottom, var(--grid-line-page) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-page) 1px, transparent 1px);
+  background-size: var(--page-cell) var(--page-cell);
+}
+/* One cell larger than its frame on the top and left, so a one-cell drift loops seamlessly.
+ * Its pulses use the page cell, so they run exactly along these lines and drift with them. */
+.page-grid__pan {
+  --grid-cell: var(--page-cell);
+  inset: calc(var(--page-cell) * -1) 0 0 calc(var(--page-cell) * -1);
+}
+.page-grid__pan .grid-beam {
+  opacity: 0.75;
+}
+/* Desktop spotlight: brighter lines in a soft circle around the pointer (position from MotionController). */
+.page-grid__spot {
+  inset: 0;
+  --grid-line-page: var(--grid-line-spot);
+  opacity: 0;
+  transition: opacity 0.5s;
+  -webkit-mask-image: radial-gradient(
+    260px circle at calc(var(--mx, -999px) + var(--page-cell)) calc(var(--my, -999px) + var(--page-cell) + 12vh),
+    #000,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    260px circle at calc(var(--mx, -999px) + var(--page-cell)) calc(var(--my, -999px) + var(--page-cell) + 12vh),
+    #000,
+    transparent 70%
+  );
+}
+.page-grid[data-spot] .page-grid__spot {
+  opacity: 1;
+}
+
+/* Home banner grid: a fine two-level blueprint over the dark side of the photo, fading out to the
+ * right so the photograph still reads. */
 .grid-backdrop {
   --grid-cell: 64px;
-  --grid-line: rgb(125 200 250 / 0.08);
+  --grid-line: rgb(125 200 250 / 0.085);
   --grid-line-minor: rgb(125 200 250 / 0.035);
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background-image:
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--grid-cell) var(--grid-cell);
-  -webkit-mask-image: radial-gradient(var(--grid-spread, 70% 90%) at var(--grid-at, 50% 0%), #000 10%, rgb(0 0 0 / 0.45) 45%, transparent 78%);
-  mask-image: radial-gradient(var(--grid-spread, 70% 90%) at var(--grid-at, 50% 0%), #000 10%, rgb(0 0 0 / 0.45) 45%, transparent 78%);
-}
-/* Dense variant adds a quarter-cell minor grid, like engineering paper. */
-.grid-backdrop-dense {
   background-image:
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -458,8 +712,16 @@ main img {
     var(--grid-cell) var(--grid-cell),
     calc(var(--grid-cell) / 4) calc(var(--grid-cell) / 4),
     calc(var(--grid-cell) / 4) calc(var(--grid-cell) / 4);
+  -webkit-mask-image: radial-gradient(110% 140% at 25% 45%, #000 25%, rgb(0 0 0 / 0.5) 60%, transparent 95%);
+  mask-image: radial-gradient(110% 140% at 25% 45%, #000 25%, rgb(0 0 0 / 0.5) 60%, transparent 95%);
 }
-/* Light pulses: a full-length strip whose bright head sits at its end, slid along one grid line. */
+@media (max-width: 639px) {
+  .grid-backdrop {
+    --grid-line: rgb(125 200 250 / 0.07);
+  }
+}
+
+/* Light pulses: a full-length strip whose bright head sits at its leading end, slid along one line. */
 .grid-beam {
   position: absolute;
   pointer-events: none;
@@ -475,7 +737,7 @@ main img {
   inset-inline: 0;
   top: calc(var(--beam-at) * var(--grid-cell));
   height: 1px;
-  background: linear-gradient(90deg, transparent 78%, rgb(76 195 245 / 0.95) 96%, transparent);
+  background: linear-gradient(90deg, transparent 72%, var(--grid-beam) 96%, transparent);
   transform: translateX(-100%);
 }
 .grid-beam-x::after {
@@ -485,13 +747,21 @@ main img {
   inset-block: 0;
   left: calc(var(--beam-at) * var(--grid-cell));
   width: 1px;
-  background: linear-gradient(180deg, transparent 78%, rgb(76 195 245 / 0.95) 96%, transparent);
+  background: linear-gradient(180deg, transparent 72%, var(--grid-beam) 96%, transparent);
   transform: translateY(-100%);
 }
 .grid-beam-y::after {
   inset: 0 -2px;
 }
-/* Glowing intersections. */
+.grid-beam-x.grid-beam-rev {
+  background: linear-gradient(270deg, transparent 72%, var(--grid-beam) 96%, transparent);
+  transform: translateX(100%);
+}
+.grid-beam-y.grid-beam-rev {
+  background: linear-gradient(0deg, transparent 72%, var(--grid-beam) 96%, transparent);
+  transform: translateY(100%);
+}
+/* Glowing intersections, each with a ripple ring. */
 .grid-node {
   position: absolute;
   left: calc(var(--node-x) * var(--grid-cell) - 2px);
@@ -499,9 +769,23 @@ main img {
   width: 5px;
   height: 5px;
   border-radius: 1.5px;
-  background: #8fdcfb;
-  box-shadow: 0 0 0 3px rgb(0 173 241 / 0.12), 0 0 14px 2px rgb(0 173 241 / 0.5);
+  background: var(--grid-node);
+  box-shadow: 0 0 0 3px rgb(0 173 241 / 0.12), 0 0 14px 2px var(--grid-node-glow);
   opacity: 0.35;
+}
+.grid-node::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--grid-beam);
+  opacity: 0;
+}
+/* Phones: three pulses (and their nodes) are plenty. */
+@media (max-width: 639px) {
+  :is(.page-grid, .grid-backdrop) :is(.grid-beam, .grid-node):is([data-i='3'], [data-i='4'], [data-i='5']) {
+    display: none;
+  }
 }
 @keyframes beam-x {
   from {
@@ -519,6 +803,22 @@ main img {
     transform: translateY(100%);
   }
 }
+@keyframes beam-x-rev {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes beam-y-rev {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
 @keyframes node-pulse {
   0%,
   100% {
@@ -528,6 +828,39 @@ main img {
   50% {
     opacity: 1;
     transform: none;
+  }
+}
+/* Synced nodes flash at the start of each cycle, which their delay lines up with a passing pulse. */
+@keyframes node-flash {
+  0% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  18%,
+  100% {
+    opacity: 0.3;
+    transform: none;
+  }
+}
+@keyframes node-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+@keyframes page-pan {
+  to {
+    transform: translate3d(var(--page-cell), var(--page-cell), 0);
+  }
+}
+@keyframes page-parallax {
+  to {
+    transform: translate3d(0, -8vh, 0);
   }
 }
 
@@ -550,14 +883,32 @@ main img {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .grid-beam {
+    will-change: transform;
+  }
   .grid-beam-x {
-    animation: beam-x var(--beam-dur, 10s) linear var(--beam-delay, 0s) infinite;
+    animation: beam-x var(--beam-dur, 6s) linear var(--beam-delay, 0s) infinite;
   }
   .grid-beam-y {
-    animation: beam-y var(--beam-dur, 10s) linear var(--beam-delay, 0s) infinite;
+    animation: beam-y var(--beam-dur, 6s) linear var(--beam-delay, 0s) infinite;
+  }
+  .grid-beam-x.grid-beam-rev {
+    animation-name: beam-x-rev;
+  }
+  .grid-beam-y.grid-beam-rev {
+    animation-name: beam-y-rev;
   }
   .grid-node {
     animation: node-pulse 5s ease-in-out var(--node-delay, 0s) infinite;
+  }
+  .grid-node-sync {
+    animation: node-flash var(--node-period, 6s) ease-out var(--node-delay, 0s) infinite;
+  }
+  .grid-node::after {
+    animation: node-ripple var(--node-period, 5s) ease-out var(--node-delay, 0s) infinite;
+  }
+  .page-grid__pan {
+    animation: page-pan 75s linear infinite;
   }
   .glow-drift {
     animation: glow-drift 20s ease-in-out infinite alternate;
@@ -570,5 +921,119 @@ main img {
   }
   .float-y-mid {
     animation-delay: -1.75s;
+  }
+  /* The banner grid stops once scrolled away, and everything stops in hidden tabs (MotionController). */
+  [data-motion-paused] :is(.grid-beam, .grid-node),
+  [data-motion-paused] .grid-node::after,
+  [data-motion-hidden] :is(.grid-beam, .grid-node, .page-grid__pan, .glow-drift, .float-y),
+  [data-motion-hidden] .grid-node::after {
+    animation-play-state: paused;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Page grid parallax: it moves a little slower than the content as the page scrolls. */
+    .page-grid {
+      animation: page-parallax linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Faint grid texture for a few feature panels (quote forms, navy call-outs); most cards stay plain.
+ * A bright band sweeps across it on hover.
+ * In the components layer so utilities on the same element (position, overflow…) still win. */
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+@keyframes card-shimmer {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+@layer components {
+  .card-grid {
+    position: relative;
+    isolation: isolate;
+  }
+  .card-glow {
+    position: relative;
+  }
+  .card-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(to bottom, var(--card-grid-line, var(--grid-card-line)) 1px, transparent 1px),
+      linear-gradient(to right, var(--card-grid-line, var(--grid-card-line)) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: -1px -1px;
+    /* A 300%-wide mask: dim everywhere except a bright band that starts off the card's right edge. */
+    -webkit-mask: linear-gradient(110deg, rgb(0 0 0 / 0.55) 40%, #000 47%, #000 53%, rgb(0 0 0 / 0.55) 60%) 100% 0 / 300% 100% no-repeat;
+    mask: linear-gradient(110deg, rgb(0 0 0 / 0.55) 40%, #000 47%, #000 53%, rgb(0 0 0 / 0.55) 60%) 100% 0 / 300% 100% no-repeat;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-grid:hover::before {
+      --card-grid-line: rgb(125 200 250 / 0.09);
+      animation: card-shimmer 1.4s var(--ease-out-soft) both;
+    }
+    /* Border glow sweep: a sky arc travels around the card's edge on hover. */
+    .card-glow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      padding: 1px;
+      background: conic-gradient(from var(--glow-angle), transparent 0 62%, var(--glow-ring) 80%, transparent 92%);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .card-glow:hover::after,
+    .card-glow:focus-within::after {
+      opacity: 1;
+      animation: glow-spin 2.4s linear infinite;
+    }
+  }
+}
+
+/* Photography in frames zooms gently on hover; icons nudge towards the corner. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .img-zoom img {
+    transition: transform 0.9s var(--ease-out-soft);
+  }
+  .group:hover .img-zoom img,
+  .img-zoom:hover img {
+    transform: scale(1.05);
+  }
+  .group:hover .icon-nudge,
+  a:hover > .icon-nudge {
+    transform: translate(2px, -2px);
+  }
+  .icon-nudge {
+    transition: transform 0.35s var(--ease-out-soft);
   }
 }

@@ -33,11 +33,11 @@ export default function Booking() {
       />
       <section className="py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-          <div className="card p-6 sm:p-8">
+          <div className="enter card p-6 [--enter:3] sm:p-8">
             <BookingForm />
           </div>
           <aside aria-labelledby="expect-heading" className="space-y-3 lg:sticky lg:top-24 lg:self-start">
-            <div className="reveal card p-7">
+            <div className="reveal-scale card p-7">
               <h2 id="expect-heading" className="text-[1.25rem] tracking-[-0.02em]">
                 What to expect
               </h2>
@@ -51,11 +51,11 @@ export default function Booking() {
                 ]}
               />
             </div>
-            <div className="reveal card p-7">
+            <div className="reveal-scale card p-7">
               <h2 className="text-[1.25rem] tracking-[-0.02em]">Have these to hand</h2>
               <CheckList className="mt-5" items={['A recent energy or broadband bill', 'Your contract end dates, if known', 'Any questions you’d like to ask']} />
             </div>
-            <div className="reveal rounded-(--radius-card) bg-navy p-7 text-white ring-1 ring-white/10">
+            <div className="reveal-scale card-grid rounded-(--radius-card) bg-navy p-7 text-white ring-1 ring-white/10">
               <p className="flex items-center gap-2 font-semibold text-white">
                 <Icon name="clock" className="size-5 text-sky-brand" /> {site.hours.display}
               </p>

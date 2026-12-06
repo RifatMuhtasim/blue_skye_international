@@ -35,7 +35,7 @@ export function QuoteForm({ preselected, postcode, plan }: { preselected?: strin
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative space-y-6" aria-labelledby="quote-form-title" encType="multipart/form-data">
+    <form noValidate onSubmit={onSubmit} className="form-reveal relative space-y-6" aria-labelledby="quote-form-title" encType="multipart/form-data">
       <h2 id="quote-form-title" className="text-[1.5rem] tracking-[-0.025em]">
         Your business details
       </h2>

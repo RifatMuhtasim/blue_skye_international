@@ -1,128 +1,139 @@
 import type { CSSProperties } from 'react'
 
-type Beam = { axis: 'x' | 'y'; at: number; delay: number; duration: number }
-type GridNode = { x: number; y: number; delay: number }
-type Preset = { dense?: boolean; at: string; spread: string; beams: Beam[]; nodes: GridNode[] }
+type Beam = { axis: 'x' | 'y'; at: number; delay: number; duration: number; rev: boolean }
+type GridNode = { x: number; y: number; delay: number; period: number; beam: number | null }
+type Layout = {
+  /** Rough extent of the viewport in grid cells at desktop width, used to place beams and nodes. */
+  cols: number
+  rows: number
+  beams: number
+  nodes: number
+}
 
-/*
- * One preset per kind of brand-navy surface. `at`/`spread` place the radial fade (CSS
- * radial-gradient position and size); beams and nodes are in grid cells (64px) from the
- * surface's top-left corner, so every beam runs exactly along a grid line.
- */
-const PRESETS = {
-  // Inner-page heroes: a fine two-level grid that fades in from the top right.
-  hero: {
-    dense: true,
-    at: '78% 0%',
-    spread: '70% 115%',
-    beams: [
-      { axis: 'x', at: 2, delay: 0.6, duration: 9 },
-      { axis: 'x', at: 7, delay: 5.2, duration: 12 },
-      { axis: 'y', at: 17, delay: 2.4, duration: 10 },
-    ],
-    nodes: [
-      { x: 17, y: 2, delay: 0 },
-      { x: 13, y: 5, delay: 1.7 },
-      { x: 20, y: 7, delay: 3.4 },
-    ],
-  },
-  // Home hero: over the dark side of the photograph, behind the headline.
-  photo: {
-    dense: true,
-    at: '18% 45%',
-    spread: '55% 90%',
-    beams: [
-      { axis: 'x', at: 3, delay: 1, duration: 10 },
-      { axis: 'x', at: 9, delay: 6, duration: 13 },
-      { axis: 'y', at: 5, delay: 3.5, duration: 11 },
-    ],
-    nodes: [
-      { x: 5, y: 3, delay: 0.4 },
-      { x: 9, y: 9, delay: 2.6 },
-    ],
-  },
-  // Full-width feature bands ("How it works"): rising from the glow in the bottom left.
-  band: {
-    at: '0% 100%',
-    spread: '75% 110%',
-    beams: [
-      { axis: 'x', at: 3, delay: 1, duration: 10 },
-      { axis: 'y', at: 5, delay: 4, duration: 11 },
-    ],
-    nodes: [{ x: 5, y: 3, delay: 0.8 }],
-  },
-  // Rounded call-to-action and quote panels: spreading from the glow in the top left.
-  panel: {
-    at: '0% 0%',
-    spread: '65% 95%',
-    beams: [
-      { axis: 'x', at: 2, delay: 2, duration: 10 },
-      { axis: 'y', at: 6, delay: 6, duration: 12 },
-    ],
-    nodes: [{ x: 6, y: 2, delay: 1.2 }],
-  },
-  // Product panels (card machine offer): a blueprint behind the devices.
-  product: {
-    dense: true,
-    at: '82% 55%',
-    spread: '45% 85%',
-    beams: [
-      { axis: 'x', at: 4, delay: 1.5, duration: 9 },
-      { axis: 'y', at: 15, delay: 4.5, duration: 10 },
-    ],
-    nodes: [{ x: 15, y: 4, delay: 0.6 }],
-  },
-  // Footer sign-off.
-  footer: {
-    at: '100% 0%',
-    spread: '55% 75%',
-    beams: [
-      { axis: 'x', at: 1, delay: 3, duration: 12 },
-      { axis: 'y', at: 19, delay: 7, duration: 13 },
-    ],
-    nodes: [{ x: 19, y: 1, delay: 1.5 }],
-  },
-  // Centred layouts (404).
-  center: {
-    dense: true,
-    at: '50% 30%',
-    spread: '60% 85%',
-    beams: [
-      { axis: 'x', at: 3, delay: 0.8, duration: 10 },
-      { axis: 'y', at: 10, delay: 3.6, duration: 11 },
-    ],
-    nodes: [{ x: 10, y: 3, delay: 0 }],
-  },
-} satisfies Record<string, Preset>
+/** Small, fast, seeded PRNG (mulberry32): the same seed always yields the same sequence. */
+function mulberry32(seed: number) {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
 
-/**
- * Decorative blueprint grid for brand-navy surfaces: sky-blue lines that fade out from a focal
- * point, light pulses that travel along the lines and a few softly glowing intersections.
- * Place it inside a `relative isolate` container, after any glow layer. Hidden from assistive
- * technology; the motion stops for visitors who prefer reduced motion (see app.css).
- */
-export function GridBackdrop({ variant, className = '' }: { variant: keyof typeof PRESETS; className?: string }) {
-  const preset: Preset = PRESETS[variant]
+function hash(text: string) {
+  let h = 2166136261
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619)
+  return h >>> 0
+}
+
+const round = (n: number) => Math.round(n * 100) / 100
+const MOBILE_COLS = 3 // a 360px phone shows about four 96px page-grid columns
+
+function generate(layout: Layout, seed: string) {
+  const rand = mulberry32(hash(seed))
+  const int = (min: number, max: number) => min + Math.floor(rand() * (max - min + 1))
+
+  const beams: Beam[] = []
+  const usedX = new Set<number>()
+  const usedY = new Set<number>()
+  for (let i = 0; i < layout.beams; i++) {
+    const axis = i % 2 === 0 ? 'x' : 'y'
+    const used = axis === 'x' ? usedX : usedY
+    const max = axis === 'x' ? layout.rows - 1 : i < 3 ? MOBILE_COLS : layout.cols - 1
+    let at = int(1, max)
+    for (let tries = 0; used.has(at) && tries < 8; tries++) at = int(1, max)
+    used.add(at)
+    beams.push({ axis, at, delay: round(rand() * 3), duration: round(4 + rand() * 3), rev: rand() < 0.34 })
+  }
+
+  // Most nodes sit on a beam's line and flash as its bright head passes; the rest pulse on their own.
+  const nodes: GridNode[] = []
+  for (let i = 0; i < layout.nodes; i++) {
+    const onBeam = i < Math.ceil(layout.nodes * 0.7)
+    if (onBeam) {
+      const b = i % beams.length
+      const beam = beams[b]
+      const along = beam.axis === 'x' ? int(1, b < 3 ? MOBILE_COLS : layout.cols - 1) : int(1, layout.rows - 1)
+      const length = beam.axis === 'x' ? layout.cols : layout.rows
+      // The strip slides from -100% to +100% with its head 4% from its leading end, so the head
+      // crosses a point f (0–1) of the surface at progress (f + 0.04) / 2. Reverse beams run the
+      // mirror image, so measure f from the far edge.
+      const f = along / length
+      const at = ((beam.rev ? 1 - f : f) + 0.04) / 2
+      nodes.push({
+        x: beam.axis === 'x' ? along : beam.at,
+        y: beam.axis === 'x' ? beam.at : along,
+        delay: round(beam.delay + at * beam.duration),
+        period: beam.duration,
+        beam: b,
+      })
+    } else {
+      nodes.push({ x: int(1, layout.cols - 1), y: int(1, layout.rows - 1), delay: round(rand() * 5), period: 5, beam: null })
+    }
+  }
+  return { beams, nodes }
+}
+
+/** Light pulses travelling along the grid lines, and the intersections that flash as they pass. */
+function Pulses({ pattern }: { pattern: ReturnType<typeof generate> }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`grid-backdrop -z-10 ${preset.dense ? 'grid-backdrop-dense' : ''} ${className}`}
-      style={{ '--grid-at': preset.at, '--grid-spread': preset.spread } as CSSProperties}
-    >
-      {preset.beams.map((b) => (
+    <>
+      {pattern.beams.map((b, i) => (
         <span
-          key={`${b.axis}${b.at}`}
-          className={b.axis === 'x' ? 'grid-beam grid-beam-x' : 'grid-beam grid-beam-y'}
+          key={`b${i}`}
+          data-i={i}
+          className={`grid-beam grid-beam-${b.axis}${b.rev ? ' grid-beam-rev' : ''}`}
           style={{ '--beam-at': b.at, '--beam-delay': `${b.delay}s`, '--beam-dur': `${b.duration}s` } as CSSProperties}
         />
       ))}
-      {preset.nodes.map((n) => (
+      {pattern.nodes.map((n, i) => (
         <span
-          key={`${n.x}-${n.y}`}
-          className="grid-node"
-          style={{ '--node-x': n.x, '--node-y': n.y, '--node-delay': `${n.delay}s` } as CSSProperties}
+          key={`n${i}`}
+          data-i={n.beam ?? undefined}
+          className={n.beam === null ? 'grid-node' : 'grid-node grid-node-sync'}
+          style={{ '--node-x': n.x, '--node-y': n.y, '--node-delay': `${n.delay}s`, '--node-period': `${n.period}s` } as CSSProperties}
         />
       ))}
+    </>
+  )
+}
+
+/*
+ * Pulse layouts, in grid cells across a wide desktop viewport. Generated from a seeded pseudo-random
+ * sequence once at module load, so server and client markup are identical (no hydration mismatch).
+ * The first three beams stay within the first three columns so phones, which show only those three,
+ * still see movement.
+ */
+const PAGE_PULSES = generate({ cols: 20, rows: 11, beams: 6, nodes: 8 }, 'page')
+const HERO_PULSES = generate({ cols: 20, rows: 12, beams: 6, nodes: 8 }, 'hero')
+
+/**
+ * The home page banner's own fine blueprint grid (with a quarter-cell minor grid), over the dark side
+ * of the photograph. The photo hides the page grid, so this is still the only grid on screen there.
+ * Place it inside a `relative isolate` container, after the photo overlays.
+ */
+export function GridBackdrop() {
+  return (
+    <div aria-hidden="true" className="grid-backdrop -z-10">
+      <Pulses pattern={HERO_PULSES} />
+    </div>
+  )
+}
+
+/**
+ * The single grid behind every page: fixed, full-viewport, with travelling pulses, a slow diagonal
+ * drift (one cell, seamless loop), slight scroll parallax and, on desktop, a pointer spotlight
+ * (vars set by MotionController).
+ */
+export function PageGrid() {
+  return (
+    <div aria-hidden="true" className="page-grid">
+      <div className="page-grid__pan">
+        <div className="page-grid__spot" />
+        <Pulses pattern={PAGE_PULSES} />
+      </div>
     </div>
   )
 }

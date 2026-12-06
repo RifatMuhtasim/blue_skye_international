@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { DeviceArt } from '../components/DeviceArt'
-import { ServiceSelect } from '../components/forms/ServiceSelect'
 import { GridBackdrop } from '../components/GridBackdrop'
+import { ServiceSelect } from '../components/forms/ServiceSelect'
 import { Icon, type IconKey } from '../components/Icon'
 import { StockImage } from '../components/Images'
 import {
@@ -77,7 +77,7 @@ export default function Home() {
         </div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900 via-navy-900/85 to-navy-900/30" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/90 via-transparent to-navy-900/40" />
-        <GridBackdrop variant="photo" />
+        <GridBackdrop />
 
         <div className="container-page grid gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-12 lg:items-end lg:pt-32 lg:pb-28">
           <div className="lg:col-span-7">
@@ -96,7 +96,7 @@ export default function Home() {
             <form
               action="/contact/request-a-quote"
               method="get"
-              className="enter overflow-hidden rounded-2xl bg-navy-900/70 shadow-(--shadow-lift) ring-1 ring-white/15 backdrop-blur-xl [--enter:3]"
+              className="enter card-grid overflow-hidden rounded-2xl bg-navy-900/70 shadow-(--shadow-lift) ring-1 ring-white/15 backdrop-blur-xl [--enter:3]"
               aria-labelledby="quick-quote-title"
             >
               <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-white/10 px-5 py-3">
@@ -118,7 +118,7 @@ export default function Home() {
                     id="qq-service"
                     labelId="qq-service-label"
                     defaultValue="business-utilities"
-                    className="block min-h-11 w-full bg-transparent text-[0.9375rem] font-medium text-heading focus:outline-none"
+                    className="block min-h-11 w-full bg-transparent text-base font-medium text-heading focus:outline-none sm:text-[0.9375rem]"
                   />
                 </div>
                 <label htmlFor="qq-postcode" className={`mt-4 ${fieldLabel}`}>
@@ -129,7 +129,7 @@ export default function Home() {
                   name="postcode"
                   autoComplete="postal-code"
                   placeholder="e.g. E1 6AN"
-                  className={`block min-h-11 w-full border-0 bg-field px-3.5 text-[0.9375rem] text-heading placeholder:text-muted focus:outline-none ${fieldBox}`}
+                  className={`block min-h-11 w-full border-0 bg-field px-3.5 text-base text-heading sm:text-[0.9375rem] placeholder:text-muted focus:outline-none ${fieldBox}`}
                 />
                 <button type="submit" className="btn-primary btn-lg mt-6 w-full">
                   Continue <Arrow />
@@ -151,9 +151,9 @@ export default function Home() {
         <div className="container-page">
           <ul className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             {assurances.map((a) => (
-              <li key={a.title} className="reveal flex items-center gap-3.5">
+              <li key={a.title} className="reveal-scale group flex items-center gap-3.5">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
-                  <Icon name={a.icon} className="size-4.5" />
+                  <Icon name={a.icon} className="icon-nudge size-4.5" />
                 </span>
                 <span>
                   <span className="block text-[0.9375rem] font-semibold text-heading">{a.title}</span>
@@ -162,14 +162,14 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mono-label mt-10">What every Blue Skye customer gets</p>
+          <p className="mono-label reveal mt-10">What every Blue Skye customer gets</p>
         </div>
       </section>
 
       {/* Statement */}
       <section aria-labelledby="statement-heading" className="py-24 sm:py-32">
         <div className="container-page">
-          <h2 id="statement-heading" className="statement reveal max-w-4xl">
+          <h2 id="statement-heading" className="statement reveal-blur max-w-4xl">
             One partner for your business essentials.{' '}
             <span className="text-muted">
               We help UK businesses save time and money on utilities, payments and connectivity — all from one friendly team.
@@ -181,10 +181,9 @@ export default function Home() {
       {/* Featured offer: copy left, devices right */}
       <section aria-labelledby="offer-heading" className="pb-16 sm:pb-20">
         <div className="container-page">
-          <div className="relative isolate grid items-center gap-10 overflow-clip rounded-(--radius-panel) bg-navy px-6 pt-12 text-white ring-1 ring-white/10 sm:px-12 lg:grid-cols-12 lg:py-12">
+          <div className="reveal-scale relative isolate grid items-center gap-10 overflow-clip rounded-(--radius-panel) bg-navy px-6 pt-12 text-white ring-1 ring-white/10 sm:px-12 lg:grid-cols-12 lg:py-12">
             <div aria-hidden="true" className="glow-drift absolute inset-0 -z-10 bg-[radial-gradient(50rem_26rem_at_100%_50%,rgb(0_173_241/0.28),transparent_60%)]" />
-            <GridBackdrop variant="product" />
-            <div className="reveal lg:col-span-7">
+            <div className="reveal-left lg:col-span-7">
               <p className="inline-flex items-center gap-2 rounded-full bg-sky-brand px-3 py-1 font-mono text-[0.6875rem] font-semibold tracking-[0.06em] text-navy-900 uppercase">
                 <Icon name="sparkle" className="size-3.5" strokeWidth={2.4} /> Card machine offer
               </p>
@@ -208,7 +207,7 @@ export default function Home() {
                 terms confirmed in your quote.
               </p>
             </div>
-            <div className="relative lg:col-span-5">
+            <div className="reveal-right relative lg:col-span-5">
               <div aria-hidden="true" className="absolute inset-x-8 bottom-4 -z-10 h-1/2 rounded-full bg-white/10 blur-2xl" />
               <div className="relative mx-auto aspect-[5/4] w-full max-w-lg">
                 <DeviceArt variant="countertop" className="float-y float-y-late absolute bottom-[2%] left-[-14%] w-[86%]" />
@@ -239,16 +238,16 @@ export default function Home() {
           />
           <div className="mt-16 space-y-20 sm:space-y-28">
             {primaryServices.map((s, i) => (
-              <article key={s.slug} aria-labelledby={`feature-${s.slug}`} className="reveal grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-2' : ''}`}>
-                  <div className="relative overflow-hidden rounded-(--radius-panel) ring-1 ring-line">
+              <article key={s.slug} aria-labelledby={`feature-${s.slug}`} className="group grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-2 reveal-right' : 'reveal-left'}`}>
+                  <div className="reveal-wipe img-zoom relative overflow-hidden rounded-(--radius-panel) ring-1 ring-line">
                     <StockImage image={s.image} aspect={4 / 3} sizes="(min-width: 1024px) 34rem, 100vw" maxWidth={1080} />
                     <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy-900/75 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur">
                       <Icon name={s.icon} className="size-3.5 text-sky-brand" /> {s.shortName}
                     </span>
                   </div>
                 </div>
-                <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-1' : ''}`}>
+                <div className={`reveal lg:col-span-6 ${i % 2 ? 'lg:order-1' : ''}`}>
                   <p className="eyebrow">
                     {i + 1}.0 {s.tagline}
                   </p>

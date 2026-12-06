@@ -5,7 +5,9 @@ import './app.css'
 import { CookieBanner } from './components/CookieBanner'
 import { consentBootScript } from './lib/consent'
 import { Footer } from './components/Footer'
+import { PageGrid } from './components/GridBackdrop'
 import { Header } from './components/Header'
+import { MotionController } from './components/MotionController'
 import { WhatsAppButton } from './components/WhatsAppButton'
 
 export const links: Route.LinksFunction = () => [
@@ -22,7 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <html lang="en-GB" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#040b16" />
         <meta name="format-detection" content="telephone=no" />
         <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
@@ -36,6 +38,7 @@ export function Layout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
+        <PageGrid />
         <Header />
         <main id="main" tabIndex={-1} className="focus:outline-none">
           {children}
@@ -43,6 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Footer />
         <WhatsAppButton />
         <CookieBanner />
+        <MotionController />
         <ScrollRestoration />
         <Scripts />
       </body>

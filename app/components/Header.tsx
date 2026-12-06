@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { primaryServices, secondaryServices, servicePath } from '../content/services'
 import { site } from '../content/site'
@@ -12,7 +12,7 @@ const navLinks = [
 ]
 
 const navItem = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex h-9 items-center rounded-full px-3 text-[0.875rem] font-medium transition-colors ${
+  `nav-underline inline-flex h-9 items-center rounded-full px-3 text-[0.875rem] font-medium transition-colors ${
     isActive ? 'text-heading' : 'text-muted hover:text-heading'
   }`
 
@@ -72,8 +72,9 @@ export function Header() {
                 {/* Services dropdown */}
                 <div
                   id="services-menu"
-                  hidden={!servicesOpen}
-                  className="absolute top-full left-1/2 mt-3 w-[40rem] -translate-x-1/2 rounded-2xl bg-card p-2 shadow-(--shadow-lift) ring-1 ring-line"
+                  data-open={servicesOpen || undefined}
+                  inert={!servicesOpen}
+                  className="menu-pop absolute top-full left-1/2 mt-3 w-[40rem] -translate-x-1/2 rounded-2xl bg-card p-2 shadow-(--shadow-lift) ring-1 ring-line"
                 >
                   <div className="grid grid-cols-[1.35fr_1fr] gap-2">
                     <div className="p-2">
@@ -83,7 +84,7 @@ export function Header() {
                           <li key={s.slug}>
                             <Link to={servicePath(s.slug)} className="group flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-surface">
                               <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface text-blue-brand ring-1 ring-line transition-colors group-hover:text-sky-brand group-hover:ring-sky-brand/40">
-                                <Icon name={s.icon} className="size-4.5" />
+                                <Icon name={s.icon} className="icon-nudge size-4.5" />
                               </span>
                               <span>
                                 <span className="block text-[0.875rem] font-medium text-heading">{s.shortName}</span>
@@ -137,16 +138,16 @@ export function Header() {
             <Icon name="phone" className="size-4" />
             {site.phone.display}
           </a>
-          <a href={`tel:${site.phone.tel}`} className="hidden size-10 place-items-center rounded-full text-heading hover:bg-surface sm:grid xl:hidden">
+          <a href={`tel:${site.phone.tel}`} className="hidden size-11 place-items-center rounded-full text-heading hover:bg-surface sm:grid xl:hidden">
             <Icon name="phone" className="size-4.5" />
             <span className="sr-only">Call us on {site.phone.display}</span>
           </a>
-          <Link to="/contact/request-a-quote" className="btn-primary min-h-9 px-3.5 text-[0.8125rem]">
+          <Link to="/contact/request-a-quote" className="btn-primary min-h-11 px-3.5 text-[0.8125rem] sm:min-h-9">
             Get a quote
           </Link>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full text-heading hover:bg-surface lg:hidden"
+            className="-mr-1.5 grid size-11 place-items-center rounded-full text-heading hover:bg-surface lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((o) => !o)}
@@ -158,12 +159,18 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!menuOpen} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-page lg:hidden">
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        data-open={menuOpen || undefined}
+        inert={!menuOpen}
+        className="menu-slide absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-line bg-page pb-[env(safe-area-inset-bottom)] shadow-(--shadow-lift) lg:hidden"
+      >
         <div className="container-page py-6">
           <p className="mono-label">Services</p>
           <ul className="mt-3">
-            {[...primaryServices, ...secondaryServices].map((s) => (
-              <li key={s.slug} className="border-b border-line">
+            {[...primaryServices, ...secondaryServices].map((s, i) => (
+              <li key={s.slug} className="menu-item border-b border-line" style={{ '--i': i } as CSSProperties}>
                 <NavLink to={servicePath(s.slug)} className="flex items-center gap-3 py-3.5 text-[0.9375rem] font-medium text-heading">
                   <Icon name={s.icon} className="size-4.5 text-blue-brand" />
                   {s.shortName}
@@ -172,15 +179,15 @@ export function Header() {
             ))}
           </ul>
           <ul className="mt-6">
-            {[{ to: '/services', label: 'All services' }, ...navLinks].map((l) => (
-              <li key={l.to}>
+            {[{ to: '/services', label: 'All services' }, ...navLinks].map((l, i) => (
+              <li key={l.to} className="menu-item" style={{ '--i': i + 8 } as CSSProperties}>
                 <NavLink to={l.to} end className="block py-2.5 text-2xl font-semibold tracking-[-0.02em] text-heading">
                   {l.label}
                 </NavLink>
               </li>
             ))}
           </ul>
-          <div className="mt-8">
+          <div className="menu-item mt-8 [--i:12]">
             <a href={`tel:${site.phone.tel}`} className="btn-outline btn-lg w-full">
               <Icon name="phone" className="size-4" /> {site.phone.display}
             </a>
