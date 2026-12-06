@@ -4,6 +4,7 @@ import { primaryServices, secondaryServices, servicePath } from '../content/serv
 import { site } from '../content/site'
 import { Icon } from './Icon'
 import { LogoOnDark } from './Logo'
+import { QuoteLabel } from './QuoteLabel'
 
 const navLinks = [
   { to: '/about', label: 'About' },
@@ -142,8 +143,9 @@ export function Header() {
             <Icon name="phone" className="size-4.5" />
             <span className="sr-only">Call us on {site.phone.display}</span>
           </a>
-          <Link to="/contact/request-a-quote" className="btn-primary min-h-11 px-3.5 text-[0.8125rem] sm:min-h-9">
-            Get a quote
+          <Link to="/contact/request-a-quote" className="btn-quote min-h-11 px-3.5 text-[0.8125rem] sm:min-h-9">
+            <QuoteLabel />
+            <Icon name="arrow" data-arrow className="hidden size-3.5 sm:block" />
           </Link>
           <button
             type="button"

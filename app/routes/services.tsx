@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
 import { QuoteSection } from '../components/QuickQuote'
+import { QuoteLabel } from '../components/QuoteLabel'
 import { Arrow, HowItWorks, PageHero, SectionHeading, ServiceCard } from '../components/Sections'
 import { primaryServices, secondaryServices, servicePath, services } from '../content/services'
 import { stock } from '../content/stockImages'
@@ -32,8 +33,9 @@ export default function Services() {
         image={stock.cardMachines}
         label="Seven services, one team"
       >
-        <Link to="/contact/request-a-quote" className="btn-primary">
-          Get a quote <Arrow />
+        <Link to="/contact/request-a-quote" className="btn-quote">
+          <QuoteLabel />
+          <Arrow />
         </Link>
         <Link to="/contact/book-an-appointment" className="btn-outline">
           Book a free call

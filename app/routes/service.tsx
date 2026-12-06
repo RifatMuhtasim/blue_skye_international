@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon'
 import { StockImage } from '../components/Images'
 import { ArtPanel, MachineCatalogue, type CatalogueTab } from '../components/MachineCatalogue'
 import { QuoteSection } from '../components/QuickQuote'
+import { QuoteLabel } from '../components/QuoteLabel'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { Arrow, CheckList, FaqAccordion, PageHero, SectionHeading, ServiceCard, StepTimeline } from '../components/Sections'
 import { getService, serviceNoun, services } from '../content/services'
@@ -284,8 +285,9 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         aside={heroAside}
         footer={catalogue ? <HeroStats tabs={catalogue.tabs} /> : <HighlightsRow items={service.highlights} />}
       >
-        <Link to={quoteUrl} className="btn-primary">
-          Get a quote <Arrow />
+        <Link to={quoteUrl} className="btn-quote">
+          <QuoteLabel />
+          <Arrow />
         </Link>
         <a href={`tel:${site.phone.tel}`} className="btn-outline">
           <Icon name="phone" className="size-4" /> {site.phone.display}
