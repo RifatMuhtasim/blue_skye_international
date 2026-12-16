@@ -71,15 +71,14 @@ export default function Home() {
   return (
     <>
       {/* Hero: the restaurant photo fills the background; headline left, quick quote right. */}
-      <section className="relative isolate overflow-clip bg-navy-900 text-white">
+      <section className="relative isolate flex min-h-[calc(100svh-4.0625rem)] flex-col justify-end overflow-clip bg-navy-900 text-white">
         <div className="absolute inset-0 -z-20">
           <StockImage image={stock.hero} aspect={HERO_ASPECT} sizes="100vw" priority quality={HERO_QUALITY} className="enter-zoom h-full w-full object-cover" />
         </div>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900 via-navy-900/85 to-navy-900/30" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/90 via-transparent to-navy-900/40" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/75 via-navy-900/30 to-transparent" />
         <GridBackdrop />
 
-        <div className="container-page grid gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-12 lg:items-end lg:pt-32 lg:pb-28">
+        <div className="container-page grid w-full gap-14 pt-16 pb-20 sm:pt-24 lg:grid-cols-12 lg:items-end lg:pt-48 lg:pb-24">
           <div className="lg:col-span-7">
             <p className="eyebrow-light enter">Business utilities · Payments · Connectivity</p>
             <h1 className="display-xl enter mt-7 [--enter:1]">
