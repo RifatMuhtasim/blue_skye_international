@@ -5,7 +5,7 @@ import { Placeholder } from '../components/Placeholder'
 import { Arrow, CtaBand, PageHero, SectionHeading } from '../components/Sections'
 import { servicePath, services } from '../content/services'
 import { SITE_URL, site, whatsappUrl } from '../content/site'
-import { stock, stockUrl } from '../content/stockImages'
+import { stock } from '../content/stockImages'
 import { team } from '../content/team'
 import { breadcrumbSchema, organizationSchema } from '../lib/schema'
 import { buildMeta } from '../lib/seo'
@@ -42,13 +42,13 @@ export const meta: Route.MetaFunction = () =>
     ],
   })
 
-// Must match the hero image below (aspect 4/3, quality 60, up to 1080px) so the preload is reused.
+// Preload the hero (LCP) image in the best format the browser supports.
 export const links: Route.LinksFunction = () => [
   {
     rel: 'preload',
     as: 'image',
     type: 'image/avif',
-    imageSrcSet: [480, 768, 1080].map((w) => `${stockUrl(stock.about.id, w, 'avif', 4 / 3, 60)} ${w}w`).join(', '),
+    imageSrcSet: stock.about.picture.sources.avif,
     imageSizes: '(min-width: 1024px) 47rem, 100vw',
     fetchPriority: 'high',
   },
@@ -161,7 +161,7 @@ export default function About() {
         aside={
           <>
             <div className="overflow-hidden rounded-(--radius-card) ring-1 ring-white/10">
-              <StockImage image={stock.about} aspect={4 / 3} sizes="(min-width: 1024px) 47rem, 100vw" priority maxWidth={1080} quality={60} className="enter-zoom" />
+              <StockImage image={stock.about} aspect={4 / 3} sizes="(min-width: 1024px) 47rem, 100vw" priority className="enter-zoom" />
             </div>
             <div className="enter absolute bottom-4 left-4 max-w-[16rem] rounded-(--radius-card) bg-card p-5 text-heading shadow-(--shadow-lift) ring-1 ring-line [--enter:5] sm:-left-2 lg:-left-6">
               <p className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.02em]">“One team for everything your business runs on.”</p>
