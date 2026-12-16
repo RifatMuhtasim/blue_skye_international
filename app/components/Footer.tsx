@@ -108,6 +108,7 @@ export function Footer() {
               site.socials.map((s) => (
                 <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
                   {s.name}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))
             ) : (
