@@ -33,8 +33,8 @@ export const site = {
   },
   // TODO(client): company registration number for the footer (brief §12 item 8).
   companyNumber: null as string | null,
-  // TODO(client): social media profile URLs (brief §12 item 7).
-  socials: [] as { name: string; url: string }[],
+  // TODO(client): add any other social media profile URLs (brief §12 item 7).
+  socials: [{ name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597047194953' }] as { name: string; url: string }[],
   hours: {
     display: 'Monday to Friday, 9:00am – 6:00pm',
     short: 'Mon–Fri 9am–6pm',

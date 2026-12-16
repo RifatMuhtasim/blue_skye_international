@@ -15,6 +15,7 @@
  *  - `portraitPosition`: portrait slots (aspect < 1), where far less width survives,
  *  - `mobilePosition`: phones (below the `sm` breakpoint), e.g. the full-height home hero.
  */
+import about from '../media/bsi_image/about.png?w=480;768;1080;1440&format=avif;webp;jpg&as=picture'
 import allBusiness from '../media/bsi_image/all_business.jpeg?w=480;768;1007&format=avif;webp;jpg&as=picture'
 import businessUtility from '../media/bsi_image/business_utility.jpeg?w=480;768;1080;1440&format=avif;webp;jpg&as=picture'
 import cardMachine from '../media/bsi_image/card_machine.jpeg?w=480;768;1080;1440&format=avif;webp;jpg&as=picture'
@@ -82,10 +83,10 @@ export const stock = {
     alt: 'A laptop and phone showing social media performance charts, with Facebook, Instagram, LinkedIn, YouTube, X and TikTok logos',
     position: '100% center',
   },
-  // TEMPORARY: no suitable Blue Skye photo yet for the About page hero.
   about: {
-    id: '1600880292203-757bb62b4baf',
-    alt: 'Two colleagues celebrating with a high five at a desk covered in paperwork',
+    picture: about,
+    alt: 'Four smiling colleagues gathered around a laptop on a desk in a bright, modern office',
+    position: 'center',
   },
   consultation: {
     picture: customerSupport,
