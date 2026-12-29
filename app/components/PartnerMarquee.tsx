@@ -1,6 +1,6 @@
 import { partners } from '../content/partners'
 
-/** Partner names sliding right to left in an endless loop. The second copy only exists to close the loop. */
+/** Partner logos sliding right to left in an endless loop. The second copy only exists to close the loop. */
 export function PartnerMarquee() {
   return (
     <section aria-labelledby="partners-heading" className="border-b border-line py-12 sm:py-14">
@@ -13,9 +13,18 @@ export function PartnerMarquee() {
         <div className="marquee-track">
           {[false, true].map((copy) => (
             <ul key={String(copy)} aria-hidden={copy || undefined} className={copy ? 'marquee-group marquee-copy' : 'marquee-group'}>
-              {partners.map((name) => (
-                <li key={name} className="text-[1.25rem] font-semibold tracking-[-0.02em] whitespace-nowrap text-muted transition-colors hover:text-heading">
-                  {name}
+              {partners.map((p) => (
+                <li key={p.name} className="flex h-14 shrink-0 items-center">
+                  <img
+                    src={`/partners/${p.file}`}
+                    alt={copy ? '' : p.name}
+                    width={p.width}
+                    height={p.height}
+                    style={{ width: p.width, height: p.height }}
+                    decoding="async"
+                    fetchPriority="low"
+                    className="max-w-none"
+                  />
                 </li>
               ))}
             </ul>
