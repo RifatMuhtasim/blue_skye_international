@@ -241,7 +241,7 @@ serif display font, or switch it to `font-display: optional`.
 - Prices appear only on the Card Machines and EPOS pages, from the client-supplied rate card (see “Card machine rates”).
 - No savings figures or “cheapest” claims. Copy uses general wording such as “competitive rates from trusted
   suppliers”.
-- No acquirer or partner names for card machines or EPOS. Hardware model names are shown on the price lists at the client’s request.
+- No acquirer or partner names for card machines or EPOS (exception: the home page “Partners in our team” strip, added at the client’s request). Hardware model names are shown on the price lists at the client’s request.
 - Every form has a required consent checkbox linking to the Privacy Policy.
 - The cookie banner offers equal Accept and Reject options. The site sets no optional cookies today. Load any future
   analytics only after `readConsent() === 'accepted'` (`app/components/CookieBanner.tsx`).
