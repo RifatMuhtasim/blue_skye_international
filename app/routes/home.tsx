@@ -3,6 +3,7 @@ import { DeviceArt } from '../components/DeviceArt'
 import { GridBackdrop } from '../components/GridBackdrop'
 import { ServiceSelect } from '../components/forms/ServiceSelect'
 import { Icon, type IconKey } from '../components/Icon'
+import { PartnerMarquee } from '../components/PartnerMarquee'
 import { StockImage } from '../components/Images'
 import {
   Arrow,
@@ -164,6 +165,8 @@ export default function Home() {
           <p className="mono-label reveal mt-10">What every Blue Skye customer gets</p>
         </div>
       </section>
+
+      <PartnerMarquee />
 
       {/* Statement */}
       <section aria-labelledby="statement-heading" className="py-24 sm:py-32">
