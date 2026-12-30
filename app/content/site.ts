@@ -44,5 +44,9 @@ export const site = {
   },
 } as const
 
+const { streetAddress, addressLocality, postalCode } = site.address
+/** One-line business address, or an empty string until the client supplies it. */
+export const addressLine = [streetAddress, addressLocality, postalCode].filter(Boolean).join(', ')
+
 export const whatsappUrl = (message: string = site.whatsapp.message) =>
   `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`

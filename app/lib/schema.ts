@@ -16,12 +16,27 @@ const contactPoints = [
   },
 ]
 
+/** Home page only: tells search engines the site name to show in results. */
+export function webSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: site.name,
+    alternateName: site.shortName,
+    url: `${SITE_URL}/`,
+    inLanguage: 'en-GB',
+    publisher: { '@id': ORG_ID },
+  }
+}
+
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': ORG_ID,
     name: site.name,
+    alternateName: site.shortName,
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     email: site.email,

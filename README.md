@@ -110,14 +110,15 @@ To add a page: create `app/routes/<name>.tsx` with a `meta` export that uses `bu
 
 ## Placeholders to replace
 
-Everything still waiting on the client is visibly marked on the site with a dashed amber **“✎ … to be supplied”**
-badge. In code, search for `TODO(client)`, `data-placeholder` or `<Placeholder`.
+Details still waiting on the client are **hidden from visitors** and appear automatically once they are filled in.
+`npm run check:seo` fails if a placeholder badge reaches a built page. The exception is the
+“Template — to be reviewed” notice on the legal pages, which stays visible until item 9 is done. In code, search for `TODO(client)`.
 
 | # | Item (brief §12) | Where to change it |
 | --- | --- | --- |
 | 1 | **A. H. Rahi’s photo** — `app/media/ah_rahi.png` is currently an exact copy of `shihab.png`, so a placeholder is shown | Replace the file, then restore the import in `app/content/team.ts` (instructions in the comment) |
-| 2 | **Business address** | `app/content/site.ts` → `address`, then remove the `<Placeholder>` in `app/components/Footer.tsx` and `app/routes/contact.tsx`. The LocalBusiness schema picks it up automatically. |
-| 3 | **Customer testimonials** | `app/content/testimonials.ts` — replace the entries and remove `placeholder: true` |
+| 2 | **Business address** | `app/content/site.ts` → `address`. The footer, Contact page, About page and LocalBusiness schema pick it up automatically. |
+| 3 | **Customer testimonials** | `app/content/testimonials.ts` — replace the entries and remove `placeholder: true`. The home page section stays hidden until then |
 | 4 | **Company registration number** | `app/content/site.ts` → `companyNumber` |
 | 5 | **Social media links** | `app/content/site.ts` → `socials` (also added to the Organization schema as `sameAs`) |
 | 6 | **Brand fonts** | Put the `.woff2` files in `public/fonts/`, then update `@font-face`, `--font-sans` / `--font-display` in `app/app.css` and the preloads in `app/root.tsx`. Plus Jakarta Sans is used until then. |
@@ -185,7 +186,9 @@ the partner rate card *UK ASIA Merchant Solutions.pdf*, supplied 30 November 202
 - Every page has one `<h1>`, a unique title (≤60 characters), a meta description (≤155 characters), a canonical URL,
   Open Graph and Twitter tags. `buildMeta()` stops the build if a title or description is too long, and
   `npm run check:seo` re-checks the built HTML.
-- JSON-LD: Organization and LocalBusiness (with opening hours) on Home and Contact, Service on every service page,
+- Each page targets one main keyword. The research, the keyword map and the terms deliberately avoided are in
+  `SEO_KEYWORDS.md`; `npm run check:seo` checks the main keyword is in the title, H1 and description.
+- JSON-LD: WebSite (site name) on Home, Organization and LocalBusiness (with opening hours) on Home and Contact, Service on every service page,
   FAQPage on the FAQ and service pages, and BreadcrumbList on all inner pages.
 - `sitemap.xml` is generated on every build from `app/content/paths.ts`. `robots.txt` points to it.
 - UK English, `lang="en-GB"`, and the same name, phone and email everywhere (footer, contact page and schema).
@@ -220,8 +223,8 @@ serif display font, or switch it to `font-display: optional`.
   headline and quick quote, service photos alternating sides on the home page.
 - **Service pages** (`app/routes/service.tsx`): hero with the photo (or drawn devices) on the right and a
   highlights or price row, a sticky "On this page" menu (`SectionNav`), then Overview → What we offer (2×2 grid) →
-  Benefits (photo left) → How it works → Buying guide → FAQs → quick quote → related services. Each section's
-  content lives in `app/content/services.ts` (`tagline`, `highlights`, `options`, `steps`, `considerations`, `faqs`).
+  Benefits (photo left) → By business type → How it works → Buying guide → FAQs → quick quote → related services. Each section's
+  content lives in `app/content/services.ts` (`tagline`, `highlights`, `options`, `sectors`, `steps`, `considerations`, `faqs`).
 - **Blueprint grid** (`app/components/GridBackdrop.tsx`): hero and call-to-action surfaces carry a fine sky-blue
   grid that fades out from a focal point, with light pulses running along the grid lines and a few glowing
   intersections. Content sections stay clean. Pick a preset per surface: `hero`, `photo`, `band`, `panel`,

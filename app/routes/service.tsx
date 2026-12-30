@@ -58,6 +58,7 @@ const BASE_SECTIONS: SectionLink[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'options', label: 'What we offer' },
   { id: 'benefits', label: 'Benefits' },
+  { id: 'sectors', label: 'By business type' },
   { id: 'process', label: 'How it works' },
   { id: 'guide', label: 'Buying guide' },
   { id: 'faqs', label: 'FAQs' },
@@ -68,7 +69,7 @@ const CATALOGUE: Record<string, { tabs: CatalogueTab[]; label: string; title: st
   'card-machines': {
     tabs: ['terminals', 'epos', 'online'],
     label: 'Machines & prices',
-    title: 'Card machines',
+    title: 'Card machine rental',
     intro: 'Compare our card terminals, smart POS bundles and online payment plans — with every rental, rate and fee shown up front.',
   },
   'epos-systems': {
@@ -93,6 +94,8 @@ const sectionsFor = (slug: string) =>
       : CATALOGUE[slug]
         ? [...BASE_SECTIONS.slice(0, 2), { id: 'machines', label: CATALOGUE[slug].label }, ...BASE_SECTIONS.slice(2)]
         : BASE_SECTIONS)
+
+const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 // Sections sit on one canvas separated by hairlines; the first one follows the sticky menu's own rule.
 // The negative scroll margin lands menu jumps on the content, not on the section's empty top padding.
@@ -193,7 +196,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           eyebrow="What we offer"
           title={
             <>
-              What we can <em>arrange for you</em>
+              {sentenceCase(service.keyphrase)} options <em>we can arrange</em>
             </>
           }
           intro="Every business is different, so we recommend the options that fit how you work — never a one-size-fits-all package."
@@ -326,7 +329,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             <div className="reveal">
               <p className="eyebrow">Benefits</p>
               <h2 id="benefits-heading" className="display-md reveal-blur mt-6">
-                Why choose Blue Skye for <em>{name}</em>
+                Why choose Blue Skye for <em>{service.keyphrase}</em>
               </h2>
             </div>
             <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
@@ -339,6 +342,38 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* By business type: the advice customers search for ("EPOS system for takeaway"), with links to related services */}
+      <section id="sectors" aria-labelledby="sectors-heading" className={section()}>
+        <div className="container-page">
+          <SectionHeading
+            id="sectors-heading"
+            eyebrow="By business type"
+            title={
+              <>
+                {sentenceCase(service.keyphrase)} for <em>your type of business</em>
+              </>
+            }
+            intro="What works for a busy restaurant may not suit a corner shop. Here’s what matters most for businesses like yours."
+          />
+          <ul className="mt-14 grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2">
+            {service.sectors.map((s) => (
+              <li key={s.title} className="reveal-scale group flex flex-col bg-page p-6 sm:p-8">
+                <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+                  <Icon name={s.icon} className="icon-nudge size-4.5" />
+                </span>
+                <h3 className="mt-6 text-[1.0625rem] font-semibold">{s.title}</h3>
+                <p className="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
+                {s.link && (
+                  <Link to={s.link.to} className="link-arrow mt-5 self-start text-[0.875rem]">
+                    {s.link.label} <Arrow className="size-3.5" />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -364,7 +399,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           <div className="reveal">
             <p className="eyebrow">Buying guide</p>
             <h2 id="guide-heading" className="display-md reveal-blur mt-6">
-              What to consider when <em>choosing</em>
+              {service.guideTitle}
             </h2>
             <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
               Plain-English guidance on the things that matter most, so you can compare options with confidence.
@@ -393,7 +428,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           <div className="reveal">
             <p className="eyebrow">FAQs</p>
             <h2 id="service-faq-heading" className="display-md reveal-blur mt-6">
-              Questions, <em>answered</em>
+              {sentenceCase(service.keyphrase)} <em>questions, answered</em>
             </h2>
             <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
               Can’t find your answer? See our{' '}

@@ -26,8 +26,8 @@ export default function Booking() {
   return (
     <>
       <PageHero
-        title={<>Book a <em className="text-sky-brand">free consultation</em></>}
-        intro="Choose a time for a phone or video call with our team. We’ll talk through your business, answer your questions and explain your options."
+        title={<>Book a <em className="text-sky-brand">free business consultation</em></>}
+        intro="Choose a time for a phone or video call with our team. We’ll talk through your energy, card payments, phones and broadband, answer your questions and explain your options."
         crumbs={crumbs}
         image={stock.consultation}
       />

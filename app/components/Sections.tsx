@@ -9,7 +9,6 @@ import type { Crumb } from '../lib/schema'
 import { Breadcrumbs } from './Breadcrumbs'
 import { Icon } from './Icon'
 import { StockImage } from './Images'
-import { Placeholder } from './Placeholder'
 
 export const Arrow = ({ className = 'size-4' }: { className?: string }) => <Icon name="arrow" data-arrow className={className} />
 
@@ -228,11 +227,11 @@ export function WhyChooseUs() {
 }
 
 const audiences = [
-  { title: 'Restaurants', text: 'Indian, Turkish, Italian, Chinese and more', image: stock.restaurants },
-  { title: 'Takeaways', text: 'Busy counters, phone orders and deliveries', image: stock.takeaways },
-  { title: 'Pizza & kebab shops', text: 'Ovens, grills and late-night hours', image: stock.pizzaKebab },
-  { title: 'Supermarkets', text: 'Chillers, tills and convenience stores', image: stock.supermarkets },
-  { title: 'All UK businesses', text: 'Offices, salons, workshops and shops', image: stock.allBusinesses },
+  { title: 'Restaurants', text: 'Energy, card machines and EPOS for Indian, Turkish, Italian, Chinese and more', image: stock.restaurants },
+  { title: 'Takeaways', text: 'Phone lines, tills and card machines for collections and deliveries', image: stock.takeaways },
+  { title: 'Pizza & kebab shops', text: 'Gas and electricity contracts for ovens, grills and late-night hours', image: stock.pizzaKebab },
+  { title: 'Supermarkets', text: 'Electricity, EPOS and card payments for convenience stores too', image: stock.supermarkets },
+  { title: 'All UK businesses', text: 'Utilities and broadband for offices, salons, workshops and shops', image: stock.allBusinesses },
 ]
 
 export function WhoWeHelp() {
@@ -322,12 +321,15 @@ export function HowItWorks() {
 
 /* Quote cards alternate between three fills, like printed cards laid on the page. */
 const quoteCards = [
-  { card: 'bg-heading text-navy-900', meta: 'text-navy-900/70', tone: 'light' as const },
-  { card: 'bg-sky-brand text-navy-900', meta: 'text-navy-900/80', tone: 'light' as const },
-  { card: 'card-glow bg-card text-heading ring-1 ring-line', meta: 'text-muted', tone: 'dark' as const },
+  { card: 'bg-heading text-navy-900', meta: 'text-navy-900/70' },
+  { card: 'bg-sky-brand text-navy-900', meta: 'text-navy-900/80' },
+  { card: 'card-glow bg-card text-heading ring-1 ring-line', meta: 'text-muted' },
 ]
 
 export function Testimonials() {
+  // Hidden until the client supplies real, verifiable quotes: sample cards must never look like reviews.
+  const quotes = testimonials.filter((t) => !t.placeholder)
+  if (!quotes.length) return null
   return (
     <section aria-labelledby="testimonials-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page">
@@ -341,13 +343,12 @@ export function Testimonials() {
           }
         />
         <ul className="mt-14 grid gap-3 md:grid-cols-3">
-          {testimonials.map((t, i) => {
+          {quotes.map((t, i) => {
             const style = quoteCards[i % quoteCards.length]
             return (
               <li
                 key={i}
                 className={`reveal-scale lift flex min-h-[19rem] flex-col justify-between rounded-(--radius-card) p-7 sm:p-8 ${style.card}`}
-                data-placeholder={t.placeholder ? 'client-content' : undefined}
               >
                 <blockquote className="text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
                   <p>“{t.quote}”</p>
@@ -357,7 +358,6 @@ export function Testimonials() {
                     <p className="text-[0.875rem] font-semibold">{t.name}</p>
                     <p className={`text-[0.8125rem] ${style.meta}`}>{t.business}</p>
                   </div>
-                  {t.placeholder && <Placeholder tone={style.tone}>Sample</Placeholder>}
                 </div>
               </li>
             )

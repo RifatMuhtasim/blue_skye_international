@@ -1,8 +1,7 @@
 import { Link } from 'react-router'
 import { primaryServices, secondaryServices, servicePath } from '../content/services'
-import { site, whatsappUrl } from '../content/site'
+import { addressLine, site, whatsappUrl } from '../content/site'
 import { LogoOnDark } from './Logo'
-import { Placeholder } from './Placeholder'
 
 // Evaluated once per build/page load so prerendered and hydrated output match.
 const year = new Date().getFullYear()
@@ -47,9 +46,7 @@ export function Footer() {
           {/* NAP block — must match the LocalBusiness schema exactly. */}
           <address className="mt-6 space-y-1.5 text-[0.875rem] text-muted not-italic">
             <p className="font-medium text-heading">{site.name}</p>
-            <p>
-              <Placeholder>Business address to be supplied</Placeholder>
-            </p>
+            {addressLine && <p>{addressLine}</p>}
             <p>
               <a href={`tel:${site.phone.tel}`} className="transition-colors hover:text-heading max-sm:inline-block max-sm:py-3">
                 T. {site.phone.display}
@@ -99,21 +96,13 @@ export function Footer() {
             <span>
               © {year} {site.name}
             </span>
-            {site.companyNumber ? (
-              <span>Registered in England and Wales, company number {site.companyNumber}.</span>
-            ) : (
-              <Placeholder>Company registration number to be supplied</Placeholder>
-            )}
-            {site.socials.length > 0 ? (
-              site.socials.map((s) => (
-                <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
-                  {s.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))
-            ) : (
-              <Placeholder>Social media links to be supplied</Placeholder>
-            )}
+            {site.companyNumber && <span>Registered in England and Wales, company number {site.companyNumber}.</span>}
+            {site.socials.map((s) => (
+              <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
+                {s.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {[

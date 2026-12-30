@@ -28,6 +28,12 @@ export type Service = {
   faqs: Faq[]
   /** Short label line shown above the hero heading. */
   tagline: string
+  /** The phrase customers search for, for use mid-heading (see SEO_KEYWORDS.md). */
+  keyphrase: string
+  /** Buying-guide heading. */
+  guideTitle: string
+  /** Advice for each type of business, targeting specific searches such as "EPOS system for takeaway". */
+  sectors: { icon: IconKey; title: string; text: string; link?: { to: string; label: string } }[]
   /** Three short selling points shown in the hero. */
   highlights: string[]
   /** What we can arrange — product/option cards. */
@@ -47,14 +53,14 @@ export const services: Service[] = [
     primary: true,
     icon: 'bolt',
     image: stock.utilities,
-    seoTitle: 'Business Energy UK – Gas, Electricity & Water | Blue Skye',
+    seoTitle: 'Business Energy for Restaurants & Takeaways | Blue Skye',
     seoDescription:
-      'Compare business gas, electricity and water contracts from trusted UK suppliers. Tell us about your business and we’ll email you a tailored quote.',
-    h1: 'Business energy and water, made simple',
-    summary: 'Compare and switch to competitive gas, electricity and water contracts for your business.',
+      'Compare business gas, electricity and water contracts for UK restaurants, takeaways and shops. Clear rates, switching handled and a free tailored quote.',
+    h1: 'Business energy for restaurants, takeaways and shops',
+    summary: 'Compare business gas, electricity and water contracts from trusted UK suppliers, and let us handle the switch.',
     intro: [
-      'Energy and water are some of the biggest bills a business pays, and the contracts can be confusing. We compare business gas, electricity and water options from trusted UK suppliers and explain them in plain English, so you can choose with confidence.',
-      'Whether your contract is coming to an end, you’ve been moved onto out-of-contract rates, or you simply want a second opinion, our friendly UK team will look at your usage and find options that suit how your business really runs.',
+      'Energy and water are some of the biggest bills a restaurant, takeaway or shop pays, and the contracts can be confusing. We compare business gas, business electricity and business water quotes from trusted UK suppliers and explain them in plain English, so you can choose with confidence.',
+      'Whether you need a business energy renewal quote, you’ve been moved onto out-of-contract rates, or you simply want a second opinion, our friendly UK team will look at your usage and find options that suit how your business really runs.',
     ],
     benefits: [
       { title: 'Competitive rates', text: 'We search contracts from trusted suppliers to find competitive options for your usage and budget.' },
@@ -89,8 +95,28 @@ export const services: Service[] = [
         question: "Do you work with business water as well as energy?",
         answer: "Yes. We can help with business water and wastewater alongside your gas and electricity, so all your utilities are reviewed together.",
       },
+      {
+        question: "What are out-of-contract energy rates?",
+        answer: "They are the default rates a supplier charges when your fixed contract has ended and you haven’t agreed a new one. They are usually higher than contracted rates, so it’s worth reviewing your options before your end date.",
+      },
+      {
+        question: "Is there a price cap on business energy?",
+        answer: "No. Ofgem’s energy price cap covers homes, not business contracts. That makes it more important to compare unit rates, standing charges and contract length before you sign.",
+      },
+      {
+        question: "Can my business switch water supplier?",
+        answer: "Most businesses in England can choose which company bills them for water and wastewater, and Scotland has an open market too. In Wales, only very large users can switch. Send us your postcode and a recent bill and we’ll tell you what’s possible.",
+      },
     ],
     tagline: "Gas · Electricity · Water",
+    keyphrase: "business energy",
+    guideTitle: "How to compare business energy contracts",
+    sectors: [
+      { icon: "store", title: "Business energy for restaurants", text: "Kitchens use gas for cooking and hot water, and electricity for refrigeration, extraction and lighting. We look at both alongside your opening hours, so your contract fits the way your restaurant trades.", link: { to: "/services/change-of-tenancy", label: "Taking over a restaurant?" } },
+      { icon: "flame", title: "Business energy for takeaways, pizza and kebab shops", text: "Ovens, fryers and grills work hardest in the evening. We check how each contract prices the hours you’re busiest, and explain the unit rate and standing charge together.", link: { to: "/services/epos-systems", label: "See takeaway EPOS systems" } },
+      { icon: "layers", title: "Business electricity for convenience stores and supermarkets", text: "Fridges and freezers run day and night, so electricity is often the bigger bill. We compare business electricity contracts against your real usage, for one shop or several." },
+      { icon: "users", title: "Business energy for cafés, salons and offices", text: "If you use less energy, the daily standing charge makes up more of your bill. We help you compare the total yearly cost, not just the headline unit rate." },
+    ],
     highlights: ["Contracts from trusted UK suppliers", "Every rate and charge explained clearly", "We handle the switch and paperwork"],
     options: [
       { icon: "bolt", title: "Business electricity", text: "Fixed and flexible electricity contracts for shops, kitchens, offices and multi-site businesses." },
@@ -118,13 +144,13 @@ export const services: Service[] = [
     primary: true,
     icon: 'key',
     image: stock.tenancy,
-    seoTitle: 'Change of Tenancy Business Utilities | Blue Skye',
+    seoTitle: 'Business Change of Tenancy: Gas & Electricity | Blue Skye',
     seoDescription:
-      'Moving into new business premises? We set up or transfer your gas, electricity, water and broadband so you can open on time. Get a free quote today.',
-    h1: 'Change of tenancy, sorted for you',
-    summary: 'Set up or transfer utilities when you move into or take over business premises.',
+      'Moving into business premises? We handle your change of tenancy for gas, electricity and water, and help you avoid costly deemed rates. Free quote.',
+    h1: 'Business change of tenancy, sorted for you',
+    summary: 'We set up or transfer the gas, electricity and water when you move into or take over business premises.',
     intro: [
-      'Taking on a new shop, restaurant or office is exciting, but sorting out the utilities can slow you down. A change of tenancy means telling the suppliers that a new business is now responsible for the premises, taking meter readings and putting the right contracts in place.',
+      'Taking over a shop, restaurant or office is exciting, but sorting out the utilities can slow you down. A business change of tenancy (also called a change of occupier) means telling the gas, electricity and water suppliers that a new business is now responsible for the premises, giving them meter readings and putting the right contracts in place.',
       'We take care of it from start to finish. We’ll identify the current suppliers, register your business as the new occupier and help you avoid being left on costly deemed or out-of-contract rates — so you can focus on opening your doors.',
     ],
     benefits: [
@@ -160,8 +186,28 @@ export const services: Service[] = [
         question: "Can you help if I’ve already moved in?",
         answer: "Yes. Get in touch as soon as you can and we’ll register you with the suppliers and help you get onto a suitable contract.",
       },
+      {
+        question: "What documents do I need for a business change of tenancy?",
+        answer: "Suppliers usually ask for proof that you’ve taken over the premises, such as a tenancy or lease agreement, property sale documents or title deeds, along with the date you moved in and your meter readings.",
+      },
+      {
+        question: "What is a deemed contract?",
+        answer: "If you use gas or electricity at new premises without agreeing a contract, the current supplier puts you on a deemed contract. Deemed rates can cost a lot more than an agreed tariff, so arrange a contract as soon as you can.",
+      },
+      {
+        question: "Do I have to stay with the previous tenant’s supplier?",
+        answer: "No. You need to tell the current supplier that you’ve moved in, but you can then agree a contract with them or move to a different supplier.",
+      },
     ],
     tagline: "Moving premises · Taking over a business",
+    keyphrase: "change of tenancy",
+    guideTitle: "What to know before a business change of tenancy",
+    sectors: [
+      { icon: "store", title: "Taking over a restaurant or takeaway", text: "Before you get the keys, find out who supplies the gas, electricity and water, and whether the supply suits your kitchen equipment. We contact the suppliers and arrange contracts from your start date.", link: { to: "/services/business-utilities", label: "Compare restaurant energy" } },
+      { icon: "key", title: "Taking over a shop or convenience store", text: "Fridges and freezers start using electricity from day one. Photograph the meters on the day you take over, so your first bill starts from the right reading." },
+      { icon: "truck", title: "Moving your business to new premises", text: "You’ll need to close the account at your old address as well as open one at the new address. We help you manage both, with final and opening meter readings.", link: { to: "/services/telephone-broadband", label: "Move your phone and broadband" } },
+      { icon: "file", title: "Landlords and managing agents", text: "When a unit is empty between tenants, the utility bills usually become your responsibility. We help you record the changeover dates and readings clearly." },
+    ],
     highlights: ["Suppliers identified and notified for you", "Help avoiding costly default rates", "Utilities, phone and broadband in one plan"],
     options: [
       { icon: "key", title: "New occupier set-up", text: "We register your business as the new occupier with the current gas, electricity and water suppliers." },
@@ -189,14 +235,14 @@ export const services: Service[] = [
     primary: true,
     icon: 'card',
     image: stock.cardMachines,
-    seoTitle: 'Card Machines for Restaurants & Takeaways | Blue Skye',
+    seoTitle: 'Card Machine Rental for Restaurants & Takeaways | Blue Skye',
     seoDescription:
-      'Countertop, portable and mobile card machines for UK restaurants, takeaways and shops. Accept contactless, chip and PIN and mobile payments. Get a quote.',
-    h1: 'Card machines that keep the queue moving',
-    summary: 'Card payment terminals for the counter, the table and the delivery door.',
+      'Rent a countertop, portable or mobile card machine for your UK restaurant, takeaway or shop. Compare monthly rental, card rates and fees side by side.',
+    h1: 'Card machines for restaurants, takeaways and shops',
+    summary: 'Card machine rental for the counter, the table and the delivery door, with every rate and fee shown up front.',
     intro: [
-      'Customers expect to pay by card, phone or watch — wherever they are. We help you choose card machines that suit how you serve, from a countertop terminal at the till to portable machines for table service and mobile machines for deliveries.',
-      'We’ll talk you through transaction fees, contract terms and settlement times in plain English, and recommend a set-up that fits your business rather than a one-size-fits-all package.',
+      'Customers expect to pay by card, phone or watch, wherever they are. We help you choose the right card machine (also called a PDQ machine or card terminal) for how you serve, from a countertop card machine at the till to portable machines for table service and mobile machines for delivery drivers.',
+      'We’ll talk you through transaction fees, contract terms and settlement times in plain English, and recommend a card machine rental plan that fits your business rather than a one-size-fits-all package.',
     ],
     benefits: [
       { title: 'Every way to pay', text: 'Accept contactless, chip and PIN, and mobile wallet payments.' },
@@ -218,9 +264,9 @@ export const services: Service[] = [
           'Countertop machines suit a fixed till, portable machines connect over Wi-Fi for table service, and mobile machines use a SIM for deliveries and events. We’ll recommend the right mix for you.',
       },
       {
-        question: 'Can I keep my current card machine provider while switching utilities?',
+        question: 'How much does card machine rental cost?',
         answer:
-          'Yes. Every service is separate, so you can choose only the ones you need. We’re happy to review your card machine set-up too, but there’s no obligation.',
+          'You normally pay a monthly rental, a percentage of each transaction and, on some plans, an authorisation fee or a monthly service charge. Introductory rentals can rise later in the contract, so compare the total cost. Our price list on this page shows every rental, rate and fee.',
       },
       {
         question: 'How quickly can I get a card machine?',
@@ -231,13 +277,29 @@ export const services: Service[] = [
         question: "Do card machines work with my EPOS system?",
         answer: "Many card machines can link to an EPOS system so totals are sent across automatically. Tell us which till you use and we’ll check compatibility.",
       },
+      {
+        question: "What is a PDQ machine?",
+        answer: "PDQ is another name for a card machine or card payment terminal. It stands for “process data quickly”. PDQ machine, card terminal and chip and PIN machine all mean the same thing.",
+      },
+      {
+        question: "What is the best card machine for a takeaway?",
+        answer: "Most takeaways need a countertop card machine for collections and a mobile one with a SIM for delivery drivers. If you also take phone orders, pay by link lets customers pay before the food leaves the shop.",
+      },
     ],
     tagline: "Countertop · Portable · Mobile",
+    keyphrase: "card machines",
+    guideTitle: "How to compare card machine rental",
+    sectors: [
+      { icon: "contactless", title: "Card machines for restaurants", text: "Portable card machines let guests pay at the table by contactless, chip and PIN or phone, so staff spend less time walking to the till.", link: { to: "/services/epos-systems", label: "See restaurant EPOS systems" } },
+      { icon: "truck", title: "Card machines for takeaways and delivery drivers", text: "Use a countertop machine for collections and a mobile card machine with its own data connection for payments at the customer’s door.", link: { to: "/services/epos-systems", label: "See takeaway EPOS systems" } },
+      { icon: "till", title: "Card machines for shops and convenience stores", text: "A countertop card machine keeps the queue moving at a fixed till. Linking it to your EPOS sends the total across, so staff don’t have to key it in." },
+      { icon: "phone", title: "Card payments for phone and online orders", text: "Pay by link and online checkout let customers pay before you prepare the order, by text, email or WhatsApp.", link: { to: "/services/website-design", label: "See website design" } },
+    ],
     highlights: ["Contactless, chip and PIN and mobile wallets", "Options for counters, tables and deliveries", "Fees and contract terms explained up front"],
     options: [
-      { icon: "till", title: "Countertop terminals", text: "A dependable card machine for a fixed till, connected by broadband or phone line." },
-      { icon: "contactless", title: "Portable terminals", text: "Wi-Fi card machines for taking payment at the table — ideal for restaurants and cafés." },
-      { icon: "truck", title: "Mobile terminals", text: "SIM-enabled card machines for doorstep deliveries, markets and events." },
+      { icon: "till", title: "Countertop card machines", text: "A dependable countertop card machine for a fixed till, connected to your broadband." },
+      { icon: "contactless", title: "Portable card machines", text: "Wi-Fi card machines for taking payment at the table — ideal for restaurants and cafés." },
+      { icon: "truck", title: "Mobile card machines", text: "SIM-enabled card machines for doorstep deliveries, markets and events." },
       { icon: "tablet", title: "EPOS-linked payments", text: "Card machines that connect to your till system, so the amount is sent across automatically." },
     ],
     steps: [
@@ -260,14 +322,14 @@ export const services: Service[] = [
     primary: true,
     icon: 'wifi',
     image: stock.broadband,
-    seoTitle: 'Business Broadband & Phone Lines UK | Blue Skye',
+    seoTitle: 'Business Broadband & VoIP Phone Lines UK | Blue Skye',
     seoDescription:
-      'Reliable business broadband and phone lines for UK restaurants, shops and offices. Fibre and VoIP options explained simply. Request a free quote today.',
-    h1: 'Business broadband and phones you can rely on',
-    summary: 'Reliable business phone lines and fast internet to keep orders and payments flowing.',
+      'Business broadband and phone lines for UK restaurants, takeaways and shops. Get ready for the PSTN switch-off and keep your number. Free quote.',
+    h1: 'Business broadband and phone lines you can rely on',
+    summary: 'Business fibre broadband and digital phone lines that keep orders, bookings and card payments flowing.',
     intro: [
       'When your internet drops, so do online orders, card payments and phone bookings. We help you find business broadband and phone services that match your premises, your opening hours and the way you work.',
-      'With the UK’s switch from traditional landlines to digital phone lines, now is a good time to review your set-up. We’ll explain your options — from fibre broadband to internet-based (VoIP) phones — without the jargon.',
+      'The UK’s old analogue phone network (the PSTN) is being retired, with an industry deadline of January 2027. If your phones, alarm or card machine still use a traditional landline, now is the time to act. We’ll explain your options, from business fibre broadband to internet-based (VoIP) phones, without the jargon.',
     ],
     benefits: [
       { title: 'Business-grade connections', text: 'Broadband options chosen for reliability, not just headline speeds.' },
@@ -302,8 +364,24 @@ export const services: Service[] = [
         question: "Will my card machine work with my new broadband?",
         answer: "Countertop and portable card machines often rely on your broadband or Wi-Fi. We take your card machines into account when recommending a connection.",
       },
+      {
+        question: "When is the PSTN switch-off?",
+        answer: "The telecoms industry’s deadline for retiring the analogue phone network, the PSTN, is January 2027. Your provider sets the exact date for your line, so contact them, or ask us to review your options, as early as you can.",
+      },
+      {
+        question: "What does the landline switch-off mean for my business?",
+        answer: "Phone calls move from the old copper network to your broadband connection. As well as phones, check alarms, card machines, door entry systems and fax machines that use your landline, as some may need upgrading.",
+      },
     ],
     tagline: "Fibre broadband · Business phone lines · VoIP",
+    keyphrase: "business broadband",
+    guideTitle: "How to compare business broadband and phone deals",
+    sectors: [
+      { icon: "store", title: "Broadband for restaurants and cafés", text: "Bookings, card payments, music and guest Wi-Fi all share one connection. We help you choose a service that copes at your busiest times and keep guest Wi-Fi separate from your payments.", link: { to: "/services/card-machines", label: "See card machines for restaurants" } },
+      { icon: "phone", title: "Broadband and phone lines for takeaways", text: "Missed calls are missed orders. We look at your phone line and broadband together, so phone orders, online orders and your card machine all keep working." },
+      { icon: "till", title: "Broadband for shops and convenience stores", text: "Your EPOS, card machine, alarm and CCTV may all rely on your connection. We check what’s plugged into your line before you change anything.", link: { to: "/services/epos-systems", label: "See retail EPOS systems" } },
+      { icon: "headset", title: "VoIP for small businesses and offices", text: "VoIP phones work over your broadband, so you can answer business calls at your desk or on your mobile, and usually keep your existing number." },
+    ],
     highlights: ["Connections chosen for reliability", "Help moving to digital phone lines", "Keep your existing number where possible"],
     options: [
       { icon: "router", title: "Business fibre broadband", text: "Fast, reliable broadband for orders, card payments, music and guest Wi-Fi." },
@@ -319,7 +397,7 @@ export const services: Service[] = [
     considerations: [
       { title: "Availability at your address", text: "Broadband speeds and technologies vary by location. We check what your premises can actually receive before recommending anything." },
       { title: "Reliability and support", text: "For a business, a dependable connection and responsive support matter as much as headline speed. We look at both." },
-      { title: "The digital phone switchover", text: "Traditional copper phone lines are being retired across the UK. Moving to a digital or VoIP service now avoids disruption later." },
+      { title: "The PSTN switch-off", text: "The analogue phone network (PSTN) is being retired, with an industry deadline of January 2027. Check everything plugged into your landline, including alarms, card machines, door entry and fax machines, because older equipment may need replacing or an adaptor." },
       { title: "Keeping your number", text: "Your phone number is part of your business. Number porting usually lets you keep it when you change provider." },
     ],
     related: ['card-machines', 'epos-systems', 'business-utilities'],
@@ -331,13 +409,13 @@ export const services: Service[] = [
     primary: false,
     icon: 'till',
     image: stock.epos,
-    seoTitle: 'EPOS for Takeaways & Restaurants | Blue Skye',
+    seoTitle: 'EPOS Systems for Takeaways & Restaurants | Blue Skye',
     seoDescription:
-      'Easy-to-use EPOS systems for UK takeaways, restaurants and retail. Take orders, manage stock and see your sales in one place. Request a tailored quote.',
-    h1: 'EPOS systems built for busy counters',
-    summary: 'Point-of-sale systems for restaurants, takeaways and retail.',
+      'EPOS and till systems for UK takeaways, restaurants and shops. Compare packages with card machines, kitchen printing and stock control, priced clearly.',
+    h1: 'EPOS systems for takeaways, restaurants and shops',
+    summary: 'Touchscreen till systems that take orders, link to your card machine and track your sales and stock.',
     intro: [
-      'A good EPOS (electronic point of sale) system does much more than ring up sales. It can send orders straight to the kitchen, track stock, manage staff and show you which items sell best.',
+      'A good EPOS (electronic point of sale) system does much more than a basic till. It can send orders straight to the kitchen, track stock, manage staff and show you which items sell best.',
       'We’ll help you choose an EPOS set-up that suits your menu or product range, connects with your card machines and is simple enough for every member of staff to use on a busy Friday night.',
     ],
     benefits: [
@@ -358,8 +436,28 @@ export const services: Service[] = [
         question: 'Is EPOS only for large businesses?',
         answer: 'Not at all. There are simple, affordable set-ups for single-till takeaways and small shops.',
       },
+      {
+        question: "How much does an EPOS system cost?",
+        answer: "Most EPOS packages combine a monthly rental with card transaction fees, and some add a one-off set-up fee. The price depends on the hardware, the software and the contract length. You can compare our packages, with their fees, on this page.",
+      },
+      {
+        question: "What is the difference between a till and an EPOS system?",
+        answer: "A basic till records sales and holds cash. An EPOS system also manages your menu or products, tracks stock, sends orders to the kitchen, connects to your card machine and reports on what sells.",
+      },
+      {
+        question: "What should a takeaway EPOS system include?",
+        answer: "Look for fast order entry, a kitchen printer or screen, a linked card machine and clear sales reports. If you use delivery platforms, ask whether their orders can appear on the same screen.",
+      },
     ],
     tagline: "Restaurants · Takeaways · Retail",
+    keyphrase: "EPOS systems",
+    guideTitle: "How to compare EPOS systems",
+    sectors: [
+      { icon: "store", title: "EPOS systems for restaurants", text: "Take orders at the table, send them straight to the kitchen and settle the bill without retyping it. Reports show which dishes and which hours earn the most.", link: { to: "/services/card-machines", label: "See portable card machines" } },
+      { icon: "flame", title: "EPOS systems for takeaways, pizza and kebab shops", text: "A takeaway till system needs to be quick on a Friday night. Clear menu buttons, options and extras, and kitchen printing help staff take orders accurately.", link: { to: "/services/card-machines", label: "See takeaway card machines" } },
+      { icon: "layers", title: "EPOS systems for convenience stores and retail", text: "Barcode scanning, stock control and a customer-facing screen help you serve faster and see what needs reordering." },
+      { icon: "users", title: "EPOS systems for cafés and small businesses", text: "A single terminal that takes orders and payments can be enough for a small counter, and you can add more devices as you grow." },
+    ],
     highlights: ["Faster orders from till to kitchen", "Clear sales and stock reporting", "Connects with your card machines"],
     options: [
       { icon: "tablet", title: "Touchscreen tills", text: "Easy-to-use tills that staff can learn quickly, even on busy shifts." },
@@ -386,14 +484,14 @@ export const services: Service[] = [
     primary: false,
     icon: 'globe',
     image: stock.website,
-    seoTitle: 'Website Design for Small Businesses UK | Blue Skye',
+    seoTitle: 'Restaurant & Takeaway Website Design UK | Blue Skye',
     seoDescription:
-      'Professional, mobile-friendly websites for UK restaurants, takeaways and small businesses — designed to help local customers find and contact you.',
-    h1: 'Websites that help local customers find you',
-    summary: 'Professional, mobile-friendly websites for small businesses.',
+      'Website design for UK restaurants, takeaways and small businesses. Mobile-friendly sites with menu pages and local SEO essentials. Get a free quote.',
+    h1: 'Website design for restaurants, takeaways and small businesses',
+    summary: 'Professional, mobile-friendly websites that help local customers find your menu, call you and visit.',
     intro: [
       'Most customers look you up online before they visit, call or order. A clear, fast website that works well on phones helps them find your menu, opening hours and contact details in seconds.',
-      'We design professional websites for small businesses, set up the essentials for local search and make it easy for customers to get in touch — with straightforward pricing agreed before we start.',
+      'We design professional websites for restaurants, takeaways and small businesses, set up the essentials for local SEO and make it easy for customers to get in touch — with straightforward pricing agreed before we start.',
     ],
     benefits: [
       { title: 'Mobile-first design', text: 'Looks great and loads quickly on the phones your customers use.' },
@@ -408,8 +506,28 @@ export const services: Service[] = [
         question: 'How long does it take to build a website?',
         answer: 'It depends on the size of the site and how quickly content is ready. We’ll agree a timeline with you before we start.',
       },
+      {
+        question: "What should a restaurant or takeaway website include?",
+        answer: "An up-to-date menu, opening hours, address and map, a tap-to-call button and good photos. Menus should be real web pages rather than only a PDF, so they are easy to read on a phone and search engines can understand them.",
+      },
+      {
+        question: "Do I need a website if I already use delivery apps or Facebook?",
+        answer: "It helps. Your own website is the one place online you control. It gives customers your menu, prices and phone number directly, and gives search engines a clear source of information about your business.",
+      },
+      {
+        question: "Will my website appear on Google?",
+        answer: "We build in local SEO essentials such as clear page titles, fast loading and consistent business details, which help Google understand your site. Nobody can guarantee a particular position, and new websites usually take time to build visibility.",
+      },
     ],
     tagline: "Design · Build · Local search",
+    keyphrase: "website design",
+    guideTitle: "How to choose a small business web designer",
+    sectors: [
+      { icon: "store", title: "Restaurant website design", text: "Show your menu, photos, opening hours and location clearly, with a tap-to-call button for bookings. Everything is designed for customers choosing where to eat on their phone.", link: { to: "/services/social-media-management", label: "See social media for restaurants" } },
+      { icon: "flame", title: "Takeaway website design", text: "Give customers your full menu, prices, delivery area and phone number in one place, on a website your business controls.", link: { to: "/services/epos-systems", label: "See takeaway EPOS systems" } },
+      { icon: "layers", title: "Website design for shops", text: "Tell local customers what you sell, when you’re open and how to find you, with clear pages for your main products and services." },
+      { icon: "users", title: "Website design for small businesses", text: "For salons, trades, offices and local services, we build clear service pages that answer customers’ questions and make it easy to enquire." },
+    ],
     highlights: ["Mobile-first, fast-loading websites", "Built with local search essentials", "Straightforward pricing agreed up front"],
     options: [
       { icon: "pen", title: "Website design", text: "A professional design that reflects your brand and makes it easy for customers to act." },
@@ -436,13 +554,13 @@ export const services: Service[] = [
     primary: false,
     icon: 'megaphone',
     image: stock.social,
-    seoTitle: 'Social Media Management for Local Businesses | Blue Skye',
+    seoTitle: 'Social Media Management for Restaurants | Blue Skye',
     seoDescription:
-      'Social media content and account management for UK restaurants, takeaways and local businesses. Stay visible to customers nearby. Request a quote.',
-    h1: 'Social media that keeps you front of mind',
-    summary: 'Content and account management to grow your local visibility.',
+      'Social media management for UK restaurants, takeaways and local shops. Monthly content plans, post design, publishing and clear reports. Get a quote.',
+    h1: 'Social media management for restaurants and local businesses',
+    summary: 'Monthly content plans, post design and publishing that keep local customers coming back to your pages.',
     intro: [
-      'Posting regularly on social media keeps your business in front of local customers, but it’s hard to find the time when you’re running a kitchen or a shop.',
+      'Posting regularly on Facebook, Instagram and other channels keeps your business in front of local customers, but it’s hard to find the time when you’re running a kitchen or a shop. Our social media management service does it for you.',
       'We plan, create and publish content for your accounts, reply to messages where agreed, and share simple monthly updates so you can see what’s working.',
     ],
     benefits: [
@@ -458,8 +576,28 @@ export const services: Service[] = [
         question: 'Which social media platforms do you manage?',
         answer: 'We’ll recommend the platforms your customers use most and agree which accounts we look after before we begin.',
       },
+      {
+        question: "What does a social media management service include?",
+        answer: "Ours covers a monthly content plan, post design and captions, scheduling and publishing, and a simple monthly report. We can also reply to messages where agreed.",
+      },
+      {
+        question: "What should a restaurant post on social media?",
+        answer: "Dishes and specials, offers, behind-the-scenes photos, opening hours over holidays and local events all work well. A mix of regular posts is better than advertising in every one.",
+      },
+      {
+        question: "How much does social media management cost?",
+        answer: "It depends on how many accounts you have and how often you want to post. Tell us what you need and we’ll email you a tailored quote.",
+      },
     ],
     tagline: "Content · Scheduling · Reporting",
+    keyphrase: "social media management",
+    guideTitle: "How to choose a social media management service",
+    sectors: [
+      { icon: "store", title: "Social media management for restaurants", text: "Regular posts featuring your dishes, specials, events and seasonal menus, with your location and booking details easy to find.", link: { to: "/services/website-design", label: "See restaurant website design" } },
+      { icon: "flame", title: "Social media management for takeaways", text: "Offers, new menu items and late-opening reminders, timed for when people nearby are deciding what to eat." },
+      { icon: "layers", title: "Social media for shops and convenience stores", text: "Show new stock, promotions and services such as parcel collection, so local customers know what they can get on their doorstep." },
+      { icon: "users", title: "Social media for new and small businesses", text: "We help you set up consistent profiles, agree your tone of voice and plan content you’re happy to put your name to.", link: { to: "/services/website-design", label: "See small business websites" } },
+    ],
     highlights: ["A consistent, planned posting schedule", "Content aimed at local customers", "Simple monthly reporting"],
     options: [
       { icon: "calendar", title: "Content planning", text: "A monthly plan of posts built around your offers, seasons and events." },
