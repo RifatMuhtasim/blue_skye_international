@@ -10,6 +10,7 @@ import {
   CheckList,
   CtaBand,
   FaqAccordion,
+  GuideCards,
   HowItWorks,
   NextLinks,
   SectionHeading,
@@ -291,6 +292,29 @@ export default function Home() {
       <WhoWeHelp />
       <HowItWorks />
       <Testimonials />
+
+      <section aria-labelledby="guides-heading" className="border-t border-line py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHeading
+            id="guides-heading"
+            eyebrow="Free guides"
+            title={
+              <>
+                Know what you’re paying for <em>before you sign</em>
+              </>
+            }
+            intro="Plain-English help with energy bills, card fees and phone lines, including two free calculators."
+            action={
+              <Link to="/guides" className="link-arrow">
+                See all guides <Arrow />
+              </Link>
+            }
+          />
+          <div className="mt-14">
+            <GuideCards slugs={['card-machine-fees', 'vat-on-business-energy', 'pstn-switch-off']} />
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section aria-labelledby="home-faq-heading" className="border-t border-line py-24 sm:py-32">

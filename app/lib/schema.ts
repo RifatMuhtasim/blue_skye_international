@@ -1,6 +1,6 @@
 import type { Faq, Service } from '../content/services'
 import { SITE_URL, site } from '../content/site'
-import { absoluteUrl } from './seo'
+import { absoluteUrl, DEFAULT_OG_IMAGE } from './seo'
 
 const ORG_ID = `${SITE_URL}/#organization`
 const BUSINESS_ID = `${SITE_URL}/#localbusiness`
@@ -148,6 +148,24 @@ export function webPageSchema(name: string, path: string, description: string) {
     inLanguage: 'en-GB',
     isPartOf: { '@type': 'WebSite', name: site.name, url: SITE_URL },
     publisher: { '@id': ORG_ID },
+  }
+}
+
+/** A guide: who wrote it and when it was last checked. */
+export function articleSchema(a: { headline: string; description: string; path: string; published: string; updated: string }) {
+  const org = { '@type': 'Organization', '@id': ORG_ID, name: site.name, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.png` }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.headline,
+    description: a.description,
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
+    datePublished: a.published,
+    dateModified: a.updated,
+    inLanguage: 'en-GB',
+    mainEntityOfPage: absoluteUrl(a.path),
+    author: org,
+    publisher: org,
   }
 }
 

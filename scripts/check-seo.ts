@@ -26,6 +26,14 @@ const TARGETS: Record<string, string[]> = {
   '/services/epos-systems/index.html': ['epos', 'takeaways', 'restaurants'],
   '/services/website-design/index.html': ['website design', 'restaurant', 'takeaway'],
   '/services/social-media-management/index.html': ['social media management', 'restaurants'],
+  '/industries/restaurants/index.html': ['restaurant utilities', 'phone systems'],
+  '/industries/takeaways/index.html': ['takeaway utilities', 'phone'],
+  '/industries/convenience-stores/index.html': ['convenience store', 'epos'],
+  '/guides/card-machine-fees/index.html': ['card machine'],
+  '/guides/vat-on-business-energy/index.html': ['vat', 'business', 'energy'],
+  '/guides/deemed-rates-business-energy/index.html': ['deemed', 'business'],
+  '/guides/pstn-switch-off/index.html': ['pstn|landline', 'checklist'],
+  '/guides/opening-a-takeaway-checklist/index.html': ['open', 'takeaway', 'checklist'],
 }
 
 const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -72,10 +80,21 @@ for (const file of files.sort()) {
   if (title && titles.has(title)) problems.push(`duplicate title with ${titles.get(title)}`)
   titles.set(title, file)
 
-  const schemaTypes = [...html.matchAll(/"@type":"(WebSite|Organization|ProfessionalService|Service|FAQPage|BreadcrumbList|ItemList)"/g)].map((m) => m[1])
+  const schemaTypes = [...html.matchAll(/"@type":"(WebSite|Organization|ProfessionalService|Service|FAQPage|BreadcrumbList|ItemList|Article|WebPage)"/g)].map((m) => m[1])
   const status = problems.length ? `FAIL  ${problems.join('; ')}` : 'ok'
   if (problems.length) failures++
   console.log(`${status.padEnd(6)} ${file.replace(OUT, '')}  [${title.length}/${desc.length}] ${[...new Set(schemaTypes)].join(',')}${awaitingLegalReview ? '  (warning: awaiting legal review)' : ''}`)
+}
+
+// Every page must be linked from the body of at least one other page, not only from the header and footer.
+const mains = new Map(files.map((f) => [f, readFileSync(f, 'utf8').match(/<main[\s\S]*?<\/main>/)?.[0] ?? '']))
+for (const page of Object.keys(TARGETS).filter((p) => p !== '/index.html')) {
+  const path = page.replace('/index.html', '')
+  const linked = [...mains].some(([f, html]) => f !== OUT + page && new RegExp(`href="${path}["#?]`).test(html))
+  if (!linked) {
+    failures++
+    console.log(`FAIL  ${path} is not linked from the content of any other page`)
+  }
 }
 
 console.log(`\n${files.length} pages checked, ${failures} with problems`)

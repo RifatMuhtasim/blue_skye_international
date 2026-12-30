@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { getGuideLink, guidePath, industryPath } from '../content/links'
+import type { GuideSlug, IndustrySlug } from '../content/paths'
 import type { Faq, Service } from '../content/services'
 import { serviceNoun, servicePath } from '../content/services'
 import { site } from '../content/site'
@@ -226,11 +228,11 @@ export function WhyChooseUs() {
   )
 }
 
-const audiences = [
-  { title: 'Restaurants', text: 'Energy, card machines and EPOS for Indian, Turkish, Italian, Chinese and more', image: stock.restaurants },
-  { title: 'Takeaways', text: 'Phone lines, tills and card machines for collections and deliveries', image: stock.takeaways },
-  { title: 'Pizza & kebab shops', text: 'Gas and electricity contracts for ovens, grills and late-night hours', image: stock.pizzaKebab },
-  { title: 'Supermarkets', text: 'Electricity, EPOS and card payments for convenience stores too', image: stock.supermarkets },
+const audiences: { title: string; text: string; image: SiteImage; industry?: IndustrySlug }[] = [
+  { title: 'Restaurants', text: 'Energy, card machines and EPOS for Indian, Turkish, Italian, Chinese and more', image: stock.restaurants, industry: 'restaurants' },
+  { title: 'Takeaways', text: 'Phone lines, tills and card machines for collections and deliveries', image: stock.takeaways, industry: 'takeaways' },
+  { title: 'Pizza & kebab shops', text: 'Gas and electricity contracts for ovens, grills and late-night hours', image: stock.pizzaKebab, industry: 'takeaways' },
+  { title: 'Supermarkets', text: 'Electricity, EPOS and card payments for convenience stores too', image: stock.supermarkets, industry: 'convenience-stores' },
   { title: 'All UK businesses', text: 'Utilities and broadband for offices, salons, workshops and shops', image: stock.allBusinesses },
 ]
 
@@ -252,7 +254,7 @@ export function WhoWeHelp() {
           {audiences.map((a, i) => {
             const last = i === audiences.length - 1
             return (
-              <li key={a.title} className={`reveal-scale group ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
+              <li key={a.title} className={`reveal-scale group relative ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
                 <div className={`card-glow img-zoom relative overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line ${last ? 'aspect-[16/9] lg:aspect-[3/4.4]' : 'aspect-[3/4.4]'}`}>
                   <StockImage
                     image={a.image}
@@ -261,7 +263,15 @@ export function WhoWeHelp() {
                     maxWidth={768}
                   />
                 </div>
-                <h3 className="mt-4 text-[0.9375rem] font-semibold">{a.title}</h3>
+                <h3 className="mt-4 text-[0.9375rem] font-semibold">
+                  {a.industry ? (
+                    <Link to={industryPath(a.industry)} className="transition-colors group-hover:text-blue-brand after:absolute after:inset-0 after:content-['']">
+                      {a.title}
+                    </Link>
+                  ) : (
+                    a.title
+                  )}
+                </h3>
                 <p className="mt-1 text-[0.875rem] leading-snug text-muted">{a.text}</p>
               </li>
             )
@@ -269,6 +279,34 @@ export function WhoWeHelp() {
         </ul>
       </div>
     </section>
+  )
+}
+
+/** Guide cards in hairline-divided cells: name, summary and a link that covers the cell. */
+export function GuideCards({ slugs, headingLevel = 'h3' }: { slugs: readonly GuideSlug[]; headingLevel?: 'h2' | 'h3' }) {
+  const H = headingLevel
+  return (
+    <ul className="grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-6">
+      {slugs.map((slug, i) => {
+        const g = getGuideLink(slug)
+        // Three to a row; a final pair shares the last row on large screens.
+        const wide = slugs.length % 3 === 2 && i >= slugs.length - 2
+        return (
+          <li key={slug} className={`reveal-scale group relative flex flex-col bg-page p-6 sm:p-8 ${wide ? 'lg:col-span-3' : 'lg:col-span-2'} ${slugs.length % 2 && i === slugs.length - 1 ? 'sm:max-lg:col-span-2' : ''}`}>
+            <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+              <Icon name="file" className="icon-nudge size-4.5" />
+            </span>
+            <H className="mt-6 text-[1.0625rem] font-semibold">
+              <Link to={guidePath(slug)} className="after:absolute after:inset-0 after:content-['']">
+                {g.name}
+              </Link>
+            </H>
+            <p className="mt-2 max-w-lg flex-1 text-[0.9375rem] leading-relaxed text-muted">{g.summary}</p>
+            <Arrow className="mt-5 size-4 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-heading" />
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 

@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon'
 import { QuoteSection } from '../components/QuickQuote'
 import { QuoteLabel } from '../components/QuoteLabel'
 import { Arrow, HowItWorks, PageHero, SectionHeading, ServiceCard } from '../components/Sections'
+import { industryLinks, industryPath } from '../content/links'
 import { primaryServices, secondaryServices, servicePath, services } from '../content/services'
 import { stock } from '../content/stockImages'
 import { breadcrumbSchema, serviceListSchema } from '../lib/schema'
@@ -88,6 +89,26 @@ export default function Services() {
                   <span className="text-[1rem] font-semibold text-heading transition-colors group-hover:text-blue-brand">{s.name}</span>
                   <span className="text-[0.9375rem] text-muted">{s.summary}</span>
                   <Icon name="arrow" className="hidden size-4 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-heading sm:block" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="industry-heading" className="border-t border-line py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHeading
+            id="industry-heading"
+            eyebrow="By business type"
+            title={<>See what matters <em>for your trade</em></>}
+            intro="How the services fit together for the businesses we work with most."
+          />
+          <ul className="mt-10 flex flex-wrap gap-3">
+            {industryLinks.map((i) => (
+              <li key={i.slug}>
+                <Link to={industryPath(i.slug)} className="btn-outline">
+                  {i.name} <Arrow />
                 </Link>
               </li>
             ))}

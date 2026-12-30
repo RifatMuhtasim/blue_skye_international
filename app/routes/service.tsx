@@ -7,6 +7,7 @@ import { QuoteSection } from '../components/QuickQuote'
 import { QuoteLabel } from '../components/QuoteLabel'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { Arrow, CheckList, FaqAccordion, PageHero, SectionHeading, ServiceCard, StepTimeline } from '../components/Sections'
+import { guidePath, guidesForService, industryLinks, industryPath } from '../content/links'
 import { getService, serviceNoun, services } from '../content/services'
 import { site, whatsappUrl } from '../content/site'
 import { eposGroups, onlineOffers, terminals } from '../content/cardMachines'
@@ -122,6 +123,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   const quoteUrl = `/contact/request-a-quote?service=${service.slug}`
   const related = service.related.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean)
   const name = serviceNoun(service)
+  const guides = guidesForService(service.slug)
   const catalogue = CATALOGUE[service.slug]
   const leadsWithProducts = service.slug === 'card-machines'
 
@@ -374,6 +376,14 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ul>
+          <p className="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] text-muted">
+            <span>Everything we arrange for:</span>
+            {industryLinks.map((i) => (
+              <Link key={i.slug} to={industryPath(i.slug)} className="link -my-3 inline-block py-3">
+                {i.name}
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 
@@ -415,6 +425,20 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
                 </Link>
               </span>
             </p>
+            {guides.length > 0 && (
+              <div className="mt-10 border-t border-line pt-6">
+                <h3 className="text-[0.875rem] font-medium text-muted">Read more in our guides</h3>
+                <ul className="mt-3">
+                  {guides.map((g) => (
+                    <li key={g.slug}>
+                      <Link to={guidePath(g.slug)} className="link-arrow py-2.5 text-[0.9375rem]">
+                        {g.name} <Arrow className="size-3.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <div>
             <FaqAccordion faqs={service.considerations.map((c) => ({ question: c.title, answer: c.text }))} />

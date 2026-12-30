@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { industryLinks, industryPath } from '../content/links'
 import { primaryServices, secondaryServices, servicePath } from '../content/services'
 import { addressLine, site, whatsappUrl } from '../content/site'
 import { LogoOnDark } from './Logo'
@@ -16,10 +17,12 @@ const columns: { title: string; links: { to: string; label: string; external?: b
     title: 'More services',
     links: [...secondaryServices.map((s) => ({ to: servicePath(s.slug), label: s.shortName })), { to: '/services', label: 'All services' }],
   },
+  { title: 'Who we help', links: industryLinks.map((i) => ({ to: industryPath(i.slug), label: i.name })) },
   {
     title: 'Company',
     links: [
       { to: '/about', label: 'About us' },
+      { to: '/guides', label: 'Guides' },
       { to: '/faq', label: 'FAQ' },
       { to: '/contact', label: 'Contact us' },
     ],
@@ -40,7 +43,7 @@ export function Footer() {
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="container-page grid gap-12 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.9fr_repeat(4,1fr)] lg:gap-8 lg:pt-20">
+      <div className="container-page grid gap-12 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_repeat(5,1fr)] lg:gap-8 lg:pt-20">
         <div className="reveal sm:col-span-2 lg:col-span-1 lg:pr-8">
           <LogoOnDark className="h-7 w-auto" />
           {/* NAP block — must match the LocalBusiness schema exactly. */}

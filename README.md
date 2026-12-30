@@ -108,6 +108,10 @@ scripts/                   postbuild (404 + sitemap), SEO checker, brand asset g
 To add a page: create `app/routes/<name>.tsx` with a `meta` export that uses `buildMeta()`, register it in
 `app/routes.ts`, and add its URL to `app/content/paths.ts` so it is prerendered and added to the sitemap.
 
+To add a guide or industry page: add its slug to `GUIDE_SLUGS` or `INDUSTRY_SLUGS` in `app/content/paths.ts`, its short
+details to `app/content/links.ts`, its text to `app/content/guides.ts` or `industries.ts`, and its main keyword to
+`TARGETS` in `scripts/check-seo.ts`. `SEO_KEYWORDS.md` lists the dates when guides need re-checking.
+
 ## Placeholders to replace
 
 Details still waiting on the client are **hidden from visitors** and appear automatically once they are filled in.
@@ -190,7 +194,8 @@ the partner rate card *UK ASIA Merchant Solutions.pdf*, supplied 30 November 202
   `SEO_KEYWORDS.md`; `npm run check:seo` checks the main keyword is in the title, H1 and description.
 - JSON-LD: WebSite (site name) on Home, Organization and LocalBusiness (with opening hours) on Home and Contact, Service on every service page,
   FAQPage on the FAQ and service pages, and BreadcrumbList on all inner pages.
-- `sitemap.xml` is generated on every build from `app/content/paths.ts`. `robots.txt` points to it.
+- `sitemap.xml` is generated on every build from `app/content/paths.ts`. Only guides have a
+  `lastmod`, taken from their `updated` date. `robots.txt` points to it.
 - UK English, `lang="en-GB"`, and the same name, phone and email everywhere (footer, contact page and schema).
 - WCAG 2.2 AA: skip link, landmarks, visible focus rings, touch targets of 36px or more (40–48px on main actions), labelled form fields with linked
   errors, `prefers-reduced-motion` support and colour contrast checked for the brand palette. Brand sky blue `#00adf1`

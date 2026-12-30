@@ -24,7 +24,20 @@ broad term naturally. One main keyword per page, so pages don't compete with eac
 | `/services/epos-systems` | EPOS system for takeaway / restaurant | till system, convenience store EPOS, EPOS cost, kitchen printing | Medium–high |
 | `/services/website-design` | restaurant and takeaway website design | small business website design, local SEO, menu pages | Medium |
 | `/services/social-media-management` | social media management for restaurants | takeaways, local businesses, content plan, post design | Medium |
-| `/services`, `/faq`, `/about`, `/contact` | Support pages | Brand and question searches | Low |
+| `/industries/restaurants` | restaurant utilities, restaurant phone system | table payments, booking calls, guest Wi-Fi | Low–medium |
+| `/industries/takeaways` | takeaway utilities, takeaway phone lines | driver card payments, pizza / kebab / fish and chip shops | Low–medium |
+| `/industries/convenience-stores` | convenience store EPOS | fridge and freezer electricity, card fees on small sales | Medium |
+| `/guides/card-machine-fees` | card machine fees UK, how much does a card machine cost | MMSC, PCI compliance fee, authorisation fee, calculator | Medium–high |
+| `/guides/vat-on-business-energy` | VAT on business energy / electricity | 0% VAT 2026–27, 5% rate, 33 kWh, Climate Change Levy | Medium |
+| `/guides/deemed-rates-business-energy` | business energy deemed rates | out-of-contract rates, rollover contract | Medium |
+| `/guides/pstn-switch-off` | PSTN switch-off small business checklist | card machine, alarm, keep business number | Medium |
+| `/guides/opening-a-takeaway-checklist` | how to open a takeaway UK | food business registration, taking over a takeaway | Medium |
+| `/services`, `/guides`, `/faq`, `/about`, `/contact` | Support pages | Brand and question searches | Low |
+
+**Avoiding overlap:** industry pages target the whole set-up for one trade. `/services/epos-systems`,
+`/services/card-machines` and `/services/business-utilities` keep the single-service searches ("takeaway EPOS",
+"restaurant energy"), and industry pages link to them. There are only three industry pages, each with its own content.
+Don't add near-identical pages for every town or cuisine: Google treats those as doorway pages.
 
 ## Too hard to target directly for now
 
@@ -43,6 +56,17 @@ broad term naturally. One main keyword per page, so pages don't compete with eac
 | Cheapest gas / electricity / water / website, best price | "Cheapest" and "best" claims need proof under the CAP Code, and the brief forbids them |
 | Automatic card shuffle and deal machine, cash machine, post maker, job post, Skyline, Blue Sky | Different meaning or a different business |
 | EPOS contact number, gas contact energy | Support searches for other companies |
+
+## Guides that need re-checking
+
+Update the text and the `updated` date in `app/content/guides.ts` (it feeds the page, the schema and the sitemap).
+
+| When | What |
+| --- | --- |
+| End of January 2027 | PSTN switch-off: reword once the deadline has passed |
+| 31 March 2027 | Takeaway checklist: micro-business recycling deadline |
+| 1 April 2027 | VAT guide: Climate Change Levy rate changes to 0.827p per kWh |
+| 30 June 2027 | VAT guide **and checker** (`app/components/GuideTools.tsx`): 0% electricity rate ends |
 
 ## Keeping it working
 
