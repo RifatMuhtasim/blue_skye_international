@@ -4,12 +4,7 @@ import { partners } from '../content/partners'
 export function PartnerMarquee() {
   return (
     <section aria-labelledby="partners-heading" className="border-b border-line py-12 sm:py-14">
-      <div className="container-page">
-        <h2 id="partners-heading" className="mono-label">
-          Partners in our House team
-        </h2>
-      </div>
-      <div className="marquee mt-8">
+      <div className="marquee">
         <div className="marquee-track">
           {[false, true].map((copy) => (
             <ul key={String(copy)} aria-hidden={copy || undefined} className={copy ? 'marquee-group marquee-copy' : 'marquee-group'}>
@@ -30,6 +25,11 @@ export function PartnerMarquee() {
             </ul>
           ))}
         </div>
+      </div>
+      <div className="container-page mt-8">
+        <h2 id="partners-heading" className="mono-label text-center">
+          Partners in our House team
+        </h2>
       </div>
     </section>
   )

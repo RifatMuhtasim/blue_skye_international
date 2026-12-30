@@ -147,6 +147,8 @@ export default function Home() {
         </div>
       </section>
 
+      <PartnerMarquee />
+
       {/* Assurances */}
       <section aria-label="Why customers trust us" className="border-b border-line pt-12 pb-14 sm:pt-14">
         <div className="container-page">
@@ -166,8 +168,6 @@ export default function Home() {
           <p className="mono-label reveal mt-10">What every Blue Skye customer gets</p>
         </div>
       </section>
-
-      <PartnerMarquee />
 
       {/* Statement */}
       <section aria-labelledby="statement-heading" className="py-24 sm:py-32">
