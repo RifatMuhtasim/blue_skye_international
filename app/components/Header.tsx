@@ -8,6 +8,7 @@ import { QuoteLabel } from './QuoteLabel'
 
 const navLinks = [
   { to: '/about', label: 'About' },
+  { to: '/guides', label: 'Guides' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
 ]

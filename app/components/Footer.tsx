@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
+import { industryLinks, industryPath } from '../content/links'
 import { primaryServices, secondaryServices, servicePath } from '../content/services'
-import { site, whatsappUrl } from '../content/site'
+import { addressLine, site, whatsappUrl } from '../content/site'
 import { LogoOnDark } from './Logo'
-import { Placeholder } from './Placeholder'
 
 // Evaluated once per build/page load so prerendered and hydrated output match.
 const year = new Date().getFullYear()
@@ -17,10 +17,12 @@ const columns: { title: string; links: { to: string; label: string; external?: b
     title: 'More services',
     links: [...secondaryServices.map((s) => ({ to: servicePath(s.slug), label: s.shortName })), { to: '/services', label: 'All services' }],
   },
+  { title: 'Who we help', links: industryLinks.map((i) => ({ to: industryPath(i.slug), label: i.name })) },
   {
     title: 'Company',
     links: [
       { to: '/about', label: 'About us' },
+      { to: '/guides', label: 'Guides' },
       { to: '/faq', label: 'FAQ' },
       { to: '/contact', label: 'Contact us' },
     ],
@@ -41,15 +43,13 @@ export function Footer() {
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="container-page grid gap-12 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.9fr_repeat(4,1fr)] lg:gap-8 lg:pt-20">
+      <div className="container-page grid gap-12 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_repeat(5,1fr)] lg:gap-8 lg:pt-20">
         <div className="reveal sm:col-span-2 lg:col-span-1 lg:pr-8">
           <LogoOnDark className="h-7 w-auto" />
           {/* NAP block — must match the LocalBusiness schema exactly. */}
           <address className="mt-6 space-y-1.5 text-[0.875rem] text-muted not-italic">
             <p className="font-medium text-heading">{site.name}</p>
-            <p>
-              <Placeholder>Business address to be supplied</Placeholder>
-            </p>
+            <p>{addressLine}</p>
             <p>
               <a href={`tel:${site.phone.tel}`} className="transition-colors hover:text-heading max-sm:inline-block max-sm:py-3">
                 T. {site.phone.display}
@@ -99,21 +99,13 @@ export function Footer() {
             <span>
               © {year} {site.name}
             </span>
-            {site.companyNumber ? (
-              <span>Registered in England and Wales, company number {site.companyNumber}.</span>
-            ) : (
-              <Placeholder>Company registration number to be supplied</Placeholder>
-            )}
-            {site.socials.length > 0 ? (
-              site.socials.map((s) => (
-                <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
-                  {s.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))
-            ) : (
-              <Placeholder>Social media links to be supplied</Placeholder>
-            )}
+            {site.companyNumber && <span>Registered in England and Wales, company number {site.companyNumber}.</span>}
+            {site.socials.map((s) => (
+              <a key={s.url} href={s.url} rel="noopener" target="_blank" className="transition-colors hover:text-heading">
+                {s.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {[

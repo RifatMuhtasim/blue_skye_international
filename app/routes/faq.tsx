@@ -13,9 +13,9 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   buildMeta({
-    title: 'FAQ – Business Utilities, Quotes & Switching | Blue Skye',
+    title: 'Business Energy, Card Machine & Switching FAQs | Blue Skye',
     description:
-      'Answers to common questions about getting a quote, switching business energy supplier, change of tenancy, card machines and broadband.',
+      'Plain-English answers about switching business energy supplier, change of tenancy, card machines, the PSTN switch-off and getting a free quote.',
     path: '/faq',
     jsonLd: [faqSchema(generalFaqs), breadcrumbSchema(crumbs)],
   })
@@ -24,7 +24,7 @@ export default function Faq() {
   return (
     <>
       <PageHero
-        title={<>Frequently asked <em className="text-sky-brand">questions</em></>}
+        title={<>Business utilities and switching <em className="text-sky-brand">FAQs</em></>}
         intro="Straight answers to the questions business owners ask us most. Can’t see yours? Our team is happy to help."
         crumbs={crumbs}
       />

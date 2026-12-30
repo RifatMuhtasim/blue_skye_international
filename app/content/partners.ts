@@ -2,10 +2,11 @@
 // Logos live in public/partners (transparent SVG/PNG), taken from each company's website, Wikimedia or the
 // Internet Archive. Dark colours are lightened so they read on the navy
 // page. They are the owners' trademarks. width/height are the on-screen size in CSS pixels.
+// suffix is text set beside the logo: British Gas Lite uses the plain British Gas mark, so it needs the word to tell them apart.
 export const partners = [
   { name: 'British Gas', file: 'british-gas.png', width: 108, height: 42 },
   { name: 'Avanti Gas', file: 'avantigas.png', width: 139, height: 32 },
-  { name: 'British Gas Lite', file: 'british-gas-lite.png', width: 108, height: 42 },
+  { name: 'British Gas Lite', file: 'british-gas-lite.png', width: 108, height: 42, suffix: 'Lite' },
   { name: 'Bristol Energy', file: 'bristol-energy.png', width: 95, height: 49 },
   { name: 'CNG', file: 'cng.png', width: 147, height: 32 },
   { name: 'Crown Gas', file: 'crown-gas.png', width: 99, height: 46 },

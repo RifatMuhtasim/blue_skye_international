@@ -40,8 +40,8 @@ export default function Quote() {
   return (
     <>
       <PageHero
-        title={<>Request a <em className="text-sky-brand">free quote</em></>}
-        intro="Tell us about your business — we’ll email you a tailored quote. It only takes a couple of minutes."
+        title={<>Request a <em className="text-sky-brand">free business quote</em></>}
+        intro="Get a tailored quote for business energy, card machines, EPOS, broadband and more. It only takes a couple of minutes."
         crumbs={crumbs}
       />
       <section className="py-16 sm:py-20">

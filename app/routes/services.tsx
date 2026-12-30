@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon'
 import { QuoteSection } from '../components/QuickQuote'
 import { QuoteLabel } from '../components/QuoteLabel'
 import { Arrow, HowItWorks, PageHero, SectionHeading, ServiceCard } from '../components/Sections'
+import { industryLinks, industryPath } from '../content/links'
 import { primaryServices, secondaryServices, servicePath, services } from '../content/services'
 import { stock } from '../content/stockImages'
 import { breadcrumbSchema, serviceListSchema } from '../lib/schema'
@@ -16,9 +17,9 @@ const crumbs = [
 
 export const meta: Route.MetaFunction = () =>
   buildMeta({
-    title: 'Business Services UK – Utilities, Payments, Broadband',
+    title: 'Our Services: Energy, Payments, Broadband & Web | Blue Skye',
     description:
-      'Business energy, change of tenancy, card machines, broadband, EPOS, websites and social media for UK businesses. One friendly team. Free quotes.',
+      'Explore business energy, change of tenancy, card machines, broadband, EPOS, website design and social media for UK businesses. Free quotes.',
     path: '/services',
     jsonLd: [serviceListSchema(services), breadcrumbSchema(crumbs)],
   })
@@ -27,7 +28,7 @@ export default function Services() {
   return (
     <>
       <PageHero
-        title={<>Business services, <em className="text-sky-brand">all in one place</em></>}
+        title={<>Business utilities and services, <em className="text-sky-brand">all in one place</em></>}
         intro="From the energy that powers your kitchen to the card machine on your counter, we help you find the right services for your business — and explain everything clearly."
         crumbs={crumbs}
         image={stock.cardMachines}
@@ -47,7 +48,7 @@ export default function Services() {
           <SectionHeading
             id="primary-heading"
             eyebrow="Most popular"
-            title={<>Utilities, payments <em className="text-blue-brand">and connectivity</em></>}
+            title={<>Business energy, payments <em className="text-blue-brand">and broadband</em></>}
             intro="The essentials every business depends on, compared and arranged for you."
           />
           <div className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
@@ -63,7 +64,7 @@ export default function Services() {
           <SectionHeading
             id="more-heading"
             eyebrow="More ways we help"
-            title={<>Grow and run <em className="text-blue-brand">your business</em></>}
+            title={<>EPOS, websites <em className="text-blue-brand">and social media</em></>}
             intro="Tools and services to help customers find you, order from you and pay you."
           />
           <div className="mt-14 grid gap-x-5 gap-y-12 md:grid-cols-3">
@@ -88,6 +89,26 @@ export default function Services() {
                   <span className="text-[1rem] font-semibold text-heading transition-colors group-hover:text-blue-brand">{s.name}</span>
                   <span className="text-[0.9375rem] text-muted">{s.summary}</span>
                   <Icon name="arrow" className="hidden size-4 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-heading sm:block" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="industry-heading" className="border-t border-line py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHeading
+            id="industry-heading"
+            eyebrow="By business type"
+            title={<>See what matters <em>for your trade</em></>}
+            intro="How the services fit together for the businesses we work with most."
+          />
+          <ul className="mt-10 flex flex-wrap gap-3">
+            {industryLinks.map((i) => (
+              <li key={i.slug}>
+                <Link to={industryPath(i.slug)} className="btn-outline">
+                  {i.name} <Arrow />
                 </Link>
               </li>
             ))}

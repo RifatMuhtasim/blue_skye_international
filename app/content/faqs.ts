@@ -38,6 +38,21 @@ export const generalFaqs: Faq[] = [
       'We specialise in restaurants, takeaways, pizza and kebab shops, and supermarkets, but we help all kinds of businesses across the United Kingdom.',
   },
   {
+    question: 'Can you help if I’m taking over a restaurant, takeaway or shop?',
+    answer:
+      'Yes. We can handle the change of tenancy for gas, electricity and water, then arrange your card machine, EPOS, phone line and broadband, so one team looks after everything you need to open.',
+  },
+  {
+    question: 'What are deemed and out-of-contract rates?',
+    answer:
+      'They are the default prices an energy supplier charges when you have no agreed contract, either because you’ve just moved in or because your old contract has ended. They are usually higher than contracted rates, so it pays to act quickly.',
+  },
+  {
+    question: 'Will the landline switch-off affect my business?',
+    answer:
+      'It will if you still use a traditional landline. The analogue phone network (PSTN) is due to be retired by January 2027, and alarms, card machines and door entry systems can depend on it as well as phones. We can check your set-up and explain your digital options.',
+  },
+  {
     question: 'Can I speak to someone before I request a quote?',
     answer:
       'Of course. Call us, send a WhatsApp message or book a phone or video consultation at a time that suits you, Monday to Friday, 9am to 6pm.',

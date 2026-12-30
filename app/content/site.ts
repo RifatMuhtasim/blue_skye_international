@@ -22,13 +22,11 @@ export const site = {
     number: '447881361499',
     message: "Hi Blue Skye, I'd like to find out more about your business services.",
   },
-  // TODO(client): business address not yet supplied (brief §12 item 3).
+  // Postal format. Use exactly this on Google Business Profile and in directories.
   address: {
-    placeholder: true,
-    streetAddress: '',
-    addressLocality: '',
-    postalCode: '',
-    addressRegion: '',
+    streetAddress: '22 Bessie Lansbury Close, Beckton',
+    addressLocality: 'London',
+    postalCode: 'E6 5NL',
     addressCountry: 'GB',
   },
   // TODO(client): company registration number for the footer (brief §12 item 8).
@@ -43,6 +41,10 @@ export const site = {
     closes: '18:00',
   },
 } as const
+
+const { streetAddress, addressLocality, postalCode } = site.address
+/** One-line business address. */
+export const addressLine = `${streetAddress}, ${addressLocality}, ${postalCode}`
 
 export const whatsappUrl = (message: string = site.whatsapp.message) =>
   `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`

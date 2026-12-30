@@ -5,6 +5,7 @@
 /contact-us        /contact                       301
 /quote             /contact/request-a-quote       301
 /book              /contact/book-an-appointment   301
+/industries         /services                      301
 /services/utilities  /services/business-utilities 301
 /services/broadband  /services/telephone-broadband 301
 /services/epos       /services/epos-systems       301

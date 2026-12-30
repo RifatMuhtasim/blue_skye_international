@@ -4,7 +4,7 @@ import { LocalImage, StockImage } from '../components/Images'
 import { Placeholder } from '../components/Placeholder'
 import { Arrow, CtaBand, PageHero, SectionHeading } from '../components/Sections'
 import { servicePath, services } from '../content/services'
-import { SITE_URL, site, whatsappUrl } from '../content/site'
+import { SITE_URL, addressLine, site, whatsappUrl } from '../content/site'
 import { stock } from '../content/stockImages'
 import { team } from '../content/team'
 import { breadcrumbSchema, organizationSchema } from '../lib/schema'
@@ -21,7 +21,7 @@ const DESCRIPTION =
 
 export const meta: Route.MetaFunction = () =>
   buildMeta({
-    title: 'About Blue Skye International | UK Business Solutions',
+    title: 'About Blue Skye International | Business Utilities UK',
     description: DESCRIPTION,
     path: '/about',
     jsonLd: [
@@ -154,7 +154,7 @@ export default function About() {
         label="About Blue Skye International"
         title={
           <>
-            A friendly team <em>on your side</em>
+            The business utilities team <em>on your side</em>
           </>
         }
         intro="We help UK businesses take control of their utilities, payments and connectivity — with honest advice, clear pricing and one team to call."
@@ -437,13 +437,16 @@ export default function About() {
                     ['Company', site.name],
                     ['Founded', String(site.foundingYear)],
                     ['Company number', site.companyNumber ?? null],
-                    ['Registered address', null],
+                    ['Business address', addressLine],
                     ['Opening hours', site.hours.display],
                   ] as [string, string | null][]
-                ).map(([label, value]) => (
+                )
+                  // Rows appear once the client supplies the detail in app/content/site.ts.
+                  .filter(([, value]) => value)
+                  .map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 py-3.5">
                     <dt className="text-muted">{label}</dt>
-                    <dd className="font-medium text-heading">{value ?? <Placeholder>To be supplied</Placeholder>}</dd>
+                    <dd className="font-medium text-heading">{value}</dd>
                   </div>
                 ))}
                 <div className="grid grid-cols-[9rem_1fr] gap-4 py-3.5">

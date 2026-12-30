@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { getGuideLink, guidePath, industryPath } from '../content/links'
+import type { GuideSlug, IndustrySlug } from '../content/paths'
 import type { Faq, Service } from '../content/services'
 import { serviceNoun, servicePath } from '../content/services'
 import { site } from '../content/site'
@@ -9,7 +11,6 @@ import type { Crumb } from '../lib/schema'
 import { Breadcrumbs } from './Breadcrumbs'
 import { Icon } from './Icon'
 import { StockImage } from './Images'
-import { Placeholder } from './Placeholder'
 
 export const Arrow = ({ className = 'size-4' }: { className?: string }) => <Icon name="arrow" data-arrow className={className} />
 
@@ -227,12 +228,12 @@ export function WhyChooseUs() {
   )
 }
 
-const audiences = [
-  { title: 'Restaurants', text: 'Indian, Turkish, Italian, Chinese and more', image: stock.restaurants },
-  { title: 'Takeaways', text: 'Busy counters, phone orders and deliveries', image: stock.takeaways },
-  { title: 'Pizza & kebab shops', text: 'Ovens, grills and late-night hours', image: stock.pizzaKebab },
-  { title: 'Supermarkets', text: 'Chillers, tills and convenience stores', image: stock.supermarkets },
-  { title: 'All UK businesses', text: 'Offices, salons, workshops and shops', image: stock.allBusinesses },
+const audiences: { title: string; text: string; image: SiteImage; industry?: IndustrySlug }[] = [
+  { title: 'Restaurants', text: 'Energy, card machines and EPOS for Indian, Turkish, Italian, Chinese and more', image: stock.restaurants, industry: 'restaurants' },
+  { title: 'Takeaways', text: 'Phone lines, tills and card machines for collections and deliveries', image: stock.takeaways, industry: 'takeaways' },
+  { title: 'Pizza & kebab shops', text: 'Gas and electricity contracts for ovens, grills and late-night hours', image: stock.pizzaKebab, industry: 'takeaways' },
+  { title: 'Supermarkets', text: 'Electricity, EPOS and card payments for convenience stores too', image: stock.supermarkets, industry: 'convenience-stores' },
+  { title: 'All UK businesses', text: 'Utilities and broadband for offices, salons, workshops and shops', image: stock.allBusinesses },
 ]
 
 export function WhoWeHelp() {
@@ -253,7 +254,7 @@ export function WhoWeHelp() {
           {audiences.map((a, i) => {
             const last = i === audiences.length - 1
             return (
-              <li key={a.title} className={`reveal-scale group ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
+              <li key={a.title} className={`reveal-scale group relative ${last ? 'col-span-2 lg:col-span-1' : ''}`}>
                 <div className={`card-glow img-zoom relative overflow-hidden rounded-(--radius-card) bg-card ring-1 ring-line ${last ? 'aspect-[16/9] lg:aspect-[3/4.4]' : 'aspect-[3/4.4]'}`}>
                   <StockImage
                     image={a.image}
@@ -262,7 +263,15 @@ export function WhoWeHelp() {
                     maxWidth={768}
                   />
                 </div>
-                <h3 className="mt-4 text-[0.9375rem] font-semibold">{a.title}</h3>
+                <h3 className="mt-4 text-[0.9375rem] font-semibold">
+                  {a.industry ? (
+                    <Link to={industryPath(a.industry)} className="transition-colors group-hover:text-blue-brand after:absolute after:inset-0 after:content-['']">
+                      {a.title}
+                    </Link>
+                  ) : (
+                    a.title
+                  )}
+                </h3>
                 <p className="mt-1 text-[0.875rem] leading-snug text-muted">{a.text}</p>
               </li>
             )
@@ -270,6 +279,34 @@ export function WhoWeHelp() {
         </ul>
       </div>
     </section>
+  )
+}
+
+/** Guide cards in hairline-divided cells: name, summary and a link that covers the cell. */
+export function GuideCards({ slugs, headingLevel = 'h3' }: { slugs: readonly GuideSlug[]; headingLevel?: 'h2' | 'h3' }) {
+  const H = headingLevel
+  return (
+    <ul className="grid gap-px overflow-clip rounded-(--radius-panel) bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-6">
+      {slugs.map((slug, i) => {
+        const g = getGuideLink(slug)
+        // Three to a row; a final pair shares the last row on large screens.
+        const wide = slugs.length % 3 === 2 && i >= slugs.length - 2
+        return (
+          <li key={slug} className={`reveal-scale group relative flex flex-col bg-page p-6 sm:p-8 ${wide ? 'lg:col-span-3' : 'lg:col-span-2'} ${slugs.length % 2 && i === slugs.length - 1 ? 'sm:max-lg:col-span-2' : ''}`}>
+            <span className="grid size-10 place-items-center rounded-xl bg-surface text-blue-brand ring-1 ring-line">
+              <Icon name="file" className="icon-nudge size-4.5" />
+            </span>
+            <H className="mt-6 text-[1.0625rem] font-semibold">
+              <Link to={guidePath(slug)} className="after:absolute after:inset-0 after:content-['']">
+                {g.name}
+              </Link>
+            </H>
+            <p className="mt-2 max-w-lg flex-1 text-[0.9375rem] leading-relaxed text-muted">{g.summary}</p>
+            <Arrow className="mt-5 size-4 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-heading" />
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -322,12 +359,15 @@ export function HowItWorks() {
 
 /* Quote cards alternate between three fills, like printed cards laid on the page. */
 const quoteCards = [
-  { card: 'bg-heading text-navy-900', meta: 'text-navy-900/70', tone: 'light' as const },
-  { card: 'bg-sky-brand text-navy-900', meta: 'text-navy-900/80', tone: 'light' as const },
-  { card: 'card-glow bg-card text-heading ring-1 ring-line', meta: 'text-muted', tone: 'dark' as const },
+  { card: 'bg-heading text-navy-900', meta: 'text-navy-900/70' },
+  { card: 'bg-sky-brand text-navy-900', meta: 'text-navy-900/80' },
+  { card: 'card-glow bg-card text-heading ring-1 ring-line', meta: 'text-muted' },
 ]
 
 export function Testimonials() {
+  // Hidden until the client supplies real, verifiable quotes: sample cards must never look like reviews.
+  const quotes = testimonials.filter((t) => !t.placeholder)
+  if (!quotes.length) return null
   return (
     <section aria-labelledby="testimonials-heading" className="border-t border-line py-24 sm:py-32">
       <div className="container-page">
@@ -341,13 +381,12 @@ export function Testimonials() {
           }
         />
         <ul className="mt-14 grid gap-3 md:grid-cols-3">
-          {testimonials.map((t, i) => {
+          {quotes.map((t, i) => {
             const style = quoteCards[i % quoteCards.length]
             return (
               <li
                 key={i}
                 className={`reveal-scale lift flex min-h-[19rem] flex-col justify-between rounded-(--radius-card) p-7 sm:p-8 ${style.card}`}
-                data-placeholder={t.placeholder ? 'client-content' : undefined}
               >
                 <blockquote className="text-[1.3125rem] leading-snug font-medium tracking-[-0.02em]">
                   <p>“{t.quote}”</p>
@@ -357,7 +396,6 @@ export function Testimonials() {
                     <p className="text-[0.875rem] font-semibold">{t.name}</p>
                     <p className={`text-[0.8125rem] ${style.meta}`}>{t.business}</p>
                   </div>
-                  {t.placeholder && <Placeholder tone={style.tone}>Sample</Placeholder>}
                 </div>
               </li>
             )

@@ -10,6 +10,7 @@ import {
   CheckList,
   CtaBand,
   FaqAccordion,
+  GuideCards,
   HowItWorks,
   NextLinks,
   SectionHeading,
@@ -22,17 +23,17 @@ import { generalFaqs } from '../content/faqs'
 import { primaryServices, secondaryServices, serviceNoun, servicePath } from '../content/services'
 import { site } from '../content/site'
 import { stock } from '../content/stockImages'
-import { localBusinessSchema, organizationSchema, serviceListSchema } from '../lib/schema'
+import { localBusinessSchema, organizationSchema, serviceListSchema, webSiteSchema } from '../lib/schema'
 import { buildMeta } from '../lib/seo'
 import type { Route } from './+types/home'
 
 export const meta: Route.MetaFunction = () =>
   buildMeta({
-    title: 'Business Energy, Card Machines & Broadband UK | Blue Skye',
+    title: 'Business Utilities & Card Machines | Blue Skye International',
     description:
-      'Business gas, electricity, water, card machines, EPOS and broadband for UK restaurants, takeaways and shops — all in one place. Get a free quote.',
+      'Business energy, water, card machines, EPOS and broadband for UK restaurants, takeaways and shops, from one friendly team. Get a free quote.',
     path: '/',
-    jsonLd: [organizationSchema(), localBusinessSchema(), serviceListSchema(primaryServices)],
+    jsonLd: [webSiteSchema(), organizationSchema(), localBusinessSchema(), serviceListSchema(primaryServices)],
   })
 
 const HERO_ASPECT = 16 / 10
@@ -83,11 +84,11 @@ export default function Home() {
           <div className="lg:col-span-7">
             <p className="eyebrow-light enter">Business utilities · Payments · Connectivity</p>
             <h1 className="display-xl enter mt-7 [--enter:1]">
-              Everything your business runs on, <em>sorted.</em>
+              Business utilities, card machines and broadband, <em>sorted.</em>
             </h1>
             <p className="enter mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg [--enter:2]">
-              Running a busy kitchen or shop is hard enough. Let us sort your energy, card machines and broadband — so you can get back to your
-              customers.
+              Running a busy restaurant, takeaway or shop is hard enough. Blue Skye International compares business energy, card machines, EPOS and
+              broadband for you, so you can get back to your customers.
             </p>
           </div>
 
@@ -146,6 +147,8 @@ export default function Home() {
         </div>
       </section>
 
+      <PartnerMarquee />
+
       {/* Assurances */}
       <section aria-label="Why customers trust us" className="border-b border-line pt-12 pb-14 sm:pt-14">
         <div className="container-page">
@@ -166,15 +169,13 @@ export default function Home() {
         </div>
       </section>
 
-      <PartnerMarquee />
-
       {/* Statement */}
       <section aria-labelledby="statement-heading" className="py-24 sm:py-32">
         <div className="container-page">
           <h2 id="statement-heading" className="statement reveal-blur max-w-4xl">
-            One partner for your business essentials.{' '}
+            One partner for your business utilities.{' '}
             <span className="text-muted">
-              We help UK businesses save time and money on utilities, payments and connectivity — all from one friendly team.
+              We help UK restaurants, takeaways, shops and small businesses save time and money on gas, electricity, water, card payments, phones and broadband — all from one friendly team.
             </span>
           </h2>
         </div>
@@ -228,7 +229,7 @@ export default function Home() {
             eyebrow="Our services"
             title={
               <>
-                The essentials, <em>handled properly</em>
+                Business utilities and payments, <em>handled properly</em>
               </>
             }
             intro="Tell us what you need and we’ll find options that suit your business — with every cost explained clearly."
@@ -292,13 +293,36 @@ export default function Home() {
       <HowItWorks />
       <Testimonials />
 
+      <section aria-labelledby="guides-heading" className="border-t border-line py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHeading
+            id="guides-heading"
+            eyebrow="Free guides"
+            title={
+              <>
+                Know what you’re paying for <em>before you sign</em>
+              </>
+            }
+            intro="Plain-English help with energy bills, card fees and phone lines, including two free calculators."
+            action={
+              <Link to="/guides" className="link-arrow">
+                See all guides <Arrow />
+              </Link>
+            }
+          />
+          <div className="mt-14">
+            <GuideCards slugs={['card-machine-fees', 'vat-on-business-energy', 'pstn-switch-off']} />
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section aria-labelledby="home-faq-heading" className="border-t border-line py-24 sm:py-32">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <p className="eyebrow">FAQ</p>
             <h2 id="home-faq-heading" className="display-md mt-6">
-              Questions, <em>answered</em>
+              Business utilities <em>questions, answered</em>
             </h2>
             <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ink">
               The things business owners ask us most. Can’t see yours? Call us on{' '}

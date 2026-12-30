@@ -2,9 +2,8 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { ContactForm } from '../components/forms/ContactForm'
 import { Icon, WhatsAppIcon } from '../components/Icon'
-import { Placeholder } from '../components/Placeholder'
 import { Arrow, PageHero } from '../components/Sections'
-import { site, whatsappUrl } from '../content/site'
+import { addressLine, site, whatsappUrl } from '../content/site'
 import { stock } from '../content/stockImages'
 import { breadcrumbSchema, localBusinessSchema } from '../lib/schema'
 import { buildMeta } from '../lib/seo'
@@ -65,7 +64,7 @@ export default function Contact() {
       <PageHero
         title={
           <>
-            Get in <em>touch</em>
+            Contact <em>Blue Skye International</em>
           </>
         }
         intro="Talk to a real person in our friendly UK team. Call, email, message us on WhatsApp, or use the form below."
@@ -151,7 +150,8 @@ export default function Contact() {
               </span>
             </Detail>
             <Detail title="Address">
-              <Placeholder>Business address to be supplied</Placeholder>
+              {addressLine}
+              <span className="mt-1 block">We help businesses across the United Kingdom</span>
             </Detail>
             <Detail title="Opening hours">{site.hours.display}</Detail>
           </address>
