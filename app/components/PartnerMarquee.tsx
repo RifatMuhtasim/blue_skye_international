@@ -15,17 +15,25 @@ export function PartnerMarquee() {
             <ul key={String(copy)} aria-hidden={copy || undefined} className={copy ? 'marquee-group marquee-copy' : 'marquee-group'}>
               {partners.map((p) => (
                 <li key={p.name} className="flex h-14 shrink-0 items-center">
-                  <img
-                    src={`/partners/${p.file}`}
-                    alt={copy ? '' : p.name}
-                    width={p.width}
-                    height={p.height}
-                    style={{ width: p.width, height: p.height }}
-                    draggable={false}
-                    decoding="async"
-                    fetchPriority="low"
-                    className="max-w-none"
-                  />
+                  <span className="flex items-baseline">
+                    <img
+                      src={`/partners/${p.file}`}
+                      alt={copy ? '' : p.name}
+                      width={p.width}
+                      height={p.height}
+                      style={{ width: p.width, height: p.height }}
+                      draggable={false}
+                      decoding="async"
+                      fetchPriority="low"
+                      className="max-w-none"
+                    />
+                    {/* Already part of the image's alt text */}
+                    {p.suffix && (
+                      <span aria-hidden="true" className="text-xl leading-none font-semibold text-[#a6b6d5]">
+                        {p.suffix}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
