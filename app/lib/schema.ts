@@ -63,14 +63,12 @@ export function localBusinessSchema() {
     description: site.description,
     parentOrganization: { '@id': ORG_ID },
     areaServed: { '@type': 'Country', name: 'United Kingdom' },
-    // Address is a placeholder until the client supplies it; only the country is emitted.
     address: {
       '@type': 'PostalAddress',
       addressCountry: a.addressCountry,
-      ...(a.streetAddress ? { streetAddress: a.streetAddress } : {}),
-      ...(a.addressLocality ? { addressLocality: a.addressLocality } : {}),
-      ...(a.postalCode ? { postalCode: a.postalCode } : {}),
-      ...(a.addressRegion ? { addressRegion: a.addressRegion } : {}),
+      streetAddress: a.streetAddress,
+      addressLocality: a.addressLocality,
+      postalCode: a.postalCode,
     },
     openingHoursSpecification: [
       {

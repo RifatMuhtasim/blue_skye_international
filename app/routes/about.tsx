@@ -437,7 +437,7 @@ export default function About() {
                     ['Company', site.name],
                     ['Founded', String(site.foundingYear)],
                     ['Company number', site.companyNumber ?? null],
-                    ['Registered address', addressLine || null],
+                    ['Business address', addressLine],
                     ['Opening hours', site.hours.display],
                   ] as [string, string | null][]
                 )

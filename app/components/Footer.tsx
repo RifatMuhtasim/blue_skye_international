@@ -49,7 +49,7 @@ export function Footer() {
           {/* NAP block — must match the LocalBusiness schema exactly. */}
           <address className="mt-6 space-y-1.5 text-[0.875rem] text-muted not-italic">
             <p className="font-medium text-heading">{site.name}</p>
-            {addressLine && <p>{addressLine}</p>}
+            <p>{addressLine}</p>
             <p>
               <a href={`tel:${site.phone.tel}`} className="transition-colors hover:text-heading max-sm:inline-block max-sm:py-3">
                 T. {site.phone.display}

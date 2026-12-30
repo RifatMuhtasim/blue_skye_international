@@ -116,20 +116,19 @@ details to `app/content/links.ts`, its text to `app/content/guides.ts` or `indus
 
 Details still waiting on the client are **hidden from visitors** and appear automatically once they are filled in.
 `npm run check:seo` fails if a placeholder badge reaches a built page. The exception is the
-“Template — to be reviewed” notice on the legal pages, which stays visible until item 9 is done. In code, search for `TODO(client)`.
+“Template — to be reviewed” notice on the legal pages, which stays visible until item 8 is done. In code, search for `TODO(client)`.
 
 | # | Item (brief §12) | Where to change it |
 | --- | --- | --- |
 | 1 | **A. H. Rahi’s photo** — `app/media/ah_rahi.png` is currently an exact copy of `shihab.png`, so a placeholder is shown | Replace the file, then restore the import in `app/content/team.ts` (instructions in the comment) |
-| 2 | **Business address** | `app/content/site.ts` → `address`. The footer, Contact page, About page and LocalBusiness schema pick it up automatically. |
-| 3 | **Customer testimonials** | `app/content/testimonials.ts` — replace the entries and remove `placeholder: true`. The home page section stays hidden until then |
-| 4 | **Company registration number** | `app/content/site.ts` → `companyNumber` |
-| 5 | **Social media links** | `app/content/site.ts` → `socials` (also added to the Organization schema as `sameAs`) |
-| 6 | **Brand fonts** | Put the `.woff2` files in `public/fonts/`, then update `@font-face`, `--font-sans` / `--font-display` in `app/app.css` and the preloads in `app/root.tsx`. Plus Jakarta Sans is used until then. |
-| 7 | **Stock photos** | `app/content/stockImages.ts` (see below) |
-| 8 | **Logo** | `app/media/blue_skye_logo.png` is the supplied logo. If it changes, replace it and run `npx tsx scripts/generate-brand-assets.ts` to regenerate the favicons, `public/logo.png` and the social image `public/og-default.jpg`. An SVG logo would be sharper. |
-| 9 | **Legal pages** | `app/routes/privacy.tsx`, `cookies.tsx`, `terms.tsx` are templates and must be reviewed by the client’s legal adviser |
-| 10 | **Form backend and spam protection** | See “Connecting the forms” below |
+| 2 | **Customer testimonials** | `app/content/testimonials.ts` — replace the entries and remove `placeholder: true`. The home page section stays hidden until then |
+| 3 | **Company registration number** | `app/content/site.ts` → `companyNumber` |
+| 4 | **Social media links** | `app/content/site.ts` → `socials` (also added to the Organization schema as `sameAs`) |
+| 5 | **Brand fonts** | Put the `.woff2` files in `public/fonts/`, then update `@font-face`, `--font-sans` / `--font-display` in `app/app.css` and the preloads in `app/root.tsx`. Plus Jakarta Sans is used until then. |
+| 6 | **Stock photos** | `app/content/stockImages.ts` (see below) |
+| 7 | **Logo** | `app/media/blue_skye_logo.png` is the supplied logo. If it changes, replace it and run `npx tsx scripts/generate-brand-assets.ts` to regenerate the favicons, `public/logo.png` and the social image `public/og-default.jpg`. An SVG logo would be sharper. |
+| 8 | **Legal pages** | `app/routes/privacy.tsx`, `cookies.tsx`, `terms.tsx` are templates and must be reviewed by the client’s legal adviser |
+| 9 | **Form backend and spam protection** | See “Connecting the forms” below |
 
 ### Replacing stock photos
 

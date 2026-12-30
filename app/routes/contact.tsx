@@ -149,8 +149,10 @@ export default function Contact() {
                 <span className="size-1.5 rounded-full bg-whatsapp-bright" aria-hidden="true" /> Chat with our UK team
               </span>
             </Detail>
-            {/* Shows the business address once the client supplies it (app/content/site.ts). */}
-            {addressLine ? <Detail title="Address">{addressLine}</Detail> : <Detail title="Area we cover">Businesses across the United Kingdom</Detail>}
+            <Detail title="Address">
+              {addressLine}
+              <span className="mt-1 block">We help businesses across the United Kingdom</span>
+            </Detail>
             <Detail title="Opening hours">{site.hours.display}</Detail>
           </address>
         </div>
