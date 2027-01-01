@@ -167,7 +167,7 @@ export function articleSchema(a: { headline: string; description: string; path: 
   }
 }
 
-type CatalogueOffer = { name: string; description: string; price: number; months: number; product?: string }
+type CatalogueOffer = { name: string; description: string; price: number; months: number }
 
 /** OfferCatalog of monthly rental plans, attached to a Service via hasOfferCatalog. */
 export function offerCatalogSchema(name: string, offers: CatalogueOffer[]) {
@@ -190,7 +190,6 @@ export function offerCatalogSchema(name: string, offers: CatalogueOffer[]) {
       },
       areaServed: 'GB',
       seller: { '@id': `${SITE_URL}/#localbusiness` },
-      ...(o.product ? { itemOffered: { '@type': 'Product', name: o.product } } : {}),
     })),
   }
 }
