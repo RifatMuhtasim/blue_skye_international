@@ -24,12 +24,12 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 function catalogueSchemaFor(slug: string) {
   const epos = eposGroups.flatMap((g) =>
-    g.offers.map((o) => ({ name: o.name, description: o.subtitle, price: o.price, months: o.contractMonths, product: o.subtitle })),
+    g.offers.map((o) => ({ name: o.name, description: o.subtitle, price: o.price, months: o.contractMonths })),
   )
   if (slug === 'epos-systems') return { hasOfferCatalog: offerCatalogSchema('EPOS packages', epos) }
   if (slug !== 'card-machines') return {}
   const termOffers = terminals.flatMap((t) =>
-    t.plans.map((p) => ({ name: `${t.model} — ${p.name}`, description: p.summary, price: p.price, months: p.contractMonths, product: t.model })),
+    t.plans.map((p) => ({ name: `${t.model} — ${p.name}`, description: p.summary, price: p.price, months: p.contractMonths })),
   )
   const online = onlineOffers.map((o) => ({ name: o.name, description: o.subtitle, price: o.price, months: o.contractMonths }))
   return { hasOfferCatalog: offerCatalogSchema('Card machines, EPOS and online payments', [...termOffers, ...epos, ...online]) }
